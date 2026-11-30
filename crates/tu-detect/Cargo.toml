@@ -1,0 +1,15 @@
+[package]
+name = "tu-detect"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+tu-catalog = { path = "../tu-catalog" }
+
+[lints]
+workspace = true

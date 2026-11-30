@@ -453,6 +453,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "tu-detect"
+version = "0.1.0"
+dependencies = [
+ "tu-catalog",
+]
+
+[[package]]
 name = "tu-xmlsig"
 version = "0.1.0"
 dependencies = [
