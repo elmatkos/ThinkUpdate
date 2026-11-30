@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="INTEL_GNA_N3AJG" id="n3ajg04w" version="03.00.00.1457" hide="False">
+  <Title default="EN">
+    <Desc id="EN">Intel(R) GNA Driver - 10 (20H2 or Later)/11 (21H2 or Later)</Desc>
+  </Title>
+  <DetectVersion type="Inf">
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_5A11]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_3190]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_4511]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_8A11]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_9A11]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_4E11]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_4C11]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_464F]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_A74F]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_467E]]></_PnPID>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="2" />
+  <SeverityOverride type="2">
+    <Not>
+      <_Driver>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_5A11]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_3190]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_4511]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_8A11]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_9A11]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_4E11]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_4C11]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_464F]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_A74F]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_467E]]></HardwareID>
+        <Version>0.1^</Version>
+      </_Driver>
+    </Not>
+  </SeverityOverride>
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>n3ajg04w.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2022-07-06</ReleaseDate>
+  <DiskSpaceNeeded>1156696</DiskSpaceNeeded>
+  <Reboot type="3" />
+  <Brand type="2" />
+  <PackageType type="2" />
+  <Install rc="0,259,3010" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\n3ajg04w.exe /verysilent /DIR=%PACKAGEPATH%\TMP</Cmdline>
+  </Install>
+  <ManualInstall type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\n3ajg04w.exe</Cmdline>
+  </ManualInstall>
+  <Uninstall />
+  <DetectInstall>
+    <_Driver>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_5A11]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_3190]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_4511]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_8A11]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_9A11]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_4E11]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_4C11]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_464F]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_A74F]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_467E]]></HardwareID>
+      <Date>2021-11-26</Date>
+      <Version>03.00.00.1457^</Version>
+    </_Driver>
+  </DetectInstall>
+  <Dependencies>
+    <And>
+      <Or>
+        <And>
+          <_OS>
+            <OS>WIN10</OS>
+            <OS>WIN10.*</OS>
+            <OS>WIN10-ENT</OS>
+            <OS>WIN10-ENT.*</OS>
+            <OS>WIN10-PRO</OS>
+            <OS>WIN10-PRO.*</OS>
+          </_OS>
+          <_CPUAddressWidth>
+            <AddressWidth>64</AddressWidth>
+          </_CPUAddressWidth>
+          <_WindowsBuildVersion>
+            <Version>19042^</Version>
+          </_WindowsBuildVersion>
+        </And>
+        <_OS>
+          <OS>WIN11</OS>
+        </_OS>
+      </Or>
+      <_Bios>
+        <Level>*</Level>
+        <Level>N3AET*</Level>
+      </_Bios>
+      <Or>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_5A11]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_3190]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_4511]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_8A11]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_9A11]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_4E11]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_4C11]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_464F]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_A74F]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_467E]]></_PnPID>
+      </Or>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>n3ajg04w.exe</Name>
+        <CRC>A176B6D6AFBC428A6F8E377EEDD40A27A20A1EA1AC5902EC848F36FD5B9DAD1F</CRC>
+        <Size>1027176</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>n3ajg04w.txt</Name>
+        <CRC>B86424C2B4A13888C87508613F7651EEC71E13848EBF24FD21B5DE15337CDD66</CRC>
+        <Size>7024</Size>
+      </File>
+    </Readme>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>oktt5wuhLeKEnddnJpFIO1EenmU=</DigestValue></Reference></SignedInfo><SignatureValue>qa2U76n6/0AucGu63510VLxj5poBXt3B7QxC6nHmBzuUs4RIMktQMKRC8HTpnSwJL5S3xob7fyn2fOGL9PU4YV1vsUhERQHJwUieRuBzW2jUmI8K7V+JcEYrQFOz1Mpw6ayiTh00rNNs5RZ+nUJIEr1oxR9RNd2PXo+gFJU3uFNOyK5exGeQ0nLeWXpVQOQlmkkbZNZfGVrFxKgoCqUkQChB5u5k3ahftURoQDXom7zff6uvRH9zuktm1blUm3fm9AEeo0C7hrV2GUCLGfqbLXDD4evvJysZY1XGZNUNDJt+Qnx+gEOsETiWR+CVk1WrrjhNyvaKqC3Q7OPevciDZJ6K4gavzsVKzL2vXggVhzYHSoJdsQPgoGWLGjXxhxK2MomUKWuQ+p2OucJOYZj0LmaIGK2ZkSQEz9DbdLhWQzUVebiXQN/pa9XC0J9rKKtb7HiLaYfUobVBHC+x441R3IKpNvl/UU1pkaU3w0Ig0NzvVhV2rfrlfYHIxVnETeg9</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></Package>

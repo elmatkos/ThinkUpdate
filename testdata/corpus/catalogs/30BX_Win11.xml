@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?><packages count="22">
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u2vdo001dc_p579_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">4eec83bfc3ce3479f589c8da5dd2e77f6625beb1d1753002a9a39d99f58febf9</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1chp009dc_p579_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">64520d47fd586ce85dc72f4d1c4cecf876ec394519864a62ea4ab07e7ef92df7</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1blt005dc_p579_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">07f4a2fa77aad3cc8a6e2026d22dacc5f473d215c14d92b70b8a5c55d486ff1e</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1wlg004dc_p579_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">e771948af36fb421dae66d024716bb149d93f50da6d26c54a40013c0f89f1c8f</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m2vdo012dc_p579_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">ffe970add6717c6fc15e0ca49b536ded32cce293b4470b0c5137b1e64c9741a3</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/mspar006dc_p579_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">ed8dfe03d291c43a41a88ca49c4b021c1cede932d7b5b8bca1a9e11017558afe</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u4etn005dc_p579_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">c842a6621b58337d6dd43696aa75e3c019545b503a1a1bc4f0514969de6f0919</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u7aud004dc_p579_11_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">21fc25e85fa3cdfaca0496d22173780b88b3bc5b59a46a5aada521653a90d8a9</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/uketn004dc_p579_11_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">c7c10ba1b15078016d0cde560d29f98055db8ef64069261695bb290884ad42b1</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u7etn005dc_1_p579_11_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">65083396ca40b61837756c5b33e099df9f9846511e6436f8e4907d4badd09e13</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n1etn007dc_p579_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">c40a6bec968f9dc92d52a07649abc9a9dcdd834cb975eef0d2add4c8d1ecb823</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n1etn004dc_p579_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">f234e4a2ddabf9d2eb22a6b12f40440c56e8d80537a939a604cc8ff339ad12e7</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1etn004dc_p579_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">0cfd98eda0c2d032a3a36cb591573000d5c91961ebf4b0c900c0422590d6aa0e</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7car006dc_p579_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">30e04bc60ee8a44518f46d065e1e7c21c442e377860ed34f4f80d6a673b8e88b</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1amt014dc_p579_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7bc7a40a6811071073ea336958d0cea4566a6f00f62e38fc6b5650e10e314fb0</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_bios/s03jy58usa_2_.xml</location>
+    <category>BIOS UEFI</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">3090df28f84194a264f35310e64c20b2ba4f388381cdc354e7829dad70b095cf</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_bios/s03jy71usa_2_.xml</location>
+    <category>BIOS UEFI</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7d02037b6e583b04b69b8de90d119e5f18ab9225198ee65411b0f122be191108</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1blt00ldc_p579_11_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7bac1cdf439dae578039a40205ef24c2b0584ea194c7f9c47eca65155a9711a6</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1wlg00kdc_p579_11_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">f9db4bd0aa31ac5c66402c93864539afc207aaa62cb8d5c0aee4893c4711a5f4</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m2vdo02gdc_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">03612d3b1ee1a6aeb49e34efee504b099dcc8bcc186ac09b8221ed54cde97517</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo025gwbdc_p579_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">ca545f4d548527f18fa92524026da7aa15b75b40d15cf13b3cb6d8d1fc2b2f90</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo044wbdc_579_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">5a1fa2d871a3e7b72cb81ebec467d24aa1eceece88e2696cc9cc2563846386ae</checksum>
+  </package>
+</packages>

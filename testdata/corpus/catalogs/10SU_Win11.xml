@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?><packages count="19">
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_bios/m1ujy79usa_2_.xml</location>
+    <category>BIOS UEFI</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">d49955422cc8f6a81dfd0e819fb01c9c5e1008ee4f49557bf15491c1705dfbff</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/g7audl1us17_tc_m720t_s_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">9b96067dd6c15f15c94e67c4e5cb7f77afea3daace31e8e524215bd61bb55099</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/k1acp17us17_tc_m720t_s_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">48d16a4346b373dc1fdc2f6fc722b0271063567ebf8784d98680f51324d136a4</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u1ser17us19_tc_m720t_s_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">461c384da14236759884b9820c67a5b25fccb305bc7765c3faefa93833344a47</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/u2chp41us14_tc_m720t_s_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">76803b59b9295f520eff1e5c42a0b9e7fd3ced4c0e7bfabc4a44f61161bd25c2</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m4wlg13us14_tc_m720t_s_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">52b0742820529b00af223792e88855474f27fad3e8a4bc84b1b4910034cc4497</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/k2car25us17_tc_m720t_s_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">09955681606519f689bc66c5934349deaf7740686fe36cf0d1f9640f171b284b</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u1ra125us17_tc_m720t_s_2_.xml</location>
+    <category>Storage</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">bbe218414a064a006e936993202202123020b0b20bb160068f2700a8033d3681</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1vdo00us14_tc_m720t_s_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">5ec6bcceba3a1130254f4de196ebbfbc051bf81ef3bbb60af970e8bb6d444238</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u2etn35us14_tc_m720t_s_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">35550b4fee5df90727c9eaef66c4cb256a23a313dba366ea41353f6bae8051cf</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/k1car16us17_tc_m720t_s_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">e81185a6d715e9606d279b20b279da74e910aee27f394281a0612b4d7cdd7434</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/u4blt0sus14_tc_m720t_s_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">1e269286223ff6004c657c2cee28d0f0980f4d93fb8bc95411ae3195751e51b3</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/u3vdodyus14_tc_m720t_s_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">32e44344c7c25704da084a6624ff1fed98ca8d87c4b6b2d83e8243a43c987d07</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u4etn2gus17_tc_m720t_s_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">48a669c47c5d1519a42eb695dbeb5c0ec95f2b8ba157dcf8e1b834700125aa9e</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u1etn001d_tc_m720t_s_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">f41944372d4387e5feff8a4da24859e8d7ede7b2c61ca61eeda91d1c3897035a</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2blt06us14_tc_m720t_s_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">aff65e489f965d58f34cf14f639c96cd45586813e5a6f9428cc13e090e7ffe43</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2wlg08us14_tc_m720t_s_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">f7d2552e36a04c44aead5a8839e468663c7dbf09d3061317e2a4677fb71fc533</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/k2vdoaaus14_tc_m720ts_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">dfa9a8906e4b9c048e344c1191338c332dd29a2a603877e8b228e5f8314a059b</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u8amt95us14_tc_m720t_s_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">9461fef253f3e348358fa889be4c52265ce8b1441f6194570e9a468b2b4d06bc</checksum>
+  </package>
+</packages>

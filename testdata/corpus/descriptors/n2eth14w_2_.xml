@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="FWU_THUN_N2ETH" id="n2eth14w" version="17.0.0.18-N2ETF19W" hide="False">
+  <Title default="EN">
+    <Desc id="EN">Thunderbolt Firmware Update Utility On P1-Series - 10 (1709 or later)/11 (21H2 or later)</Desc>
+  </Title>
+  <DetectVersion type="File" show="False">
+    <File>%WINDOWS%\explorer.exe</File>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="1" />
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>n2eth14w.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2021-11-29</ReleaseDate>
+  <DiskSpaceNeeded>3268221</DiskSpaceNeeded>
+  <Reboot type="5" />
+  <Brand type="2" />
+  <PackageType type="4" />
+  <Install rc="0" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\FwUpdateTool2010.exe 1 -s</Cmdline>
+  </Install>
+  <Uninstall />
+  <DetectInstall />
+  <Dependencies>
+    <And>
+      <Or>
+        <And>
+          <_OS>
+            <OS>WIN10</OS>
+            <OS>WIN10.*</OS>
+            <OS>WIN10-ENT</OS>
+            <OS>WIN10-ENT.*</OS>
+            <OS>WIN10-PRO</OS>
+            <OS>WIN10-PRO.*</OS>
+          </_OS>
+          <_CPUAddressWidth>
+            <AddressWidth>64</AddressWidth>
+          </_CPUAddressWidth>
+          <_WindowsBuildVersion>
+            <Version>16299^</Version>
+          </_WindowsBuildVersion>
+        </And>
+        <_OS>
+          <OS>WIN11</OS>
+        </_OS>
+      </Or>
+      <_Driver>
+        <HardwareID><![CDATA[VEN_8086&DEV_15EB&SUBSYS_226717EF]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_15EB&SUBSYS_226717AA]]></HardwareID>
+        <Version>17.4.80.94^</Version>
+      </_Driver>
+      <_ExternalDetection rc="0">%PACKAGEPATH%\detect2008.exe ver_p1_n2eth14w.txt</_ExternalDetection>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>n2eth14w.exe</Name>
+        <CRC>7FEC568FAEE2C7133378BE606FF6E3F89214604833ADA752EA5F49ED2764AD20</CRC>
+        <Size>1393160</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>n2eth14w.txt</Name>
+        <CRC>2F30850C0621F8E779C38500A99C85BBC02CA48A357B1742C90F4EBCC6CC3E72</CRC>
+        <Size>7579</Size>
+      </File>
+    </Readme>
+    <External>
+      <File>
+        <Name>tbtapi1911.dll</Name>
+        <CRC>261CE1DA0596A92805DE21E780B624267DF46A459F5C86BDD22232102F6F9DB8</CRC>
+        <Size>64952</Size>
+      </File>
+      <File>
+        <Name>ver_p1_n2eth14w.txt</Name>
+        <CRC>FAB6C8B84D8F3CE06E36D3E5E47B18AE5EAEE2D5B2B941A70EF43CE8922293F9</CRC>
+        <Size>5</Size>
+      </File>
+      <File>
+        <Name>fwdetectcmd1911.exe</Name>
+        <CRC>8D8944B52AA3E573830E798C0723019844F6E96C05312E5EFFEEE5B1D3E49DF8</CRC>
+        <Size>37816</Size>
+      </File>
+      <File>
+        <Name>detect2008.exe</Name>
+        <CRC>38A537A064F1D28939F3181C4F70C374292D228C2501E767B2740E041847181A</CRC>
+        <Size>650680</Size>
+      </File>
+    </External>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>FCnDmH2LRbZDyIsMS1vooOiRTww=</DigestValue></Reference></SignedInfo><SignatureValue>HZ7/hgOeUNK1vWqgOS75v2xDVj+aSCl3rlRq17/XJKk2FIJ5AIvSTZudzZZ6BpiPBv5qMT8wnF/DY63BMQhj9fBVkCBJdXznV5ik37m0+MJs4YB384eBdqkLKx9gM1e8G3BkXe7BJrnLT5Iko0BouUuaxuPY1UB+5nRiUBwIVKCAFv/kM3IJyvgsV3itY+3qWV+2C+lnGuLXLp4387rqz5CuJls1FTHW9Txv7pLbLDS2/LcPspHe7BnY4PsTrHZInQ0k2DNWzsG5H+tRZl5YCZ3nSY36+qoH0U/f9edBG2CExSW7kGjnllbVD3AIgq67Rla/V0iVFHfj5894sIM9pg==</SignatureValue><KeyInfo><X509Data><X509Certificate>MIIFLzCCBBegAwIBAgIQDCqKyP82VfZaw5zhMcNlXzANBgkqhkiG9w0BAQsFADByMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGlnaWNlcnQuY29tMTEwLwYDVQQDEyhEaWdpQ2VydCBTSEEyIEFzc3VyZWQgSUQgQ29kZSBTaWduaW5nIENBMB4XDTIwMTIxODAwMDAwMFoXDTIxMTIyMTIzNTk1OVowbDELMAkGA1UEBhMCVVMxFzAVBgNVBAgTDk5vcnRoIENhcm9saW5hMRQwEgYDVQQHEwtNb3JyaXN2aWxsZTEPMA0GA1UEChMGTGVub3ZvMQwwCgYDVQQLEwNHMDkxDzANBgNVBAMTBkxlbm92bzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMKxcyWsqiNuKotpNVBJ9PnUWK+tE6XsRIwPSdfi44VsG3lQEBt3HDyBTSrfiycLDLyLO4+Np3nPIVjUG9oyJy08NH3lRnC0tanXkHWkaLQha1VStBu+p1zlwFTSx07pKExvPw9+wP0K8lRwgcs1q+qqE0SlHOv2E+4StWILi/Jhx3dWH3BEGF56I4iAM58ngdgY4Na5HHEOkDGnD77s+Nb/QF+jmXFV0dSmuT3gmbsqqNHDgRPEJfIKlyDkLdd9Qe6R9rVu6WZaxrSE+gu/7V3cojGIGw3bCXoOEknqZ7qJFnPe/jDSGjkSZfQuFxkAErD7VgPTOVZ9FX3pGzShPg0CAwEAAaOCAcUwggHBMB8GA1UdIwQYMBaAFFrEuXsqCqOl6nEDwGD5LfZldQ5YMB0GA1UdDgQWBBTJ3hJkn2/sIbcBx48Gj+cGNhD4wDAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwdwYDVR0fBHAwbjA1oDOgMYYvaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL3NoYTItYXNzdXJlZC1jcy1nMS5jcmwwNaAzoDGGL2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNvbS9zaGEyLWFzc3VyZWQtY3MtZzEuY3JsMEwGA1UdIARFMEMwNwYJYIZIAYb9bAMBMCowKAYIKwYBBQUHAgEWHGh0dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9DUFMwCAYGZ4EMAQQBMIGEBggrBgEFBQcBAQR4MHYwJAYIKwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2ljZXJ0LmNvbTBOBggrBgEFBQcwAoZCaHR0cDovL2NhY2VydHMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0U0hBMkFzc3VyZWRJRENvZGVTaWduaW5nQ0EuY3J0MAwGA1UdEwEB/wQCMAAwDQYJKoZIhvcNAQELBQADggEBALldMiEATexBAnUR058c6tBM/1UmevpbDAfRqgRK4YBbq0XWbwEMIMj/aBchQekYRnjPKR+rtXyyHt4QvWS+4uuBAj5SZdTpcMeKG2Jkh7cQo3SdnFUtTjMGUXrA9uafySa1RwLW8HWrTTCUMX3NunuORuPtBde6L4FCTKtFt/B2czMKwCS7w4d0sUKmjUYlHDJlxex1EnAhM7ATSSQirtIcDEsTVd5dKHb0tJJGxi4aQJGueHT52AamDcO0RLo6U4BW2j6HCzdhv2NCeILvpnbh/vNSBeqWzKkvzN8A7kLW6IEsH0U4wvyEVNwhNzdzEvDwNnuxPCGPhq1A5o1hsqU=</X509Certificate></X509Data></KeyInfo></Signature></Package>

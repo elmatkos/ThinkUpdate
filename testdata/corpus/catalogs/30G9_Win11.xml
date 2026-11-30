@@ -1,0 +1,434 @@
+﻿<?xml version="1.0" encoding="utf-8"?><packages count="72">
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n1etn003dc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">27294b0f790b5ac8246e2ca8c8d3b93f27109a1869405c2ae48e1df069aa8e94</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n1etn003dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">70a3c36aa716f7628f3f725053cd80eec4bd789f6af385afc9dbf7b2912459f1</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1blt008dc_ts_p5_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">65b563da5df1a3779f9e451f1937e00bf8c899a0049ba3f135c7e3f99212c09a</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1blt008dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">013407195528a25e4cc41c760fcda96d066ecdb2e82d3b166e1d9483cf04a491</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1chp005dc_ts_p5_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">6b87812a192cc7b54fd2faa50371d604a5ee6139d945e36d9156bf29c20dedb8</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1chp005dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">187a5e2dd0db6f8b1002ad9ad3723130b44a7bdcf9eb64f1216ad2a658e76161</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1wlg007dc_ts_p5_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">286b1ccd88b669ed39c5619ebe1d0d7b31617c4c19ddff4d69208e6033f63dff</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1wlg007dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">a6bcb19de6db3866b5a22a2d2d8da309f01c1846c301dc8397e51f00b769100d</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m2vdo008dc_ts_p5_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">df1762b66ccc2ff28c8997aff87f4fb5a13a3484645d79c386b387d689e5bdf0</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m2vdo008dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">6fae39d146d6af7b9c6b83f17bafa0a1f4e1128c2add403d94d47ec9ffc24f2f</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo021dc_ts_p5_1121h2_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">a71a1756728af5e7076af8830eebaf89f7f2b558a6d42472083ed5aa06c70afa</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo021dc_ts_p5_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">6d6014cf96d497ec4d55423df2ef9ebe345df9740ae1edbde274f5fd98f95183</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1rad024dc_ts_p5_2_.xml</location>
+    <category>Storage</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">95be1e4909cc4bf73d4b66dbdffc4b9bd4e8b9652a9ccc3a13cab04736fda39c</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1rad024dc_ts_p5_11_21H2_2_.xml</location>
+    <category>Storage</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">b1cf40f07f036911097d8cfc27095d96dad04bcd292b1a975a5884a208a3c18d</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo016gdc_ts_p5_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">a638c73cc570cddcf6a8e79d27bac2d060cb40c9b2f1567bf8ebcf4df510a9a0</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1tbt005dc_ts_p5_2_.xml</location>
+    <category>USB Device FireWire IEEE 1394 Thunderbolt</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">63fedceb626d2e23a7cf28f9866c10675e52aecee5f1358e46419c50e4b8cc5a</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1tbt005dc_ts_p5_11_21H2_2_.xml</location>
+    <category>USB Device FireWire IEEE 1394 Thunderbolt</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">cce3866dcccf365b4799ac315c6123d5b09c8ed9fd6d52c18c5f969fc7a327c6</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1tbt006dc_ts_p5_2_.xml</location>
+    <category>USB Device FireWire IEEE 1394 Thunderbolt</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">0aabdd2e58d77e1049c994430b291ab75cc613f42685e1dda91bbf3b5b939006</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3etn002dc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">f83edd0d211134898bdddeca4d51bae0ead883508a4effbf2056518d950ffc04</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7aud003dc_ts_p5_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7c95f77a38f3cba18318fc3e29d1bf72ff759fc74491583db1d8b3731d9e005a</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7aud003dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">e11473bbd7edd2f1d3268633e834ce45fa05f2c4f2dc7da26e6285e280be1c65</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7audf002dc_ts_p5_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">0ffb0b04494117bb26da12f7fdcfb29cce82d39d54c9e0fc642ebb8f7a4f18fc</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7audf002dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">35bad99352bece96ff732fd8d722a7e7c98ffc78061d1ba43732ca62d788ee05</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7etn002dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">2dcfe1aebf1c45c0666c514cb1fa85585331b1fdb2479cc10f1adb48af19f696</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7etn002dc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7e193b3e7a4e5a0633c30872bbcb516ad751f81baa02105c052a5405315bba22</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n1etn007dc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">42f2d6a2587bc9f5a8283de36bce837aeda658a22ac93bd2e666b7004b499a4d</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u4etn005dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">614938f3407f3ab31d6f2fe63e04fa7dac48de39de1d4e2bf64a1147d4e17060</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1etn003dc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">d534b9e24298d287a706b990ff74cc7a57f8aa682471ecd1561ad33fa9564051</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1etn003dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">a59591996b23c93fc86094e6adb477398bbbc3c2016065cd3a8f3ae0dae2f1ba</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1sio002dc_v2_ts_p5_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">3f01f7a6b51dacde5146969412645e7317acdc433f4270c071a9e92820dc1c10</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1blt00edc_ts_p5_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">5b73ed3e8d714db50875f3aed11d91fba30ed0cedeac39d7888a414d732cb3ee</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1chp012dc_ts_p5_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">1b810aa1f4bbbd2bf30d90757d4f80c3feda8b3bcc05aa0af225131cae7fb362</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1etn006dc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7e585facda4dd198e7f72c3baab68429b9af77f4068e21db7dea822687efbe7c</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1sio001dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">dd08de0d8178a05361143aba8dd416e6adfd0b121ee1fa94573f53a6a22863d4</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1sio001dc_ts_p5_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">1f6604661c794d27650e12e2aa1df17c190441242f63263cc1404f45fe395ac7</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7car004dc_ts_p5_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">e4aa8ec252c97ce8b3e4a835d50427149c836965979d0ba146c144e23f5972e9</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7car004dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">bf7adfdea6fdfd6983fd57217a3adbd293af362113b6527564639bc53a3e1bcd</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1rad031dc_v2_ts_p5_1122h2_2_.xml</location>
+    <category>Storage</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">a62a890d27413c53f45bab39197b40dacb0ae02f3789d8ada80065273efc263c</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1rad031dc_v2_ts_p5_2_.xml</location>
+    <category>Storage</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">d8b11dd9372c53836b6f19eb8740cc3a302b0b8ee2e673acd72a34135c1bc311</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u4etn005dc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">5943b710b36d70768c2366154c66e901b93c78a4fe1a815b6ce88972b4171bbc</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo031dc_ts_p5_1122h2_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">108e3c116a442dbca7ae69e91886ac788ddbb05f8989d1919495d27d51a2f718</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo030dc_ts_p5_1122h2_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">20534cd8f446b68e105adf2b91ef83c664e1e17da61ab56d882af10b49a680ca</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1amt009dc_ts_p5_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">84852b4bf3f071935f2d0d0f5a52fedce8b571054d70a02dab0a321193863097</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1amt009dc_ts_p5_11_21h2_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">bcc092fd7c9650abe25a1e793caf0fb53c3551d99c45eac4f523801e1de9207c</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/n1etn00adc_ts_p5_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">0140d9f72ce811b614b9acb15af4bf2952d6da715c02200d73bb65e804b6caa0</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7aud005dc_ts_p5_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">6336e76687d7ada5b2c5b490fadc6b25b0427de6bd53f8b198692f2d955ca6e3</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7aud005dc_ts_p5_25h2_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">6cff452314cf992946cb901ab0b105ec7ddda53f249b66371f273d51faec018b</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7audf009dc_ts_p5_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">9b864690b24458d3fa67faf19e071c2b58a69ac37a8a5e880dfdeb74e5ea23ae</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7audf009dc_ts_p5_25h2_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">19d0776f0c22e110fe5efde191684d5b2211ede723ba6e218a471dec79838724</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7car006dc_ts_p5_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">dda59f94b9194d39465c82e9256cc7b6f42623dbd0d59c7850e1ade2302e911b</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7car006dc_ts_p5_25h2_2_.xml</location>
+    <category>Camera and Card Reader</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">346ba13f09351a362987cbd19e6d0d824d5100a394b4d7e1f5b4c24a86ca5fc4</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1wlg00edc_ts_p5_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">872a3b2718c2886a508744fa5c0c33ec01539c43c8333f6bd146cf9670815be0</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2vdo018dc_ts_p5_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">74d22e338de554fe20fbddb4d295067ed8b7888c1d326c042c674b422147ee51</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo025gwbdc_ts_p5_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">e9a163911df201cd870898b74191195df5f64f9f6be738732d8d5bd4590fc527</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_bios/s0cjy2cusa_2_.xml</location>
+    <category>BIOS UEFI</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">054574f7878cf3b93e0a4860ff88998a1ad9f17e1bbf2288d4c185088543d8b3</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1chp017dc_ts_p5_25h2_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">b9484469f5b62bd63a099320f42e5e8cb7802f76b73fc39dc46062b158530579</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1etn009dc_ts_p5_25h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">4b5c82cef7576432c1937a89a0d5c7dcfd1cccb6b29761f2dbf8d16eb5fefbcc</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1rad034dc_ts_p5_25h2_2_.xml</location>
+    <category>RAID SAS HBA Controllers Storage Expanders Switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">46faccc447a6ae71d7be7589a75f790730bc2d8bdf854446b6b193e43663af4d</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1sio004dc_ts_p5_25h2_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">e05eb20a22abecbd0d5772a2dd09627c03a01144f0768ffe3ba9aa722926c596</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m1tbt007dc_ts_p5_25h2_2_.xml</location>
+    <category>USB Device FireWire IEEE 1394 Thunderbolt</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">5e641dd64055323012a171a2ba20852d9bf5d63d84167e81ab294193e1507356</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3etn003dc_ts_p5_25h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">c13c6b3b2a87b325aeb7a050ee8163380a7ec3031a040b2822a43d8a5c9034a0</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m7etn006dc_ts_p5_25h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">c312a7f3bd0e3037779f88a0e6d7c5aca6fce63806580480862322a3927b8cee</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n1etn00fdc_ts_p5_25h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">d47a850e130073fb91464bf2835b32f33f0638c5c670a0b30a28cd62a000b679</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n4rad015dc_ts_p5_25h2_2_.xml</location>
+    <category>RAID SAS HBA Controllers Storage Expanders Switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">9cccb59e35f731bd726dc9d01963e9d103dbca604d599b1ac2e75b77626757e2</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/nlbmc007dc_ts_p5_25h2_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">81f4d26787ef8d47d29bccd96046ae8a1c6197d6ab53d76bdbe7c1a2178fd744</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u4etn006dc_ts_p5_25h2_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">546f56784e45ca6f014c813a13ecbbeabc5e52244b2d930f444efae09b68693b</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1amt027dc_ts_p5_11_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7559ccc702906721dcbdc578f77deeee6ff0e00142ca811abc19a4d95e798ce6</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1blt00ldc_ts_p5_25h2_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">bab734dcd5bf2240c180f5de6482ec8f8aafc159465bafa428caf3722b17d7bc</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1wlg00kdc_ts_p5_25h2_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">45ff62afdb71047e2e07b1921547d6f28c56fba362a0e6e4c4711c7dc3e51e0d</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2vdo019dc_ts_p5_25h2_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">806cbf3532b22e57cd64c257ec71720b07c5cab06615f9e781a2180cfba726a7</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n1etn00kdc_ts_p5_11_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">02b17dc8cdbe57aeef154633bd1be9220b6e6e9ae575edbcbde1866909db2ca9</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/m3vdo044wbdc_ts_p5_11_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">ff4dd5784486f5c7b4a96fd49f60945400d975f4ccd493512bed65c87e2cfabb</checksum>
+  </package>
+</packages>

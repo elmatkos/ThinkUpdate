@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="SIO_R1SLI" id="r1sli03w" version="30.100.2148.1" hide="False">
+  <Title default="EN">
+    <Desc id="EN">Intel(R) Serial IO Driver - 10 (21H2 or Later)/11 (21H2 or Later)</Desc>
+  </Title>
+  <DetectVersion type="Inf">
+    <_PnPID><![CDATA[VEN_8086&DEV_7ACC]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_7ACD]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_7ACE]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_7ACF]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_7AFC]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_7AFD]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51E8]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51E9]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51EA]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51EB]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51C5]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51C6]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51D8]]></_PnPID>
+    <_PnPID><![CDATA[VEN_8086&DEV_51D9]]></_PnPID>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="1" />
+  <SeverityOverride type="2">
+    <Not>
+      <_Driver>
+        <HardwareID><![CDATA[VEN_8086&DEV_7ACC]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_7ACD]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_7ACE]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_7ACF]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_7AFC]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_7AFD]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51E8]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51E9]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51EA]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51EB]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51C5]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51C6]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51D8]]></HardwareID>
+        <HardwareID><![CDATA[VEN_8086&DEV_51D9]]></HardwareID>
+        <Version>0.1^</Version>
+      </_Driver>
+    </Not>
+  </SeverityOverride>
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>r1sli03w.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2022-04-25</ReleaseDate>
+  <DiskSpaceNeeded>3518799</DiskSpaceNeeded>
+  <Reboot type="3" />
+  <Brand type="2" />
+  <PackageType type="2" />
+  <Install rc="0,259,3010" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\r1sli03w.exe /verysilent /DIR=%PACKAGEPATH%\TMP</Cmdline>
+  </Install>
+  <ManualInstall type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\r1sli03w.exe</Cmdline>
+  </ManualInstall>
+  <Uninstall />
+  <DetectInstall>
+    <_Driver>
+      <HardwareID><![CDATA[VEN_8086&DEV_7ACC]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_7ACD]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_7ACE]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_7ACF]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_7AFC]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_7AFD]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51E8]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51E9]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51EA]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51EB]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51C5]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51C6]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51D8]]></HardwareID>
+      <HardwareID><![CDATA[VEN_8086&DEV_51D9]]></HardwareID>
+      <Date>2021-11-22</Date>
+      <Version>30.100.2148.1^</Version>
+    </_Driver>
+  </DetectInstall>
+  <Dependencies>
+    <And>
+      <Or>
+        <And>
+          <_OS>
+            <OS>WIN10</OS>
+            <OS>WIN10.*</OS>
+            <OS>WIN10-ENT</OS>
+            <OS>WIN10-ENT.*</OS>
+            <OS>WIN10-PRO</OS>
+            <OS>WIN10-PRO.*</OS>
+          </_OS>
+          <_CPUAddressWidth>
+            <AddressWidth>64</AddressWidth>
+          </_CPUAddressWidth>
+          <_WindowsBuildVersion>
+            <Version>19044^</Version>
+          </_WindowsBuildVersion>
+        </And>
+        <_OS>
+          <OS>WIN11</OS>
+        </_OS>
+      </Or>
+      <Or>
+        <_PnPID><![CDATA[VEN_8086&DEV_7ACC]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_7ACD]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_7ACE]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_7ACF]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_7AFC]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_7AFD]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51E8]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51E9]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51EA]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51EB]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51C5]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51C6]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51D8]]></_PnPID>
+        <_PnPID><![CDATA[VEN_8086&DEV_51D9]]></_PnPID>
+      </Or>
+      <_Bios>
+        <Level>*</Level>
+        <Level>R1SET*</Level>
+      </_Bios>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>r1sli03w.exe</Name>
+        <CRC>D084057292151C052C7FC3A69D82A5CFDAA8615537C90BA6206253717175B318</CRC>
+        <Size>1282624</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>r1sli03w.txt</Name>
+        <CRC>4B72DD6263521660AA58D3A1D1F7C75EA1398E45AF83DE89E4C5C6AAD15DA451</CRC>
+        <Size>9298</Size>
+      </File>
+    </Readme>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>CiPCvsliBIMouuZFy0BOm6xptjI=</DigestValue></Reference></SignedInfo><SignatureValue>jC69tDhH8A7/GlQtgYvUOvvTahl84h5bj9IqgZP/8wUUNn09D6B/fQUjVu5aZbndhE7oedArNUo0hvMfPtDVMFaTbbDd4wFrQS6QSEiX4HkdZcXDyQtjyI7gAXLSvzbi4K8cV7+aGY2kmpvMsIDtSrRFe4ZPNKmWtFmEaBc/7/Z9Bo49WAyPvPdtHGyLjUa8ekL91f7Th5x+CU0y3Lnpn/FBGNQlwNUIV6YYX/uGtsbY6KUIM4f6NOEFVmjtK7NkfiNjkgkeZxN11zN/BQUBCBXeo6k2l8IQsJkDf0sa+aNb/k4E5m7y2uLpzfeITQ3n9N0eHSFFctXU83Pd/FgflGJIlhFp/GFiyM42UfkPj33XOjzZbWSmycOjHV7rQ70FPLTQabV+Pfl0/Zccjx56iwNGicSMaMYUSWoUP4JSkFqpYfvrWrlu8AtV7tAoZIQRXBxpBB9Z0HPD8cPP82byE1XFh72BSEzALh2P0ys8BXDaLE+7X/HZo67m9yaMRY3t</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></Package>

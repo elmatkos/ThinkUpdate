@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="NFC_N2HWF" id="n2hwf05w" version="12.0.6.0" hide="False">
+  <Title default="EN">
+    <Desc id="EN">NXP NFC Driver - 10 (1903 or later)/11 (21H2 or later)</Desc>
+  </Title>
+  <DetectVersion type="Inf">
+    <_PnPID><![CDATA[ACPI\NXP1000]]></_PnPID>
+    <_PnPID><![CDATA[ACPI\NXP1001]]></_PnPID>
+    <_PnPID><![CDATA[ACPI\NXP1002]]></_PnPID>
+    <_PnPID><![CDATA[ACPI\NXP1003]]></_PnPID>
+    <_PnPID><![CDATA[ACPI\NXP7471]]></_PnPID>
+    <_PnPID><![CDATA[ACPI\NXP8013]]></_PnPID>
+    <_PnPID><![CDATA[ACPI\NXP3001]]></_PnPID>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="2" />
+  <SeverityOverride type="2">
+    <Not>
+      <_Driver>
+        <HardwareID><![CDATA[ACPI\NXP1000]]></HardwareID>
+        <HardwareID><![CDATA[ACPI\NXP1001]]></HardwareID>
+        <HardwareID><![CDATA[ACPI\NXP1002]]></HardwareID>
+        <HardwareID><![CDATA[ACPI\NXP1003]]></HardwareID>
+        <HardwareID><![CDATA[ACPI\NXP7471]]></HardwareID>
+        <HardwareID><![CDATA[ACPI\NXP8013]]></HardwareID>
+        <HardwareID><![CDATA[ACPI\NXP3001]]></HardwareID>
+        <Version>0.1^</Version>
+      </_Driver>
+    </Not>
+  </SeverityOverride>
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>n2hwf05w.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2022-11-24</ReleaseDate>
+  <DiskSpaceNeeded>4126949</DiskSpaceNeeded>
+  <Reboot type="3" />
+  <Brand type="2" />
+  <PackageType type="2" />
+  <Install rc="0,259,3010" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\n2hwf05w.exe /verysilent /DIR=%PACKAGEPATH%\TMP</Cmdline>
+  </Install>
+  <ManualInstall type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\n2hwf05w.exe</Cmdline>
+  </ManualInstall>
+  <Uninstall />
+  <DetectInstall>
+    <_Driver>
+      <HardwareID><![CDATA[ACPI\NXP1000]]></HardwareID>
+      <HardwareID><![CDATA[ACPI\NXP1001]]></HardwareID>
+      <HardwareID><![CDATA[ACPI\NXP1002]]></HardwareID>
+      <HardwareID><![CDATA[ACPI\NXP1003]]></HardwareID>
+      <HardwareID><![CDATA[ACPI\NXP7471]]></HardwareID>
+      <HardwareID><![CDATA[ACPI\NXP8013]]></HardwareID>
+      <HardwareID><![CDATA[ACPI\NXP3001]]></HardwareID>
+      <Date>2019-10-14</Date>
+      <Version>12.0.6.0^</Version>
+    </_Driver>
+  </DetectInstall>
+  <Dependencies>
+    <And>
+      <Or>
+        <And>
+          <_OS>
+            <OS>WIN10</OS>
+            <OS>WIN10.*</OS>
+            <OS>WIN10-ENT</OS>
+            <OS>WIN10-ENT.*</OS>
+            <OS>WIN10-PRO</OS>
+            <OS>WIN10-PRO.*</OS>
+          </_OS>
+          <_CPUAddressWidth>
+            <AddressWidth>64</AddressWidth>
+          </_CPUAddressWidth>
+          <_WindowsBuildVersion>
+            <Version>18362^</Version>
+          </_WindowsBuildVersion>
+        </And>
+        <_OS>
+          <OS>WIN11</OS>
+        </_OS>
+      </Or>
+      <_Bios>
+        <Level>*</Level>
+        <Level>N2HET*</Level>
+        <Level>N2QET*</Level>
+      </_Bios>
+      <Or>
+        <_PnPID><![CDATA[ACPI\NXP1000]]></_PnPID>
+        <_PnPID><![CDATA[ACPI\NXP1001]]></_PnPID>
+        <_PnPID><![CDATA[ACPI\NXP1002]]></_PnPID>
+        <_PnPID><![CDATA[ACPI\NXP1003]]></_PnPID>
+        <_PnPID><![CDATA[ACPI\NXP7471]]></_PnPID>
+        <_PnPID><![CDATA[ACPI\NXP8013]]></_PnPID>
+        <_PnPID><![CDATA[ACPI\NXP3001]]></_PnPID>
+      </Or>
+      <_Driver>
+        <HardwareID><![CDATA[ACPI\INT34BB]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_INT&DEV_34BB]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_9DE8]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_9DE9]]></HardwareID>
+        <Version>30.100.1816.3^</Version>
+      </_Driver>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>n2hwf05w.exe</Name>
+        <CRC>ABA0E3F7A9D6DE39DA8DCED3889E6AA0545D8257585BAD09A4A8D0C2CEFDBABC</CRC>
+        <Size>1123992</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>n2hwf05w.txt</Name>
+        <CRC>B569932F05A274EC6D8B90BF3A1AFF158322272AD9F29FD5F6F2B5AE7D2EBCC3</CRC>
+        <Size>8522</Size>
+      </File>
+    </Readme>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>NCnLqE+uIcsOtXJSRYVFF8f9IJI=</DigestValue></Reference></SignedInfo><SignatureValue>X1GEP0tmB4pqaCTEFa+qqR79HnQJh7JbG5PvCyZf9FhEKMhBuYJMNot6VUqU6PoT6vM9meZkB7xZ2SEhVNiP7PC2xMJqe8m70GZ73PXNJILVwhntsiy6QxE+7vYvihzcvL4G2Eu66NCQYg9Q25hL8WniSUUWkjW8oAjNQuBJYcHsmpZXODUcLlBJjP5a6x/xnJGQb1/qyci5e9jn4xHg8tVQVA3kmUG26NGtEWO1iAjtzzttaJxISL2O4I7P6Pv4IVuOj+kCGhsDfIFQn5/TYmV+I7TCBuNVs4EcmtZKcd9w6dyanV6NRAV4uFDaP8TSGlvvMkNW3isITmswHiETehnoL8Hcu9secW4JhqAG6Vk7k8oNl2sLFoaI6LjsUX/0RUYKsAU7Gpmmsaws/iEVjY4QOd9IIRHCufoU3JpRNd9/IxrUHMEuY+ztQUz2+GRgn32iPFOeXGC+8+pGk0EXuwpSV+U6EPS00YxZ3w6w4Yft2Bk3RbVHL/bejw15xbcg</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></Package>

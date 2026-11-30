@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="CHIP_U2CHP57_TS_P340_11_22000" id="u2chp57us14_ts_p340" version="10.1.18836.8283" hide="False">
+  <Title default="EN">
+    <Desc id="EN">Intel Chipset Driver - 11 (21H2 or Later)</Desc>
+  </Title>
+  <DetectVersion type="Inf" show="False">
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_7AA3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_A323]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_06A3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_9DA3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_5AD4]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_02A3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_A3A3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_4B23]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_34A3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_38A3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_4DA3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2A3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_43A3]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_A0A3]]></_PnPID>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="2" />
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>u2chp57us14.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2022-02-22</ReleaseDate>
+  <DiskSpaceNeeded>4000255</DiskSpaceNeeded>
+  <Reboot type="3" />
+  <Brand type="2" />
+  <PackageType type="2" />
+  <Install rc="3010,14,0" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\DriverSetup.exe /VERYSILENT</Cmdline>
+  </Install>
+  <ManualInstall type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\DriverSetup.exe</Cmdline>
+  </ManualInstall>
+  <Uninstall />
+  <DetectInstall>
+    <_Driver>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_7AA3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_A323]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_06A3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_9DA3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_5AD4]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_02A3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_A3A3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_4B23]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_34A3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_38A3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_4DA3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_A2A3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_43A3]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_8086&DEV_A0A3]]></HardwareID>
+      <Version>10.1.31.2^</Version>
+    </_Driver>
+  </DetectInstall>
+  <Dependencies>
+    <And>
+      <_OS>
+        <OS>WIN11</OS>
+      </_OS>
+      <_CPUAddressWidth>
+        <AddressWidth>64</AddressWidth>
+      </_CPUAddressWidth>
+      <Or>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_7AA3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_A323]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_06A3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_9DA3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_5AD4]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_02A3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_A3A3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_4B23]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_34A3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_38A3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_4DA3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2A3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_43A3]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_A0A3]]></_PnPID>
+      </Or>
+      <_Bios>
+        <Level>S08KT*</Level>
+        <Level>*</Level>
+      </_Bios>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>u2chp57us14.exe</Name>
+        <CRC>B4974A33346E3EE257F2A72B5EC2C0EECAA66B155DF319D8E790C4AD4B068ECC</CRC>
+        <Size>1905624</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>u2chp57us14.txt</Name>
+        <CRC>3E05CBAADD5A672AC0E986BEF50F83C07DA496BE659B9DECB35EBA2F6774659C</CRC>
+        <Size>5623</Size>
+      </File>
+    </Readme>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>93z+2v6wc8PFz7Lglc4vcuEZH7g=</DigestValue></Reference></SignedInfo><SignatureValue>lkIcQl8JHWXvPcpAZTcnDasFhqfhzXdA41QBYnyaexM9+ZQWY4E6KZ/S/lqCgLwZ0/NU5AH5HxZBzOXGTGkxleFXwhUVIAdcW+ebHFI+rpfnbGQ8Hxf5gP9E1ixCrz0cc1oWJv3NXyQMmUQtIrgHsPbdyAIT67RLwtzEiFYZtRUl4ZwZ1+ZBWc6vN6C7Pi/HzO0n+W3PQFzWFkrWyRHn1uyd81DDuEMoOpHSVscGaz9ZFsOEEthT2Sk/ysyWFZJiklHlx7YxkKdN2ZqSRzPAzyNjLXARFT6r/RLhdQGDiCtGK5BIsfMahec0s0u0p0Gs32aUA86qd80QheInTbMZluCvoD1HINWs96Snj9ZuURpzhwYMx/IVMIBWHsYroJYVSLj+lRldpANycABUSwbgEwEvf3XQGx7/Iqz8/1q415zLG8svdbd+rwmtSLBUERtn+64YHbQCDQva60up9cv37lZumCQaLrYhJFa6l+6ji/427SX+xxVp8ow3QXGCCd8G</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></Package>

@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?><packages count="13">
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m4wlg06us17avc_neo50qgen4_10_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">198445da0d50cf8b9f89cc5fc92a153bb0ba7bc75159f36e4844a195028c5daa</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1amt02us14avc_neo50qgen4_10_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">0ca339e4ef89aec1441da9563e7dfb77ceafd489235142cd063598b36671be38</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1dpt02us14avc_neo50qgen4_10_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">a9c7b4feab8e3d212b32c9bdb506d6e1729dac84e40971f31732c7c191aadb46</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1chp02us14avc_neo50qgen4_10_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">554723144e4eb369af7a9dc87b1a66d1ecf286de2207aa9905f13605028a2dbb</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1hid02us14avc_neo50qgen4_10_2_.xml</location>
+    <category>Software and Utilities</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">9778208997fa003c49b737b0296946ae7bdb2a7bd3599b2a8d10eb0824f0ad9e</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m1sio01us14avc_neo50qgen4_10_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">aa29ccd2408f61e57fb7e4c25f37ac3d3f511449dcdd0bada7d05aada49cee2c</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/n4blt0hus17avc_neo50q4_10_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">ae96535fc764d3d7540f8a51d3ecb9018e01727bffbd9b483e23d04eddfff433</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m7aud0uus17avc_neo50qgen4_10_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">309d2e521b5ab22d90dffc09659bb41d4e752104486a9b5977a26d45b1e05bab</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m4etn03us14avc_neo50qgen4_10_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">26d600c150a366f8abee2af88ab42bf9540abcbb877477b427961f1a85f11945</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m4yjy1fusa_2_.xml</location>
+    <category>BIOS UEFI</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">185a04d66c924b15c6aabea65e264638c5a841c536c68b079f601492e0d431f8</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/n2vdo29us14avc_neo50q4_10_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">662f55b069e72f898b1f61071e2bcf486bffe5b1e61929a28db38d1d95effda8</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2blt08us14avc_neo50qgen4_10_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">3ec9f3d4df9c02171027f6a8f1c5ed562ae1ffcfe123024a199cd2d84396c3eb</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2wlg13us14avc_neo50q4_10_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">276611b5e6c3fa8d24796d31f6fae0e57fe0f663d5b5aa8aa1a74c8580fa65dd</checksum>
+  </package>
+</packages>

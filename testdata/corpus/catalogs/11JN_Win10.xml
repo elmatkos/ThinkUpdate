@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?><packages count="10">
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m7aud16us17_tc_m75qgen2acn_2_.xml</location>
+    <category>Audio</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">280d72a649e7f1d695fa172de6ded29bb2b629f3215031829c29cd972b7188fd</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/u4etn2fus17_tc_m75qgen2acn_2_.xml</location>
+    <category>Networking LAN Ethernet</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">79b5c2480c2b48eb9cf4ff01a303f1206c2ae7393aa28ea6649207ebd4a6eb0f</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2blt16us14_tc_m75qacn_10_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">4fe5d1dc0d22d9c16f88a382ef4c04f7a551aba66f7945d4504c2fe045e1f3c2</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2wlg26us14_tc_m75qacn_10_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">9a16416e43cb83f64e06e5130fa58efd9b54256413695e59923be8aca1e854c7</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m4wlg45us14_tc_m75qacn_10_2_.xml</location>
+    <category>Networking Wireless LAN</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">136aeaa9ac253e520bfdc1bb62684e9d9fb858d23ddff73ca9273fb14f97ae3d</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m2blt25us14_tc_m75qacn_10_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">7f4e57087ff7b62a49c42a93e47d37af1e7c1e0509f9f7dc9109d7684f604414</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/m4blt20us14_tc_m75qacn_10_2_.xml</location>
+    <category>Bluetooth and Modem</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">71e8c46ceb138ba7c42d0878c262db58d9a5d88151c6922a2a33542c1a342621</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_drivers/u6vdof4us17_tc_m75qgen2acn_10_2_.xml</location>
+    <category>Display and Video Graphics</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">ada096f3bed42eb4ef4fb90994265ed5f727f4038077e695f15beb7b736464b1</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/thinkcentre_bios/m47jy41usa_2_.xml</location>
+    <category>BIOS UEFI</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">9875cf03b20d506536b0478e88e817cec7093a44ed2d4090c0a190ff1218036d</checksum>
+  </package>
+  <package>
+    <location>https://download.lenovo.com/pccbbs/desktop/u6chp7jus17_tc_m75qacn_10_2_.xml</location>
+    <category>Motherboard Devices Backplanes core chipset onboard video PCIe switches</category>
+    <oslangs></oslangs>
+    <checksum type="sha256">fedda59a3e016e4f588b658f41f1332a353ac5af0a333f94649dc76510b56ca6</checksum>
+  </package>
+</packages>

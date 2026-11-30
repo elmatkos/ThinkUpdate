@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="CHIP_M1CHP00_P579_19045" id="m1chp009dc_p579_10" version="10.1.19485.8386" hide="False">
+  <Title default="EN">
+    <Desc id="EN">Intel Chipset Driver - 10 (22H2)</Desc>
+  </Title>
+  <DetectVersion type="Registry">
+    <Registry>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\Intel\InfInst</Key>
+      <ValueName>Version</ValueName>
+    </Registry>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="2" />
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>m1chp009dc.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2024-01-25</ReleaseDate>
+  <DiskSpaceNeeded>11904172</DiskSpaceNeeded>
+  <Reboot type="3" />
+  <Brand type="2" />
+  <PackageType type="2" />
+  <Install rc="0,3010,14" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\setupchipset.exe -s -norestart</Cmdline>
+  </Install>
+  <ManualInstall type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\setupchipset.exe</Cmdline>
+  </ManualInstall>
+  <Uninstall />
+  <DetectInstall>
+    <_RegistryKeyValue type="REG_SZ">
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\Intel\InfInst</Key>
+      <KeyName>Version</KeyName>
+      <Version>10.1.19485.8386^</Version>
+    </_RegistryKeyValue>
+  </DetectInstall>
+  <Dependencies>
+    <And>
+      <_Bios>
+        <Level>*</Level>
+        <Level>S03KT*</Level>
+        <Level>S04KT*</Level>
+        <Level>S05KT*</Level>
+      </_Bios>
+      <_OS>
+        <OS>WIN10</OS>
+        <OS>WIN10.*</OS>
+        <OS>WIN10-ENT</OS>
+        <OS>WIN10-ENT.*</OS>
+        <OS>WIN10-PRO</OS>
+        <OS>WIN10-PRO.*</OS>
+      </_OS>
+      <_CPUAddressWidth>
+        <AddressWidth>64</AddressWidth>
+      </_CPUAddressWidth>
+      <_WindowsBuildVersion>
+        <Version>19045</Version>
+      </_WindowsBuildVersion>
+      <Or>
+        <Or>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2014]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2015]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2016]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2018]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_201A]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_201C]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2020]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2021]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2024]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2025]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2026]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2030]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2031]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2032]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2033]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2034]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2035]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2036]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2040]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2041]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2042]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2043]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2044]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2045]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2046]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2047]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2048]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2049]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_204A]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_204B]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_204C]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_204D]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_204E]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2054]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2055]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2056]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2057]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2058]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2059]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_205A]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_205B]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2066]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2068]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2069]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_206A]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_206B]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_206C]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_206D]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_206E]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_206F]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2078]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_207A]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2080]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2081]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2082]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2083]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2084]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2085]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2086]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_2088]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_208D]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_208E]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_203A]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_203D]]></_PnPID>
+        </Or>
+        <Or>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A290]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A291]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A292]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A293]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A294]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A295]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A296]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A297]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A298]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A299]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A29A]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A29B]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A29C]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A29D]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A29E]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A29F]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2A0]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2A1]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2A3]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C0]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C1]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C2]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C3]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C4]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C5]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C6]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C7]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C8]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2C9]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2CA]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2CB]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2CC]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2CD]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2CE]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2CF]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D0]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D1]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D2]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D3]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D4]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D5]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D6]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D7]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D8]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2D9]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2DA]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2DB]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2DC]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2DD]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2DE]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2DF]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2E7]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2E8]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2E9]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2EA]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2EB]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2EC]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2ED]]></_PnPID>
+          <_PnPID><![CDATA[PCI\VEN_8086&DEV_A2EE]]></_PnPID>
+        </Or>
+      </Or>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>m1chp009dc.exe</Name>
+        <CRC>EC0B32F21628795A0346CE3A50754CCDE537CD64A553072E3455B4DFA8DDD38C</CRC>
+        <Size>3978464</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>m1chp009dc.txt</Name>
+        <CRC>030606E817C9ADCF47A24E14CCAAB25A66BF8185E1B1956265A14F2E56F24570</CRC>
+        <Size>4661</Size>
+      </File>
+    </Readme>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>pVpC49hyak1rxwJBXr8rMdrus+o=</DigestValue></Reference></SignedInfo><SignatureValue>BPJAO0BYlkA3w0IgBPrdXRqel6Nnf9o/or81vk5PcOU6DiyLVeRIw+O6Gd+/JPk24hmHGrrjmdnYHLs2x+19MXbj6deoJW9b4rYk0E7jUWj455SjOj0TvC4sO66J3N1M+tvldfZT10OownqHssL3kZUWVczCMyoREQnf9sg0IJ/HC8lE4iUZYtcX7E2+xktfxnMKKxHf1hQFXdEoaMJSUEZ/8ZsP0eXaaoXg5TmcCj7KKG7mg+fTzqsWU6Mkn21/0XbcGun+OcTT1mhJIeT4/mvGli2ms77Q/JCR0pRoyTfHFN0cEmLLj5aHuqsNkGTy0uIgZ5PgsS5HiWBgVs8AnBH16Y6GS5RDeM+7yyA8/EdTatW9ulP8zXGiwHg67sznTrmY1zx2FPM8j1sXodZiBZb39+dVr365dslJwzkipDPwrxCP+ZqBQ9Y2pq8ldKT608WlyR8yQFONkMVTErNU96khwASwCJBHrMQPs15ZxbYwuAoqjIMoKIf4YFMXikV3</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></Package>

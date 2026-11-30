@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="NVGA_M3VDO00_P620_10_19044" id="m3vdo006da_p620_10" version="30.0.15.1165" hide="False">
+  <Title default="EN">
+    <Desc id="EN">Nvidia Discrete VGA Driver - 10 (21H2)</Desc>
+  </Title>
+  <DetectVersion type="Inf">
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_129E10DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_12BA10DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1CB6&SUBSYS_126410DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1CB1&SUBSYS_11BC10DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1C31&SUBSYS_131B10DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1DBA&SUBSYS_121A10DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1EB1&SUBSYS_12A010DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1EB0&SUBSYS_129F10DE]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2230&SUBSYS_145917AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2231&SUBSYS_147E17AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FB0&SUBSYS_12DB17AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FB1&SUBSYS_148817AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_24B0&SUBSYS_14AD17AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2531&SUBSYS_151D17AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FF0&SUBSYS_161217AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2571&SUBSYS_161117AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2232&SUBSYS_163C17AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FF2&SUBSYS_161317AA]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2233]]></_PnPID>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="2" />
+  <SeverityOverride type="2">
+    <Not>
+      <_Driver>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_129E10DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_12BA10DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1CB6&SUBSYS_126410DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1CB1&SUBSYS_11BC10DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1C31&SUBSYS_131B10DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1DBA&SUBSYS_121A10DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1EB1&SUBSYS_12A010DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1EB0&SUBSYS_129F10DE]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2230&SUBSYS_145917AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2231&SUBSYS_147E17AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FB0&SUBSYS_12DB17AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FB1&SUBSYS_148817AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_24B0&SUBSYS_14AD17AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2531&SUBSYS_151D17AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FF0&SUBSYS_161217AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2571&SUBSYS_161117AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2232&SUBSYS_163C17AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FF2&SUBSYS_161317AA]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2233]]></HardwareID>
+        <Version>0.1^</Version>
+      </_Driver>
+    </Not>
+  </SeverityOverride>
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>m3vdo006da.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2022-09-05</ReleaseDate>
+  <DiskSpaceNeeded>2147483647</DiskSpaceNeeded>
+  <Reboot type="3" />
+  <Brand type="2" />
+  <PackageType type="2" />
+  <Install rc="0,1,3010" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\setup.exe -n -s</Cmdline>
+  </Install>
+  <ManualInstall type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\setup.exe</Cmdline>
+  </ManualInstall>
+  <Uninstall />
+  <DetectInstall>
+    <_Driver>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_129E10DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_12BA10DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1CB6&SUBSYS_126410DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1CB1&SUBSYS_11BC10DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1C31&SUBSYS_131B10DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1DBA&SUBSYS_121A10DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1EB1&SUBSYS_12A010DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1EB0&SUBSYS_129F10DE]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2230&SUBSYS_145917AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2231&SUBSYS_147E17AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FB0&SUBSYS_12DB17AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FB1&SUBSYS_148817AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_24B0&SUBSYS_14AD17AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2531&SUBSYS_151D17AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FF0&SUBSYS_161217AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2571&SUBSYS_161117AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2232&SUBSYS_163C17AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_1FF2&SUBSYS_161317AA]]></HardwareID>
+      <HardwareID><![CDATA[PCI\VEN_10DE&DEV_2233]]></HardwareID>
+      <Date>2022-01-28</Date>
+      <Version>30.0.15.1165^</Version>
+    </_Driver>
+  </DetectInstall>
+  <Dependencies>
+    <And>
+      <_Bios>
+        <Level>*</Level>
+        <Level>S07KT*</Level>
+      </_Bios>
+      <_OS>
+        <OS>WIN10</OS>
+        <OS>WIN10.*</OS>
+        <OS>WIN10-ENT</OS>
+        <OS>WIN10-ENT.*</OS>
+        <OS>WIN10-PRO</OS>
+        <OS>WIN10-PRO.*</OS>
+      </_OS>
+      <_CPUAddressWidth>
+        <AddressWidth>64</AddressWidth>
+      </_CPUAddressWidth>
+      <Or>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_129E10DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1E30&SUBSYS_12BA10DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1CB6&SUBSYS_126410DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1CB1&SUBSYS_11BC10DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1C31&SUBSYS_131B10DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1DBA&SUBSYS_121A10DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1EB1&SUBSYS_12A010DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1EB0&SUBSYS_129F10DE]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2230&SUBSYS_145917AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2231&SUBSYS_147E17AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FB0&SUBSYS_12DB17AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FB1&SUBSYS_148817AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_24B0&SUBSYS_14AD17AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2531&SUBSYS_151D17AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FF0&SUBSYS_161217AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2571&SUBSYS_161117AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2232&SUBSYS_163C17AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_1FF2&SUBSYS_161317AA]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_10DE&DEV_2233]]></_PnPID>
+      </Or>
+      <_WindowsBuildVersion>
+        <Version>19044</Version>
+      </_WindowsBuildVersion>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>m3vdo006da.exe</Name>
+        <CRC>64AEEC74B8996769CC2E04B07D4B63D968D2C7F7DF909184583EC41F01AD253E</CRC>
+        <Size>664586736</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>m3vdo006da.txt</Name>
+        <CRC>DB7D6220162618A84B97CCBFD7D2FE1329D9AAF4F5F9B0C55F72D1F4FA1CDDB3</CRC>
+        <Size>6102</Size>
+      </File>
+    </Readme>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>gJuUnJyqlACyWmhqmT0ZeS8XV14=</DigestValue></Reference></SignedInfo><SignatureValue>ZQDVSdS3tLnLuVp7oK7ZACIgghzVen8NKfdk9pfZTtE5LWzIkwwlKrRsH9ACNHi1xICN5swiiAvly3CzJXOTdygeBVV+DzhCQWrdDY1wOi9Z/sYq0x4zdoejeCKJ8SMoSkm0bX7706079/TZ4yAiGBeO/HAeJxXOoFbnBIcrznI3p5m+Z5hZW9fqcSONpjBGyk8swQ67JIlwiITFiyokPAklm10V+/darhHxcue9Fjz0KgHS9iGltbyhewQ1xqaGw/L3djDdg1TPKhJ8iD4uNjiHvQ+wyHPmXxCCjcYF6EpE+oT7Lqb0M7BA7oXEfWPriuI5DnW0+DzhaUhJSZQQ329MKLqCgDwrqtvgzCYqI1Ho5jo8wqV1kR4vrEgDJ+Mexz2FQs+5d9Wux9oJK6wfONiqwLiKXoPvUDAutKeNpzFKURGWLAoGWwTr/ACFxMdTT/i7OZSzb2oi8VWkjPt+IQ3WBfzyz6q21CBvJ7oYSPt3wSWDLrE+woCZ8TtnzRe8</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></Package>

@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?pcdDescriptor version="0230"?>
+<Package name="WWAN_R1BFB" id="r1bfb14w" version="2.0.1.109" hide="False">
+  <Title default="EN">
+    <Desc id="EN">Fibocom L850-GL Wireless WAN Driver - 10 (1903 or Later)/11 (21H2 or Later)</Desc>
+  </Title>
+  <DetectVersion type="Inf" show="False">
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_00208086]]></_PnPID>
+    <_PnPID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_85051CF8]]></_PnPID>
+    <_PnPID><![CDATA[USB\VID_8087&PID_0AF1&REV_0100&MI_00]]></_PnPID>
+    <_PnPID><![CDATA[USB\VID_8087&PID_0ACA&REV_0100&MI_04]]></_PnPID>
+    <_PnPID><![CDATA[MBFW\{101FD803-1CF4-4B9D-BDB2-3D606CB8A4F3}]]></_PnPID>
+  </DetectVersion>
+  <Summary default="EN" />
+  <Severity type="1" />
+  <SeverityOverride type="2">
+    <Not>
+      <Or>
+        <_Driver>
+          <HardwareID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_00208086]]></HardwareID>
+          <HardwareID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_85051CF8]]></HardwareID>
+          <Version>0.1^</Version>
+        </_Driver>
+        <_Driver>
+          <HardwareID><![CDATA[USB\VID_8087&PID_0AF1&REV_0100&MI_00]]></HardwareID>
+          <Version>0.1^</Version>
+        </_Driver>
+        <_Driver>
+          <HardwareID><![CDATA[USB\VID_8087&PID_0ACA&REV_0100&MI_04]]></HardwareID>
+          <Version>0.1^</Version>
+        </_Driver>
+        <_Driver>
+          <HardwareID><![CDATA[MBFW\{101FD803-1CF4-4B9D-BDB2-3D606CB8A4F3}]]></HardwareID>
+          <Version>0.1^</Version>
+        </_Driver>
+      </Or>
+    </Not>
+  </SeverityOverride>
+  <Vendor>Lenovo</Vendor>
+  <ExtractCommand>r1bfb14w.exe /VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"</ExtractCommand>
+  <ReleaseDate>2022-01-19</ReleaseDate>
+  <DiskSpaceNeeded>91173384</DiskSpaceNeeded>
+  <Reboot type="3" />
+  <Brand type="2" />
+  <PackageType type="2" />
+  <Install rc="0,259,3010" type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\r1bfb14w.exe /verysilent /DIR=%PACKAGEPATH%\TMP</Cmdline>
+  </Install>
+  <ManualInstall type="cmd" default="EN">
+    <Cmdline id="EN">%PACKAGEPATH%\r1bfb14w.exe</Cmdline>
+  </ManualInstall>
+  <Uninstall />
+  <DetectInstall>
+    <And>
+      <_Driver>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_00208086]]></HardwareID>
+        <HardwareID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_85051CF8]]></HardwareID>
+        <Date>2021-09-16</Date>
+        <Version>0.9.4.586^</Version>
+      </_Driver>
+      <_Driver>
+        <HardwareID><![CDATA[USB\VID_8087&PID_0AF1&REV_0100&MI_00]]></HardwareID>
+        <Date>2021-10-18</Date>
+        <Version>4.19041.5.7^</Version>
+      </_Driver>
+      <_Driver>
+        <HardwareID><![CDATA[USB\VID_8087&PID_0ACA&REV_0100&MI_04]]></HardwareID>
+        <Date>2021-09-16</Date>
+        <Version>0.9.4.586^</Version>
+      </_Driver>
+      <_Driver>
+        <HardwareID><![CDATA[MBFW\{101FD803-1CF4-4B9D-BDB2-3D606CB8A4F3}]]></HardwareID>
+        <Date>2021-10-18</Date>
+        <Version>18500.5903.0046.2^</Version>
+      </_Driver>
+    </And>
+  </DetectInstall>
+  <Dependencies>
+    <And>
+      <Or>
+        <And>
+          <_OS>
+            <OS>WIN10</OS>
+            <OS>WIN10.*</OS>
+            <OS>WIN10-ENT</OS>
+            <OS>WIN10-ENT.*</OS>
+            <OS>WIN10-PRO</OS>
+            <OS>WIN10-PRO.*</OS>
+          </_OS>
+          <_CPUAddressWidth>
+            <AddressWidth>64</AddressWidth>
+          </_CPUAddressWidth>
+          <_WindowsBuildVersion>
+            <Version>18362^</Version>
+          </_WindowsBuildVersion>
+        </And>
+        <_OS>
+          <OS>WIN11</OS>
+        </_OS>
+      </Or>
+      <Or>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_00208086]]></_PnPID>
+        <_PnPID><![CDATA[PCI\VEN_8086&DEV_7360&SUBSYS_85051CF8]]></_PnPID>
+      </Or>
+      <_Bios>
+        <Level>*</Level>
+        <Level>R1BET*</Level>
+        <Level>R1CET*</Level>
+      </_Bios>
+    </And>
+  </Dependencies>
+  <Files>
+    <Installer>
+      <File>
+        <Name>r1bfb14w.exe</Name>
+        <CRC>E795C795A8BBE8791E8DA0D031723103228C057C2B90BB5381527B9D112B9C23</CRC>
+        <Size>80310576</Size>
+      </File>
+    </Installer>
+    <Readme default="EN">
+      <File id="EN">
+        <Name>r1bfb14w.txt</Name>
+        <CRC>E02259EE80F2163B2916701EF438315E8791202AB2C4A26F19917285BE970C36</CRC>
+        <Size>13215</Size>
+      </File>
+    </Readme>
+  </Files>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" /><DigestValue>QghZKLlTrzEcrrAO6LU1yauNAQE=</DigestValue></Reference></SignedInfo><SignatureValue>g75f/XBES8QNWqDZqfjbfWqw5ZbFT/tuhaTu6otPoWe3T8+OegS1y9mB10NgpgDCDLXet8Efg58MvaKvYEGeQ7omBYB7ni9a/8lUGnUHcZAuywQyWjnpo72PQi8/gTamdhjz4D7h1LEhpt/AaK/iRDep9DuiuPwHZTU2cKySmLLwtgGW+Pqj1qkmminsCLmvvoono8YMiN2BxmL2VMbomoAp6d2Z+Ob9W4hPkEF5LyodsytiERav8E+f/5F51FGw7jnIEfoVj1q+I+n2KsflcU2NVXHAN7MMDAEy2/ZnJdXewhybjFix/zdfKjrab0JopavHP2IXnU+BIDSZFFSE6bFcaqiTlI3HanPeIAGZI9mSid34kmQqg/8SVkSX3BsREm1slT5Oa+rmljBAUOCkrFGUiKum27cWpTLJ+uVcJo2i31SbxGJNqEI0h8Y0sgb7N3PzxvO/ReknS1gVhoEMmIGRDQ97I52zapOnrUxxzQMjXP2/4gKlLY3dgkIpv3e0</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></Package>
