@@ -9,7 +9,7 @@ mod trust;
 #[cfg(windows)]
 mod windows;
 
-pub use sysreco::{Error as SysrecoError, SysrecoProbe};
+pub use sysreco::{Error as SysrecoError, SysrecoProbe, export as export_inventory};
 #[cfg(windows)]
 pub use trust::{is_elevated, verify_authenticode};
 #[cfg(windows)]

@@ -126,6 +126,78 @@ impl SystemProbe for SysrecoProbe {
     }
 }
 
+/// Writes an inventory in the `sysreco.xml` layout (only the tables the
+/// applicability engine reads), so `SysrecoProbe::parse` reads exports made by
+/// ThinkUpdate and by Lenovo's egather alike.
+pub fn export(machine_type: &str, probe: &dyn SystemProbe) -> String {
+    let os = probe.os();
+    let edition = match os.edition.as_deref() {
+        Some("PRO") => " Pro",
+        Some("ENT") => " Enterprise",
+        _ => "",
+    };
+    let mut x = String::new();
+    x.push_str("<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>\n<GATHERED_DATA>\n");
+    x.push_str(&format!("<GATHERER_VERSION>ThinkUpdate {}</GATHERER_VERSION>\n", env!("CARGO_PKG_VERSION")));
+    x.push_str("<SECTION ID=\"SYSTEM SUMMARY\">\n");
+    table(&mut x, "System Summary", &[("", vec![("System Model", machine_type.to_string()), ("BIOS Version", probe.bios_version().to_string())])]);
+    table(
+        &mut x,
+        "Operating System",
+        &[(
+            "",
+            vec![
+                ("Name", format!("Microsoft Windows {}{edition}", os.family.trim_start_matches("WIN"))),
+                ("Build", os.build.to_string()),
+                ("OS", os.family.clone()),
+                ("CPU Address Width", os.address_width.to_string()),
+            ],
+        )],
+    );
+    x.push_str("</SECTION>\n<SECTION ID=\"HARDWARE\">\n");
+    let mut fw_rows = vec![("Embedded Controller", vec![("Version", probe.ec_version().unwrap_or("").to_string())])];
+    for f in probe.firmware() {
+        fw_rows.push(("Device Firmware", vec![("HardwareIDs", f.hardware_id.clone()), ("FirmwareVersion", format!("{:X}", f.version))]));
+    }
+    table(&mut x, "Firmware Information", &fw_rows);
+    let dev_rows: Vec<_> = probe
+        .devices()
+        .iter()
+        .map(|d| {
+            (
+                "",
+                vec![
+                    ("HardwareID", d.ids.join(",")),
+                    ("CompatibleIDs", String::new()),
+                    ("DriverDate", d.driver_date.as_deref().unwrap_or("").replace('-', "")),
+                    ("DriverVersion", d.driver_version.clone().unwrap_or_default()),
+                ],
+            )
+        })
+        .collect();
+    table(&mut x, "Device Manager Hardware IDs", &dev_rows);
+    x.push_str("</SECTION>\n</GATHERED_DATA>\n");
+    x
+}
+
+type Row<'a> = (&'a str, Vec<(&'a str, String)>);
+
+fn table(x: &mut String, id: &str, rows: &[Row]) {
+    x.push_str(&format!("<TABLE ID=\"{}\">\n", esc(id)));
+    for (row_id, fields) in rows {
+        x.push_str(&format!("<ROW ID=\"{}\">\n", esc(row_id)));
+        for (name, value) in fields {
+            x.push_str(&format!("<STR ID=\"{}\">{}</STR>\n", esc(name), esc(value)));
+        }
+        x.push_str("</ROW>\n");
+    }
+    x.push_str(&format!("<ROWS>{}</ROWS>\n</TABLE>\n", rows.len()));
+}
+
+fn esc(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
 /// Text of the child element with attribute `ID="<id>"`.
 fn field(row: Node, id: &str) -> Option<String> {
     row.children()

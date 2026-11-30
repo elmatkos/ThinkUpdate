@@ -28,6 +28,16 @@ enum Command {
     Scan(ScanArgs),
     /// Download, verify and install applicable updates (requires administrator).
     Install(install::InstallArgs),
+    /// Save this machine's inventory (machine type, BIOS, OS, devices, drivers,
+    /// firmware) for `scan --inventory` on another computer.
+    Inventory(InventoryArgs),
+}
+
+#[derive(clap::Args)]
+struct InventoryArgs {
+    /// Output file (same format as Lenovo's egather sysreco.xml).
+    #[arg(long, value_name = "FILE")]
+    export: PathBuf,
 }
 
 /// Where to look for updates (shared by all commands).
@@ -66,7 +76,8 @@ struct ScanArgs {
     os: OsArg,
     #[command(flatten)]
     sources: SourceArgs,
-    /// Assess the machine described by a Lenovo inventory file (egather sysreco.xml) instead of this one.
+    /// Assess another machine from its inventory file instead of this one: written by
+    /// `thinkupdate inventory --export`, or Lenovo's egather sysreco.xml.
     #[arg(long, value_name = "SYSRECO_XML")]
     inventory: Option<PathBuf>,
     /// Also list packages that do not apply to this machine.
@@ -88,6 +99,7 @@ fn main() -> ExitCode {
     let result = match cli.command {
         Command::Scan(args) => scan(&args),
         Command::Install(args) => install::run(&args),
+        Command::Inventory(args) => export_inventory(&args),
     };
     match result {
         // `ExitCode` is limited to u8; Thin Installer codes need the full 32-bit exit.
@@ -167,6 +179,26 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
     }
 
     Ok(if applicable > 0 { TI_SCAN_FOUND } else { TI_SCAN_NONE })
+}
+
+#[cfg(windows)]
+fn export_inventory(args: &InventoryArgs) -> Result<i32, String> {
+    let probe = tu_platform::WindowsProbe::collect()?;
+    let xml = tu_platform::export_inventory(&probe.machine_type, &probe);
+    std::fs::write(&args.export, xml).map_err(|e| format!("{}: {e}", args.export.display()))?;
+    println!(
+        "Inventory of {} ({} devices, {} firmware entries) written to {}",
+        probe.machine_type,
+        probe.devices().len(),
+        probe.firmware().len(),
+        args.export.display()
+    );
+    Ok(0)
+}
+
+#[cfg(not(windows))]
+fn export_inventory(_args: &InventoryArgs) -> Result<i32, String> {
+    Err("inventory export requires Windows".into())
 }
 
 /// Prints the machine header and returns the repository target for it.
