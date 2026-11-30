@@ -31,7 +31,19 @@ enum Command {
     /// Save this machine's inventory (machine type, BIOS, OS, devices, drivers,
     /// firmware) for `scan --inventory` on another computer.
     Inventory(InventoryArgs),
+    /// Show the install history (data_dir\history.jsonl).
+    History(HistoryArgs),
 }
+
+#[derive(clap::Args)]
+struct HistoryArgs {
+    /// Configuration file (for data_dir).
+    #[arg(long, value_name = "FILE")]
+    config: Option<PathBuf>,
+}
+
+/// Install history file name inside the data folder.
+pub(crate) const HISTORY_FILE: &str = "history.jsonl";
 
 #[derive(clap::Args)]
 struct InventoryArgs {
@@ -100,6 +112,7 @@ fn main() -> ExitCode {
         Command::Scan(args) => scan(&args),
         Command::Install(args) => install::run(&args),
         Command::Inventory(args) => export_inventory(&args),
+        Command::History(args) => show_history(&args),
     };
     match result {
         // `ExitCode` is limited to u8; Thin Installer codes need the full 32-bit exit.
@@ -112,7 +125,7 @@ fn main() -> ExitCode {
 }
 
 fn scan(args: &ScanArgs) -> Result<i32, String> {
-    let (_config, sources, config_label) = args.sources.resolve()?;
+    let (config, sources, config_label) = args.sources.resolve()?;
 
     if let Some(mtm) = &args.mtm {
         return list_offer(mtm, args.os, &sources, &config_label);
@@ -125,7 +138,7 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
             let machine = p.machine_type.clone();
             (Box::new(p), machine)
         }
-        None => live_probe()?,
+        None => live_probe(&config)?,
     };
     let target = target_of(probe.as_ref(), &machine)?;
     let loaded = load(&sources, &target, &config_label)?;
@@ -179,6 +192,30 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
     }
 
     Ok(if applicable > 0 { TI_SCAN_FOUND } else { TI_SCAN_NONE })
+}
+
+fn show_history(args: &HistoryArgs) -> Result<i32, String> {
+    let (config, _) = Config::load(args.config.as_deref())?;
+    let path = config.data_dir().join(HISTORY_FILE);
+    let (records, bad) = tu_install::history::read(&path)?;
+    println!("History: {}", path.display());
+    println!("{:<20} {:<10} {:<6} {:<22} {:<16} TITLE", "TIME (UTC)", "RESULT", "EXIT", "ID", "VERSION");
+    for r in &records {
+        println!(
+            "{:<20} {:<10} {:<6} {:<22} {:<16} {}{}",
+            r.time_utc,
+            r.result,
+            r.exit_code.map_or("-".into(), |c| c.to_string()),
+            r.package_id,
+            r.version,
+            r.title,
+            r.detail.as_deref().map(|d| format!("  [{d}]")).unwrap_or_default()
+        );
+    }
+    if bad > 0 {
+        eprintln!("warning: {bad} unreadable line(s)");
+    }
+    Ok(0)
 }
 
 #[cfg(windows)]
@@ -265,14 +302,19 @@ fn list_offer(mtm: &str, os: OsArg, sources: &[tu_repo::Source], config_label: &
 }
 
 #[cfg(windows)]
-pub(crate) fn live_probe() -> Result<(Box<dyn SystemProbe>, String), String> {
-    let p = tu_platform::WindowsProbe::collect()?;
+pub(crate) fn live_probe(config: &Config) -> Result<(Box<dyn SystemProbe>, String), String> {
+    let mut p = tu_platform::WindowsProbe::collect()?;
+    let (records, bad) = tu_install::history::read(&config.data_dir().join(HISTORY_FILE))?;
+    if bad > 0 {
+        eprintln!("warning: {bad} unreadable line(s) in the install history");
+    }
+    p.set_installed_packages(tu_install::history::installed_versions(&records));
     let machine = p.machine_type.clone();
     Ok((Box::new(p), machine))
 }
 
 #[cfg(not(windows))]
-pub(crate) fn live_probe() -> Result<(Box<dyn SystemProbe>, String), String> {
+pub(crate) fn live_probe(_config: &Config) -> Result<(Box<dyn SystemProbe>, String), String> {
     Err("scanning the live system requires Windows; use --inventory".into())
 }
 

@@ -1,11 +1,11 @@
 //! `thinkupdate install`: Thin Installer `-action INSTALL` equivalent.
 
-use crate::{SourceArgs, load, severity_name, target_of};
+use crate::{HISTORY_FILE, SourceArgs, load, severity_name, target_of};
 use std::path::PathBuf;
 use std::process::Command;
 use tu_catalog::{Package, Severity};
 use tu_detect::{Context, Status, SystemProbe, assess};
-use tu_install::{Options, Outcome, install};
+use tu_install::{Options, Outcome, history, install};
 use tu_repo::{Candidate, UreqHttp};
 
 /// Thin Installer INSTALL exit code: updates installed, restart required.
@@ -66,7 +66,7 @@ pub fn run(args: &InstallArgs) -> Result<i32, String> {
         return Err("install requires an elevated (administrator) prompt".into());
     }
     let (config, sources, label) = args.sources.resolve()?;
-    let (probe, machine) = crate::live_probe()?;
+    let (probe, machine) = crate::live_probe(&config)?;
     let target = target_of(probe.as_ref(), &machine)?;
     let loaded = load(&sources, &target, &label)?;
 
@@ -84,58 +84,101 @@ pub fn run(args: &InstallArgs) -> Result<i32, String> {
         return Ok(0);
     }
 
-    let work_dir = config.work_dir.clone().unwrap_or_else(default_work_dir);
-    let opts = Options { work_dir, keep_files: args.keep_files };
+    let data_dir = config.data_dir();
+    let opts = Options { work_dir: config.work_dir(), keep_files: args.keep_files };
+    let history_path = data_dir.join(HISTORY_FILE);
+    let mut log = Log::create(&data_dir.join("logs"))?;
+    log.line(&format!("ThinkUpdate {} install, {}", env!("CARGO_PKG_VERSION"), history::utc_now()));
+    log.line(&format!("Machine {machine}, BIOS {}, {} build {}", probe.bios_version(), probe.os().family, probe.os().build));
+    for (c, _) in &plan {
+        log.line(&format!("planned {} {}", c.package.id, c.package.version));
+    }
+
     let http = UreqHttp::new();
     let (mut failed, mut reboot_needed) = (0, false);
     for (c, _) in &plan {
         let p = &c.package;
-        println!("\n[{}] {}", p.id, p.title);
-        if p.package_type.0 == 3
-            && let Err(e) = suspend_bitlocker()
+        log.line(&format!("
+[{}] {}", p.id, p.title));
+        let outcome = if p.package_type.0 == 3
+            && let Err(e) = suspend_bitlocker(&mut log)
         {
-            println!("  FAILED  BitLocker could not be suspended: {e}");
-            failed += 1;
-            continue;
-        }
-        let outcome = install(c, &http, &opts, &mut |line| println!("  {line}"));
+            Outcome::Failed { stage: tu_install::Stage::Install, message: format!("BitLocker could not be suspended: {e}") }
+        } else {
+            install(c, &http, &opts, &mut |line| log.line(&format!("  {line}")))
+        };
         match &outcome {
             Outcome::Installed { exit_code } => {
-                println!("  OK (exit {exit_code})");
+                log.line(&format!("  OK (exit {exit_code})"));
                 reboot_needed |= matches!(p.reboot.0, 3 | 5) || *exit_code == 3010;
             }
-            Outcome::Cancelled { exit_code } => println!("  CANCELLED (exit {exit_code})"),
-            Outcome::Skipped { reason } => println!("  SKIPPED  {reason}"),
+            Outcome::Cancelled { exit_code } => log.line(&format!("  CANCELLED (exit {exit_code})")),
+            Outcome::Skipped { reason } => log.line(&format!("  SKIPPED  {reason}")),
             Outcome::Failed { stage, message } => {
-                println!("  FAILED at {stage:?}: {message}");
+                log.line(&format!("  FAILED at {stage:?}: {message}"));
                 failed += 1;
             }
         }
+        if let Err(e) = history::append(&history_path, &history::Record::new(c, &outcome)) {
+            log.line(&format!("  warning: history not written: {e}"));
+        }
         if matches!(outcome, Outcome::Installed { .. }) && matches!(p.reboot.0, 1 | 4) {
-            println!("  The package restarts or shuts down the machine by itself.");
+            log.line("  The package restarts or shuts down the machine by itself.");
             break;
         }
     }
 
-    println!();
+    log.line("");
     if failed > 0 {
-        println!("{failed} package(s) failed.");
+        log.line(&format!("{failed} package(s) failed."));
     }
     if reboot_needed {
         if args.noreboot {
-            println!("A restart is required to complete the installation.");
+            log.line("A restart is required to complete the installation.");
         } else {
             schedule_restart()?;
-            println!("Restarting in {} minutes (cancel with: shutdown /a).", REBOOT_DELAY_SECONDS / 60);
+            log.line(&format!("Restarting in {} minutes (cancel with: shutdown /a).", REBOOT_DELAY_SECONDS / 60));
         }
     }
-    Ok(if failed > 0 {
+    let code = if failed > 0 {
         1
     } else if reboot_needed {
         EXIT_REBOOT_REQUIRED
     } else {
         0
-    })
+    };
+    log.line(&format!("exit code {code}"));
+    if let Some(path) = &log.path {
+        println!("Log: {}", path.display());
+    }
+    Ok(code)
+}
+
+/// Writes every line to the console and to `logs\install_<UTC time>.log`.
+struct Log {
+    file: Option<std::fs::File>,
+    path: Option<PathBuf>,
+}
+
+impl Log {
+    fn create(dir: &std::path::Path) -> Result<Self, String> {
+        std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+        let stamp: String = history::utc_now().chars().filter(char::is_ascii_digit).collect();
+        let path = dir.join(format!("install_{stamp}.log"));
+        let file = std::fs::File::create(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        Ok(Self { file: Some(file), path: Some(path) })
+    }
+
+    fn line(&mut self, text: &str) {
+        use std::io::Write;
+        println!("{text}");
+        if let Some(f) = &mut self.file
+            && writeln!(f, "{text}").is_err()
+        {
+            eprintln!("warning: log file write failed; continuing without it");
+            self.file = None;
+        }
+    }
 }
 
 /// Applicable packages that pass the filters, in installation order: no reboot,
@@ -170,11 +213,6 @@ fn select<'a>(candidates: &'a [Candidate], probe: &dyn SystemProbe, args: &Insta
     plan
 }
 
-fn default_work_dir() -> PathBuf {
-    let base = std::env::var_os("ProgramData").unwrap_or_else(|| "C:\\ProgramData".into());
-    PathBuf::from(base).join("ThinkUpdate").join("work")
-}
-
 #[cfg(windows)]
 fn elevated() -> bool {
     tu_platform::is_elevated()
@@ -192,7 +230,7 @@ fn system32(exe: &str) -> PathBuf {
 
 /// Suspends BitLocker on the system drive for one restart before a BIOS update,
 /// otherwise the changed measurements trigger BitLocker recovery at boot.
-fn suspend_bitlocker() -> Result<(), String> {
+fn suspend_bitlocker(log: &mut Log) -> Result<(), String> {
     let drive = std::env::var("SystemDrive").unwrap_or_else(|_| "C:".into());
     let ps = system32("WindowsPowerShell\\v1.0\\powershell.exe");
     let script = format!(
@@ -206,7 +244,7 @@ fn suspend_bitlocker() -> Result<(), String> {
     if !out.status.success() {
         return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
     }
-    println!("  BitLocker on {drive}: {}", String::from_utf8_lossy(&out.stdout).trim());
+    log.line(&format!("  BitLocker on {drive}: {}", String::from_utf8_lossy(&out.stdout).trim()));
     Ok(())
 }
 

@@ -1,13 +1,66 @@
 # ThinkUpdate
 
-A Rust successor to Lenovo System Update / Thin Installer that also covers
-BIOS configuration (Think BIOS Config Tool) and certificate-based BIOS
-authentication (Lenovo BIOS Certificates Tool).
+A Rust successor to Lenovo System Update / Thin Installer that will also cover
+Update Retriever (repository management), BIOS configuration (Think BIOS
+Config Tool) and certificate-based BIOS authentication (Lenovo BIOS
+Certificates Tool).
 
-**Status:** Phase 1 - `scan` works online and offline; install is next
-(see [PLAN.md](PLAN.md), findings in [docs/phase0-findings.md](docs/phase0-findings.md)).
+**Status:** Phase 1 - scan and install work online and offline and match Lenovo
+Thin Installer on the test machine (X1 Carbon Gen 14, 42/42 packages).
+Plan: [PLAN.md](PLAN.md). Findings and verified behaviour:
+[docs/phase0-findings.md](docs/phase0-findings.md).
 
 Repository: https://github.com/elmatkos/ThinkUpdate (private)
+
+## Features
+
+- Lenovo online catalog or offline repositories (local/UNC folder in Thin
+  Installer / Update Retriever layout, including `database.xml`), configured
+  in `thinkupdate.toml`.
+- Every package descriptor's Lenovo XML signature is verified; installer files
+  must match the signed size + hash and carry a valid Authenticode signature
+  before anything runs.
+- Applicability rules evaluated like Thin Installer (devices, drivers, BIOS,
+  EC, firmware/ESRT, OS, registry, files, external detection).
+- Thin Installer compatible filters and exit codes; BitLocker is suspended
+  before BIOS updates; install log and history.
+- Single portable `thinkupdate.exe` (static C runtime, no installation needed).
+
+## Usage
+
+```
+thinkupdate scan                                  # repositories from thinkupdate.toml, else Lenovo online
+thinkupdate scan --repository \\server\ThinkRepo  # offline: Thin Installer / Update Retriever folder
+thinkupdate scan --all --trace n4ouj10w           # include not-applicable packages; rule trace of one
+thinkupdate scan 21C9 [--os win10]                # what is offered for a machine type (no assessment)
+thinkupdate scan --inventory pc.xml               # assess another machine from its inventory
+
+thinkupdate install --dry-run                     # show the plan
+thinkupdate install --search A                    # install (administrator); default: reboot type 0 only
+thinkupdate install --include-reboot 3 --noreboot # also packages needing a restart; exit 3010, no restart
+thinkupdate install --package n4otx18w,n4ogi07w   # only these packages
+
+thinkupdate inventory --export pc.xml             # save this machine's inventory (sysreco.xml format)
+thinkupdate history                               # install history
+```
+
+| Option | Thin Installer equivalent | Meaning |
+|---|---|---|
+| `--search C\|R\|A` | `-search` | critical / + recommended (default) / all |
+| `--package-types 1,2,3,4` | `-packagetypes` | application, driver, BIOS, firmware |
+| `--include-reboot 1,3,4,5` | `-includerebootpackages` | reboot types besides 0; 5 = BIOS/firmware |
+| `--noreboot` | `-noreboot` | no restart, exit 3010 when one is needed |
+| `--repository <folder\|lenovo>` | `-repository` | overrides the configured repositories |
+
+Exit codes: `scan` 10000 (nothing applicable) / 10001 (updates found);
+`install` 0 / 3010 (restart required) / 1 (a package failed); errors 1.
+
+## Configuration
+
+Copy [`apps/thinkupdate-cli/thinkupdate.toml.example`](apps/thinkupdate-cli/thinkupdate.toml.example)
+to `thinkupdate.toml` next to `thinkupdate.exe`, or pass `--config <file>`.
+It defines the repositories (in search order), `data_dir` (logs,
+`history.jsonl`; default `%ProgramData%\ThinkUpdate`) and `work_dir`.
 
 ## Structure
 
@@ -15,36 +68,22 @@ Repository: https://github.com/elmatkos/ThinkUpdate (private)
 crates/
   tu-xmlsig     XMLDSig verification of descriptors (pinned Lenovo signing CAs)
   tu-catalog    Lenovo catalog + package descriptor model and parser
-  tu-detect     applicability rule engine (And/Or/Not, _Bios, _Driver, ...)
-  tu-platform   system probes: live Windows (registry, SetupAPI, ESRT) and
-                offline Lenovo inventory (egather sysreco.xml)
-  tu-repo       update sources: Lenovo catalog, local/UNC folders in Thin
-                Installer / Update Retriever layout (database.xml)
+  tu-detect     applicability rule engine
+  tu-platform   live Windows probe (registry, SetupAPI, ESRT), inventory
+                import/export, Authenticode, elevation
+  tu-repo       update sources: Lenovo catalog, folder repositories, database.xml
+  tu-install    fetch, verify, extract, install, exit codes, install history
 apps/
-  thinkupdate-cli   `thinkupdate.exe`
-planned: tu-install, tu-bios (phase 2), tu-bioscert (phase 3), GUI (phase 5)
+  thinkupdate-cli   thinkupdate.exe
 ```
+
+Planned: Update Retriever replacement (`thinkupdate repo`), BIOS settings over
+WMI (phase 2), certificate-based BIOS authentication (phase 3), GUI.
 
 ## Build
 
 ```
-cargo build --release          # target\release\thinkupdate.exe (static CRT, no VC++ runtime needed)
+cargo build --release          # target\release\thinkupdate.exe
 cargo test --release
 cargo clippy --all-targets
 ```
-
-## Usage
-
-```
-thinkupdate scan                                  # repositories from thinkupdate.toml, else Lenovo online
-thinkupdate scan --repository \\server\ThinkRepo  # offline: Thin Installer / Update Retriever folder
-thinkupdate scan --repository lenovo --all        # online, include not-applicable packages
-thinkupdate scan --trace n4ouj10w                 # rule evaluation trace of one package
-thinkupdate scan --inventory sysreco.xml          # assess another machine from its Lenovo inventory
-```
-
-Exit codes follow Thin Installer's SCAN action: `10000` no applicable
-updates, `10001` applicable updates found, `1` error.
-
-Configuration: copy [`apps/thinkupdate-cli/thinkupdate.toml.example`](apps/thinkupdate-cli/thinkupdate.toml.example)
-to `thinkupdate.toml` next to the executable, or pass `--config <file>`.

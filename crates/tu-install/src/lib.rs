@@ -4,6 +4,8 @@
 //! and hash recorded in the signed descriptor and, for `.exe`/`.msi`, carries a
 //! valid Authenticode signature.
 
+pub mod history;
+
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::Command;

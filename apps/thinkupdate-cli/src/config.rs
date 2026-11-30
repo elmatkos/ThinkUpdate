@@ -13,6 +13,10 @@ pub const FILE_NAME: &str = "thinkupdate.toml";
 #[derive(Debug, Deserialize, Default)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
+    /// Folder for logs, install history and (by default) the work folder.
+    /// Default `%ProgramData%\ThinkUpdate`.
+    #[serde(default)]
+    pub data_dir: Option<PathBuf>,
     /// Working folder for downloads and extraction (default
     /// `%ProgramData%\ThinkUpdate\work`). Must not contain spaces.
     #[serde(default)]
@@ -48,6 +52,17 @@ fn default_statuses() -> Vec<String> {
 }
 
 impl Config {
+    pub fn data_dir(&self) -> PathBuf {
+        self.data_dir.clone().unwrap_or_else(|| {
+            let base = std::env::var_os("ProgramData").unwrap_or_else(|| r"C:\ProgramData".into());
+            PathBuf::from(base).join("ThinkUpdate")
+        })
+    }
+
+    pub fn work_dir(&self) -> PathBuf {
+        self.work_dir.clone().unwrap_or_else(|| self.data_dir().join("work"))
+    }
+
     /// Loads the configuration; `explicit` must exist when given.
     pub fn load(explicit: Option<&Path>) -> Result<(Self, Option<PathBuf>), String> {
         let path = match explicit {

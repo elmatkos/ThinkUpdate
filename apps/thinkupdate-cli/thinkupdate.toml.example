@@ -11,6 +11,9 @@
 # Package descriptors must carry a valid Lenovo XML signature in every
 # repository type; unsigned or modified descriptors are rejected.
 
+# Folder for logs\install_*.log and history.jsonl (default: %ProgramData%\ThinkUpdate).
+# data_dir = 'C:\ProgramData\ThinkUpdate'
+
 # Working folder for downloads and extraction during install
 # (default: %ProgramData%\ThinkUpdate\work). Must not contain spaces.
 # work_dir = 'C:\ProgramData\ThinkUpdate\work'

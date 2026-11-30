@@ -4,6 +4,7 @@
 //! PnP devices and their drivers; version.dll for file versions. The FFI is
 //! confined to `devices()` and `file_version()` below.
 
+use std::collections::HashMap;
 use std::path::Path;
 use std::process::Command;
 use std::time::{Duration, Instant};
@@ -32,9 +33,16 @@ pub struct WindowsProbe {
     ec: Option<String>,
     devices: Vec<Device>,
     firmware: Vec<Firmware>,
+    /// Installed package versions by descriptor name (upper case), from the install history.
+    installed: HashMap<String, String>,
 }
 
 impl WindowsProbe {
+    /// Supplies installed package versions (descriptor name -> version) for `_Coreq`.
+    pub fn set_installed_packages(&mut self, installed: HashMap<String, String>) {
+        self.installed = installed;
+    }
+
     /// Collects the system facts once; rule evaluation then works from this snapshot
     /// (registry, file and external queries stay live).
     pub fn collect() -> Result<Self, String> {
@@ -73,6 +81,7 @@ impl WindowsProbe {
             ec,
             devices: devices()?,
             firmware: esrt(),
+            installed: HashMap::new(),
         })
     }
 
@@ -135,9 +144,9 @@ impl SystemProbe for WindowsProbe {
             std::thread::sleep(Duration::from_millis(100));
         }
     }
-    fn installed_package_version(&self, _name: &str) -> Option<String> {
-        // No install history yet: `_Coreq` evaluates false (fail closed).
-        None
+    fn installed_package_version(&self, name: &str) -> Option<String> {
+        // Only packages installed by ThinkUpdate are known; others evaluate false (fail closed).
+        self.installed.get(&name.to_ascii_uppercase()).cloned()
     }
 }
 
