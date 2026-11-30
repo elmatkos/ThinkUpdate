@@ -143,3 +143,21 @@ fn user_context_and_spaces_are_refused() {
     let spaced = Options { work_dir: PathBuf::from(r"C:\Program Files\x"), keep_files: false };
     assert!(matches!(install(&c, &NoHttp, &spaced, &mut |_| {}), Outcome::Failed { stage: Stage::Fetch, .. }));
 }
+
+#[cfg(windows)]
+#[test]
+fn extract_and_install_share_the_package_folder() {
+    // Mirrors n4ogi07w: extract into %PACKAGEPATH%, then run the original
+    // installer and an extracted file from the same folder.
+    let repo = temp_dir("repo-extract");
+    let work = temp_dir("work-extract");
+    let mut c = folder_candidate(
+        &repo,
+        b"payload",
+        r"if exist %PACKAGEPATH%\payload.dat if exist %PACKAGEPATH%\extracted.txt (exit /b 0) else (exit /b 9)",
+        vec![0],
+    );
+    c.package.extract_command = Some(r"echo x> %PACKAGEPATH%\extracted.txt".into());
+    let mut lines = Vec::new();
+    assert_eq!(install(&c, &NoHttp, &opts(&work), &mut |l| lines.push(l.to_string())), Outcome::Installed { exit_code: 0 }, "{lines:?}");
+}

@@ -65,22 +65,19 @@ pub fn install(candidate: &Candidate, http: &dyn Http, opts: &Options, log: &mut
         }
     }
 
-    let package_path = match &pkg.extract_command {
-        Some(cmd) => {
-            let target = work.join("x");
-            if let Err(e) = std::fs::create_dir_all(&target) {
-                return Outcome::Failed { stage: Stage::Extract, message: e.to_string() };
-            }
-            let line = expand_package_path(cmd, &target);
-            log(&format!("extract: {line}"));
-            match run_cmd(&line, &work, INSTALL_TIMEOUT) {
-                Ok(0) => target,
-                Ok(code) => return Outcome::Failed { stage: Stage::Extract, message: format!("extract exited with {code}") },
-                Err(message) => return Outcome::Failed { stage: Stage::Extract, message },
-            }
+    // `%PACKAGEPATH%` is the single package folder: files are fetched there, the
+    // extract command unpacks into it and the install command runs from it
+    // (install lines reference both extracted files and the original installer).
+    let package_path = work.clone();
+    if let Some(cmd) = &pkg.extract_command {
+        let line = expand_package_path(cmd, &package_path);
+        log(&format!("extract: {line}"));
+        match run_cmd(&line, &package_path, INSTALL_TIMEOUT) {
+            Ok(0) => {}
+            Ok(code) => return Outcome::Failed { stage: Stage::Extract, message: format!("extract exited with {code}") },
+            Err(message) => return Outcome::Failed { stage: Stage::Extract, message },
         }
-        None => work.clone(),
-    };
+    }
 
     let result = match &pkg.install.kind {
         InstallKind::Cmd { command_line, .. } => {

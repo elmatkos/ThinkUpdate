@@ -196,3 +196,15 @@ captured registry facts, expected statuses).
   `_Driver` decided by Version, OS family matching, BIOS level prefixes.
   Still unexercised by this baseline: BIOS level without `*`, `_ExternalDetection`,
   `_FileVersion`/`_FileExists`, `_Coreq`.
+
+## 9. Installation semantics (verified on X1C14, 2026-11-30)
+
+- `%PACKAGEPATH%` is one folder per package: installer files are placed there,
+  `ExtractCommand` (Inno Setup `/VERYSILENT /DIR=%PACKAGEPATH% /EXTRACT="YES"`)
+  unpacks into the same folder, and the install command runs from it, often
+  re-running the original installer (`%PACKAGEPATH%\n4ogi07w.exe /verysilent
+  /DIR=%PACKAGEPATH%\TMP`). A separate extract sub-folder breaks these packages.
+- `thinkupdate install --package n4otx18w,n4ogi07w` (reboot type 0) installed
+  both from the offline repository in 13 s; Windows shows the TapToXService
+  running and Goodix driver 3.4.57.3010; Thin Installer run afterwards agrees
+  (42/42, both Installed).
