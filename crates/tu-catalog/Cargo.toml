@@ -1,0 +1,18 @@
+[package]
+name = "tu-catalog"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+roxmltree = "0.21.2"
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+tu-xmlsig = { path = "../tu-xmlsig" }
+
+[lints]
+workspace = true

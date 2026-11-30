@@ -5,7 +5,8 @@ Win10 + Win11 catalogs (94 catalogs), 1474 unique descriptors, ~29 MB.
 Regenerate with `tools/fetch-corpus.ps1`, summarize with `tools/analyze-corpus.ps1`,
 verify signatures with `tools/verify-signatures.ps1` (Windows PowerShell 5.1).
 
-All 47 tried MTMs had both Win10 and Win11 catalogs. Catalog availability is
+All 47 tried MTMs had both Win10 and Win11 catalogs; two are empty
+(`<packages count="0" />`: 10MQ_Win11, 30C1_Win11), which is valid. Catalog availability is
 therefore not a reliable "supported OS" signal; applicability comes from rules.
 
 ## 1. Catalog
@@ -53,7 +54,13 @@ Usually present: `ExtractCommand`, `Brand`, `DetectVersion` (1448),
 | `DetectVersion@type` | `Inf` (1274), `File` (158, child `File`), `Registry` (16, child `Registry/Key`, `ValueName`) |
 | `File@id`, `Readme@default` | `EN`, `AR` |
 
-`Files/*/File/CRC` is a **SHA-256** hex digest, plus `Size`.
+`Files/*/File/CRC` is a **SHA-256** hex digest, plus `Size` - except 15 file
+entries in 8 descriptors from 2017 that carry a 40-hex **SHA-1**. Decision:
+accept SHA-1 (Lenovo-produced files, no attacker-chosen collision; Authenticode
+is checked as well) and log it.
+
+`DetectVersion` is a version source, not a rule: `Inf` = list of `_PnPID`,
+`File` = `<File>path</File>`, `Registry` = `<Registry><Key/><ValueName/></Registry>`.
 Command lines use `%PACKAGEPATH%`.
 
 ## 3. Rule nodes (DetectInstall / Dependencies / SeverityOverride)
@@ -91,6 +98,13 @@ operators (ranges) to be derived from the corpus in phase 1.
 - Chains (ignoring time) build to 4 roots: DigiCert Trusted Root G4 (1174),
   VeriSign Universal Root (160), DigiCert Assured ID Root CA (130),
   VeriSign Class 3 Public Primary G5 (10).
+
+Implemented in `crates/tu-xmlsig` (own C14N over roxmltree, RustCrypto RSA);
+all 1474 corpus signatures verify. Pinned issuing CAs (`crates/tu-xmlsig/certs/`):
+DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, DigiCert SHA2 Assured ID
+Code Signing CA, Symantec Class 3 SHA256 Code Signing CA (and -G2). A future
+Lenovo signing cert from a new CA will be rejected until the list is updated
+(fails closed). The 2015 certificate encodes `O=LENOVO` as TeletexString.
 
 Trust policy for the Rust verifier: valid signature + chain to one of these
 roots ignoring time validity + leaf subject `O=Lenovo` (case-insensitive) +
