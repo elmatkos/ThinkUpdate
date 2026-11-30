@@ -146,3 +146,22 @@ fn first_source_wins_for_duplicate_ids() {
     assert_eq!(loaded.candidates.len(), 1);
     assert!(matches!(&loaded.candidates[0].origin, Origin::Folder { dir } if dir.starts_with(&a)));
 }
+
+#[test]
+fn update_retriever_database_round_trips() {
+    let xml = std::fs::read_to_string(testdata().join("urrepo/database.xml")).unwrap();
+    let original = database::parse(&xml).unwrap();
+    let written = database::write(&original);
+    assert_eq!(database::parse(&written).unwrap(), original);
+    assert!(written.starts_with("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Database version=\"301\">"));
+    let first = &original[0];
+    assert_eq!((first.id.as_str(), first.kind.as_str(), first.size), ("hvsw09ww", "Quest", 530301984));
+    assert_eq!(first.previous_status, "Active");
+}
+
+#[test]
+fn release_date_format() {
+    assert_eq!(database::release_date("2022-03-02"), "02-Mar-22");
+    assert_eq!(database::release_date("2016-04-20"), "20-Apr-16");
+    assert_eq!(database::release_date("garbage"), "garbage");
+}

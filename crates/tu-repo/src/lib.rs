@@ -4,7 +4,7 @@
 //!
 //! Every descriptor's XML signature is verified regardless of the source.
 
-mod database;
+pub mod database;
 
 pub use database::DbPackage;
 
@@ -54,13 +54,13 @@ impl TargetOs {
     pub fn from_build(build: u32) -> Self {
         if build >= 22000 { Self::Win11 } else { Self::Win10 }
     }
-    fn catalog_name(self) -> &'static str {
+    pub fn catalog_name(self) -> &'static str {
         match self {
             Self::Win10 => "Win10",
             Self::Win11 => "Win11",
         }
     }
-    fn database_name(self) -> &'static str {
+    pub fn database_name(self) -> &'static str {
         match self {
             Self::Win10 => "Windows 10",
             Self::Win11 => "Windows 11",

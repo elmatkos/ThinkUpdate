@@ -1,12 +1,12 @@
 # ThinkUpdate
 
-A Rust successor to Lenovo System Update / Thin Installer that will also cover
-Update Retriever (repository management), BIOS configuration (Think BIOS
-Config Tool) and certificate-based BIOS authentication (Lenovo BIOS
-Certificates Tool).
+A Rust successor to Lenovo System Update / Thin Installer and Update Retriever
+for Lenovo Think devices, planned to also cover BIOS configuration and
+certificate-based BIOS authentication. Not an official Lenovo tool.
 
-**Status:** Phase 1 - scan and install work online and offline and match Lenovo
-Thin Installer on the test machine (X1 Carbon Gen 14, 42/42 packages).
+**Status:** scan, install and repository management work online and offline;
+results match Lenovo Thin Installer on the test machine (X1 Carbon Gen 14,
+42/42 packages), and Thin Installer accepts repositories built by ThinkUpdate.
 Plan: [PLAN.md](PLAN.md). Findings and verified behaviour:
 [docs/phase0-findings.md](docs/phase0-findings.md).
 
@@ -24,6 +24,9 @@ Repository: https://github.com/elmatkos/ThinkUpdate (private)
   EC, firmware/ESRT, OS, registry, files, external detection).
 - Thin Installer compatible filters and exit codes; BitLocker is suspended
   before BIOS updates; install log and history.
+- Update Retriever replacement: build and maintain repositories
+  (`database.xml` + `database.xsd`) usable by ThinkUpdate, Thin Installer and
+  System Update; existing Update Retriever repositories can be managed too.
 - Single portable `thinkupdate.exe` (static C runtime, no installation needed).
 
 ## Usage
@@ -40,6 +43,12 @@ thinkupdate install --search A                    # install (administrator); def
 thinkupdate install --include-reboot 3 --noreboot # also packages needing a restart; exit 3010, no restart
 thinkupdate install --package n4otx18w,n4ogi07w   # only these packages
 
+thinkupdate repo add D:\Repo --mtm 21V8,20KH --os win11,win10   # download + verify into a repository
+thinkupdate repo refresh D:\Repo                  # new packages for all machine types in the repository
+thinkupdate repo list D:\Repo [--mtm 21V8]
+thinkupdate repo set D:\Repo --package n4ouj10w --status Test [--severity Critical]
+thinkupdate repo remove D:\Repo --package n4ouj10w
+
 thinkupdate inventory --export pc.xml             # save this machine's inventory (sysreco.xml format)
 thinkupdate history                               # install history
 ```
@@ -53,7 +62,8 @@ thinkupdate history                               # install history
 | `--repository <folder\|lenovo>` | `-repository` | overrides the configured repositories |
 
 Exit codes: `scan` 10000 (nothing applicable) / 10001 (updates found);
-`install` 0 / 3010 (restart required) / 1 (a package failed); errors 1.
+`install` 0 / 3010 (restart required) / 1 (a package failed); `repo add/refresh`
+0 / 1 (a package could not be added); errors 1.
 
 ## Configuration
 
@@ -73,12 +83,13 @@ crates/
                 import/export, Authenticode, elevation
   tu-repo       update sources: Lenovo catalog, folder repositories, database.xml
   tu-install    fetch, verify, extract, install, exit codes, install history
+  tu-retriever  repository builder (Update Retriever replacement)
 apps/
   thinkupdate-cli   thinkupdate.exe
 ```
 
-Planned: Update Retriever replacement (`thinkupdate repo`), BIOS settings over
-WMI (phase 2), certificate-based BIOS authentication (phase 3), GUI.
+Planned: BIOS settings over WMI (phase 2), certificate-based BIOS
+authentication (phase 3), MSI installer (WiX), GUI.
 
 ## Build
 

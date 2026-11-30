@@ -42,14 +42,14 @@ pub struct InstallArgs {
 }
 
 #[derive(Clone, Copy, clap::ValueEnum)]
-enum Search {
+pub(crate) enum Search {
     C,
     R,
     A,
 }
 
 impl Search {
-    fn accepts(self, s: Severity) -> bool {
+    pub(crate) fn accepts(self, s: Severity) -> bool {
         match self {
             Search::C => s == Severity::Critical,
             Search::R => matches!(s, Severity::Critical | Severity::Recommended),

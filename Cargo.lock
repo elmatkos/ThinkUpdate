@@ -952,6 +952,7 @@ dependencies = [
  "tu-install",
  "tu-platform",
  "tu-repo",
+ "tu-retriever",
 ]
 
 [[package]]
@@ -1085,6 +1086,15 @@ dependencies = [
  "thiserror",
  "tu-catalog",
  "ureq",
+]
+
+[[package]]
+name = "tu-retriever"
+version = "0.1.0"
+dependencies = [
+ "tu-catalog",
+ "tu-install",
+ "tu-repo",
 ]
 
 [[package]]

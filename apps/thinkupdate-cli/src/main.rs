@@ -2,6 +2,7 @@
 
 mod config;
 mod install;
+mod repo;
 
 use clap::{Parser, Subcommand};
 use config::{Config, Repository};
@@ -31,6 +32,8 @@ enum Command {
     /// Save this machine's inventory (machine type, BIOS, OS, devices, drivers,
     /// firmware) for `scan --inventory` on another computer.
     Inventory(InventoryArgs),
+    /// Build and maintain an update repository (Update Retriever replacement).
+    Repo(repo::RepoArgs),
     /// Show the install history (data_dir\history.jsonl).
     History(HistoryArgs),
 }
@@ -101,9 +104,18 @@ struct ScanArgs {
 }
 
 #[derive(Clone, Copy, clap::ValueEnum)]
-enum OsArg {
+pub(crate) enum OsArg {
     Win10,
     Win11,
+}
+
+impl From<OsArg> for TargetOs {
+    fn from(os: OsArg) -> Self {
+        match os {
+            OsArg::Win10 => TargetOs::Win10,
+            OsArg::Win11 => TargetOs::Win11,
+        }
+    }
 }
 
 fn main() -> ExitCode {
@@ -113,6 +125,7 @@ fn main() -> ExitCode {
         Command::Install(args) => install::run(&args),
         Command::Inventory(args) => export_inventory(&args),
         Command::History(args) => show_history(&args),
+        Command::Repo(args) => repo::run(&args),
     };
     match result {
         // `ExitCode` is limited to u8; Thin Installer codes need the full 32-bit exit.
@@ -273,10 +286,7 @@ fn list_offer(mtm: &str, os: OsArg, sources: &[tu_repo::Source], config_label: &
     if mtm4.len() != 4 || !mtm4.chars().all(|c| c.is_ascii_alphanumeric()) {
         return Err(format!("invalid machine type {mtm:?} (expected e.g. 21C9 or 21C9S00000)"));
     }
-    let os = match os {
-        OsArg::Win10 => TargetOs::Win10,
-        OsArg::Win11 => TargetOs::Win11,
-    };
+    let os = TargetOs::from(os);
     println!("Machine type: {mtm4}  OS: {os:?}");
     let loaded = load(sources, &Target { mtm4, os }, config_label)?;
 

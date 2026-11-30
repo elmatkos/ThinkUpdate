@@ -214,3 +214,23 @@ captured registry facts, expected statuses).
   Installed and the PMT driver 7.3.12.3 reports status OK.
 - `thinkupdate inventory --export` writes the sysreco.xml tables the engine
   reads; a P620 scan from its export equals the live scan (1/14/21).
+
+## 10. Update Retriever replacement (`thinkupdate repo`, verified 2026-11-30)
+
+- `repo add C:\ThinkUpdateTest\repo2 --mtm 21V8 --os win11` on X1C14 downloaded
+  and verified 42 packages (1.7 GB) in ~70 s and wrote `database.xml`.
+- Thin Installer **requires `database.xsd`** next to `database.xml` and validates
+  against it; without it the repository is rejected ("The database file wasn't
+  found, or is not valid") and Thin Installer still exits with **0**. The
+  repository now always contains the schema (`crates/tu-retriever/database.xsd`,
+  the one Update Retriever writes).
+- With the schema, Thin Installer accepts our repository: 42/42 packages
+  evaluated, statuses identical to `thinkupdate scan`; a package set to
+  `Test` is invisible to Thin Installer (ContentMode Active) and to our scan.
+- Lenovo updates readme files after signing the descriptors
+  (`n25by28w_w11.html`: 219916 bytes on the server, 219016 in the descriptor).
+  Like Thin Installer (`IgnoreRMLicCRCSize`), readme size/hash mismatches are
+  reported as warnings; installers and detection helpers stay strictly verified.
+- The user's Update Retriever repository (`E:\Repo`, 185 packages) round-trips
+  through our `database.xml` reader/writer without changes (test with a copy
+  in `testdata/urrepo`).

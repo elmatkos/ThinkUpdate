@@ -14,6 +14,7 @@ tu-detect = { version = "0.1.0", path = "../../crates/tu-detect" }
 tu-install = { version = "0.1.0", path = "../../crates/tu-install" }
 tu-platform = { version = "0.1.0", path = "../../crates/tu-platform" }
 tu-repo = { version = "0.1.0", path = "../../crates/tu-repo" }
+tu-retriever = { version = "0.1.0", path = "../../crates/tu-retriever" }
 
 [lints]
 workspace = true
