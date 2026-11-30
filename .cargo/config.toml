@@ -1,0 +1,7 @@
+# Portable binaries: link the C runtime statically so thinkupdate.exe runs on
+# machines without the Visual C++ redistributable (found on the X1C14 test machine).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

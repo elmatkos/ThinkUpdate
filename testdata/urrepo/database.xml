@@ -1,0 +1,3617 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Database version="301">
+  <Package id="hvsw09ww" name="WWAN_HVSW" description="Sierra EM7455 WWAN Driver - 7 [32,64]/8.1 [64]">
+    <FileName>hvsw09ww_2_.xml</FileName>
+    <Version>7.15.4441.0101</Version>
+    <ReleaseDate>20-Apr-16</ReleaseDate>
+    <Size>530301984</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>Active</PreviousStatus>
+    <LocalPath>\hvsw09ww\hvsw09ww_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20F5" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz1wl01w" name="WWAN_N1CWL" description="Sierra Wireless EM7455 Software - 7/8.1/10 [32,64]">
+    <FileName>nz1wl01w_2_.xml</FileName>
+    <Version>7.22.4492.0103</Version>
+    <ReleaseDate>12-May-16</ReleaseDate>
+    <Size>209899456</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz1wl01w\nz1wl01w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20F5" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n11h107w_7" name="CHIPSET_N11H_W7" description="Intel Chipset Driver - 7 [32,64]">
+    <FileName>n11h107w_7_2_.xml</FileName>
+    <Version>10.0.22</Version>
+    <ReleaseDate>03-Dec-14</ReleaseDate>
+    <Size>5962171</Size>
+    <URL>https://download.lenovo.com/ibmdl/pub/pc/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n11h107w_7\n11h107w_7_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CK" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1mku52w_win7" name="PMD_WIN7" description="Lenovo Power Management Driver - 7 [32,64]">
+    <FileName>n1mku52w_win7_2_.xml</FileName>
+    <Version>1.67.12.18</Version>
+    <ReleaseDate>11-Nov-16</ReleaseDate>
+    <Size>4995008</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1mku52w_win7\n1mku52w_win7_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CK" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz0io03w_w7" name="IRST_N10I_W64_w7" description="Intel Rapid Storage Technology Driver - 7 [64]">
+    <FileName>nz0io03w_w7_2_.xml</FileName>
+    <Version>14.8.10.1055</Version>
+    <ReleaseDate>13-Oct-16</ReleaseDate>
+    <Size>2441182</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz0io03w_w7\nz0io03w_w7_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CK" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz0im03w" name="IRST_N10I_W32" description="Intel Rapid Storage Technology Driver - 7 [32]">
+    <FileName>nz0im03w_2_.xml</FileName>
+    <Version>14.8.10.1055</Version>
+    <ReleaseDate>13-Oct-16</ReleaseDate>
+    <Size>2901362</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz0im03w\nz0im03w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CK" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n11ya06w" name="USB_N11Y" description="Intel USB3.0 Driver - 7 [32, 64]">
+    <FileName>n11ya06w_2_.xml</FileName>
+    <Version>3.0.2.54</Version>
+    <ReleaseDate>05-Jan-15</ReleaseDate>
+    <Size>17000000</Size>
+    <URL>https://download.lenovo.com/ibmdl/pub/pc/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n11ya06w\n11ya06w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CK" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="sif10ww591" name="LSIF" description="Lenovo System Interface Foundation - 10 [32,64]">
+    <FileName>sif10ww591_2_.xml</FileName>
+    <Version>1.0.059.01</Version>
+    <ReleaseDate>17-Oct-16</ReleaseDate>
+    <Size>260595016</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\sif10ww591\sif10ww591_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 10" />
+      <System mtm="20CK" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fwsd35" name="FWU_FWSD" description="Lenovo SSD Firmware Update Tool - 7 [32,64]/8.1/10 [64]">
+    <FileName>fwsd35_2_.xml</FileName>
+    <Version>3.5</Version>
+    <ReleaseDate>19-Oct-16</ReleaseDate>
+    <Size>111503901</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fwsd35\fwsd35_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 10" />
+      <System mtm="20CK" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n11h107w_10" name="CHIPSET_N11H_10" description="Intel Chipset Driver - 10 [64]">
+    <FileName>n11h107w_10_2_.xml</FileName>
+    <Version>10.0.22</Version>
+    <ReleaseDate>29-Jul-15</ReleaseDate>
+    <Size>5962171</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n11h107w_10\n11h107w_10_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 10" />
+      <System mtm="20CK" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1mku52w_win10" name="PMD_WIN10" description="Lenovo Power Management Driver - 10 [32,64]">
+    <FileName>n1mku52w_win10_2_.xml</FileName>
+    <Version>1.67.12.18</Version>
+    <ReleaseDate>11-Nov-16</ReleaseDate>
+    <Size>4995008</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1mku52w_win10\n1mku52w_win10_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 10" />
+      <System mtm="20CK" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n11uj08w" name="BIOS_N11U_US" description="ThinkPad BIOS Update US [32,64]">
+    <FileName>n11uj08w_2_.xml</FileName>
+    <Version>1.16.1.08</Version>
+    <ReleaseDate>16-Nov-16</ReleaseDate>
+    <Size>23786243</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n11uj08w\n11uj08w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CK" os="Windows 7" />
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CJ" os="Windows 10" />
+      <System mtm="20CK" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1qvu87w_win7" name="HOTKEYPACK4_WIN7" description="ThinkPad Hotkey Features Integration Package Setup - 7 [32,64]">
+    <FileName>n1qvu87w_win7_2_.xml</FileName>
+    <Version>8.86.06</Version>
+    <ReleaseDate>11-Apr-17</ReleaseDate>
+    <Size>27281258</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1qvu87w_win7\n1qvu87w_win7_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+      <System mtm="20JN" os="Windows 7" />
+      <System mtm="20K5" os="Windows 10" />
+      <System mtm="20K6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0irm01w" name="CARD_READER_R0IRM" description="Realtek Card Reader Driver - 7 [32,64]">
+    <FileName>r0irm01w_2_.xml</FileName>
+    <Version>10.0.14393.21292</Version>
+    <ReleaseDate>13-Mar-17</ReleaseDate>
+    <Size>6345552</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0irm01w\r0irm01w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0isw04w" name="SIER_7455_ROISW" description="Sierra EM7455 WWAN Driver - 7 [32,64]">
+    <FileName>r0isw04w_2_.xml</FileName>
+    <Version>7.34.4643.0102</Version>
+    <ReleaseDate>24-Apr-17</ReleaseDate>
+    <Size>395136623</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0isw04w\r0isw04w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0iic01w" name="CHIPSET_R0IIC" description="Intel Chipset Device Software Driver - 7 [32,64]">
+    <FileName>r0iic01w_2_.xml</FileName>
+    <Version>10.1.1.38</Version>
+    <ReleaseDate>13-Mar-17</ReleaseDate>
+    <Size>2991136</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0iic01w\r0iic01w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="gfvv22ww_w78" name="ASU_GEVV_YMT" description="Auto Scroll Utility - 7/8.1 [32,64]/8 [64]">
+    <FileName>gfvv22ww_w78_2_.xml</FileName>
+    <Version>2.20</Version>
+    <ReleaseDate>21-Apr-17</ReleaseDate>
+    <Size>1094359</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\gfvv22ww_w78\gfvv22ww_w78_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fwsd39" name="FWU_FWSD" description="Lenovo SSD Firmware Update Tool - 7 [32,64]/8.1/10 [64]">
+    <FileName>fwsd39_2_.xml</FileName>
+    <Version>3.9</Version>
+    <ReleaseDate>20-Apr-17</ReleaseDate>
+    <Size>34366008</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fwsd39\fwsd39_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+      <System mtm="20JD" os="Windows 10" />
+      <System mtm="20JE" os="Windows 10" />
+      <System mtm="20JF" os="Windows 10" />
+      <System mtm="20JG" os="Windows 10" />
+      <System mtm="20HQ" os="Windows 10" />
+      <System mtm="20JN" os="Windows 7" />
+      <System mtm="20K5" os="Windows 10" />
+      <System mtm="20K6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="grcu22ww" name="TVCU_GRCU" description="Lenovo Communications Utility - 7 [32,64]">
+    <FileName>grcu22ww_2_.xml</FileName>
+    <Version>3.1.21.0</Version>
+    <ReleaseDate>11-Apr-17</ReleaseDate>
+    <Size>5552192</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\grcu22ww\grcu22ww_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0ism01w" name="SM_CARD_READ_R0ISM" description="Alcor Smart Card Reader Driver - 7 [32,64]">
+    <FileName>r0ism01w_2_.xml</FileName>
+    <Version>1.7.45.3</Version>
+    <ReleaseDate>13-Mar-17</ReleaseDate>
+    <Size>4048383</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0ism01w\r0ism01w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1mku60w_win7" name="PMD_WIN7" description="Lenovo Power Management Driver - 7 [32,64]">
+    <FileName>n1mku60w_win7_2_.xml</FileName>
+    <Version>1.67.12.24</Version>
+    <ReleaseDate>21-Apr-17</ReleaseDate>
+    <Size>5046802</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1mku60w_win7\n1mku60w_win7_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+      <System mtm="20JN" os="Windows 7" />
+      <System mtm="20K5" os="Windows 10" />
+      <System mtm="20K6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0iir01w" name="IRST_R0IIR_64" description="Intel Rapid Storage Technology Driver - 7 [64]">
+    <FileName>r0iir01w_2_.xml</FileName>
+    <Version>15.2.0.1020</Version>
+    <ReleaseDate>13-Mar-17</ReleaseDate>
+    <Size>681039</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0iir01w\r0iir01w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0iiu02w" name="IUSB3_R0IIU" description="Intel USB 3.0 Driver - 7 [32,64]">
+    <FileName>r0iiu02w_2_.xml</FileName>
+    <Version>5.0.1.38</Version>
+    <ReleaseDate>13-Mar-17</ReleaseDate>
+    <Size>4895145</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0iiu02w\r0iiu02w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1au412w" name="PWRMGR_VISTA" description="ThinkPad Power Manager - 7 [32,64]">
+    <FileName>n1au412w_2_.xml</FileName>
+    <Version>6.68.12</Version>
+    <ReleaseDate>01-Mar-17</ReleaseDate>
+    <Size>22194039</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1au412w\n1au412w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+      <System mtm="20JN" os="Windows 7" />
+      <System mtm="20K5" os="Windows 10" />
+      <System mtm="20K6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0ir201w" name="IRST_R0IR_32" description="Intel Rapid Storage Technology Driver - 7 [32]">
+    <FileName>r0ir201w_2_.xml</FileName>
+    <Version>15.2.0.1020</Version>
+    <ReleaseDate>13-Mar-17</ReleaseDate>
+    <Size>639607</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0ir201w\r0ir201w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0its02w" name="SYN_ULTRANAV_R0ITS" description="Synaptics UltraNav Driver - 7 [32,64]">
+    <FileName>r0its02w_2_.xml</FileName>
+    <Version>19.3.4.61</Version>
+    <ReleaseDate>13-Mar-17</ReleaseDate>
+    <Size>57397085</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0its02w\r0its02w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K6" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0icm07w_sun" name="INT_CAMERA_R0ICM_SUN" description="Integrated Camera Driver for Sunplus - 10 [64]">
+    <FileName>r0icm07w_sun_2_.xml</FileName>
+    <Version>3.5.7.4802</Version>
+    <ReleaseDate>11-May-17</ReleaseDate>
+    <Size>5857581</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0icm07w_sun\r0icm07w_sun_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K5" os="Windows 10" />
+      <System mtm="20K6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0icm07w_rea" name="INT_CAMERA_R0ICM_REA" description="Integrated Camera Driver for Realtek - 10 [64]">
+    <FileName>r0icm07w_rea_2_.xml</FileName>
+    <Version>10.0.14393.11252</Version>
+    <ReleaseDate>11-May-17</ReleaseDate>
+    <Size>5857581</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0icm07w_rea\r0icm07w_rea_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20K5" os="Windows 10" />
+      <System mtm="20K6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1au414w" name="PWRMGR_VISTA" description="ThinkPad Power Manager - 7 [32,64]">
+    <FileName>n1au414w_2_.xml</FileName>
+    <Version>6.68.14</Version>
+    <ReleaseDate>08-Aug-17</ReleaseDate>
+    <Size>18957468</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Test</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1au414w\n1au414w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20JN" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="6ncn27ww" name="BIOS_6NCN" description="Bios Update - 10 [64]">
+    <FileName>6ncn27ww_2_.xml</FileName>
+    <Version>6NCN27WW</Version>
+    <ReleaseDate>23-Mar-18</ReleaseDate>
+    <Size>6568800</Size>
+    <URL>https://download.lenovo.com/consumer/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\6ncn27ww\6ncn27ww_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20M3" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1wvu60w" name="HOTKEYPACK4_W10" description="ThinkPad Hotkey Features Integration Package Setup - 10 [64]">
+    <FileName>n1wvu60w_2_.xml</FileName>
+    <Version>9.0.1.6</Version>
+    <ReleaseDate>06-Jun-18</ReleaseDate>
+    <Size>9872165</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1wvu60w\n1wvu60w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20HD" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hhd04w" name="DFTP_N2HHD" description="Intel Dynamic Platform And Thermal Framework Driver(Windows 10 Version 1709 Or Later) - 10 [64]">
+    <FileName>n2hhd04w_2_.xml</FileName>
+    <Version>8.6.10401.9906</Version>
+    <ReleaseDate>22-Aug-19</ReleaseDate>
+    <Size>3737080</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hhd04w\n2hhd04w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hru01w" name="GNUTF_N2HRU" description="GbE NVM Update Tool For Web Upload/TVSU (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hru01w_2_.xml</FileName>
+    <Version>1.0.4</Version>
+    <ReleaseDate>26-Jun-19</ReleaseDate>
+    <Size>5442626</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hru01w\n2hru01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hcd13w_son" name="CAME_N2HCD_SON" description="Integrated Camera Driver for Sonix (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hcd13w_son_2_.xml</FileName>
+    <Version>10.13.18362.5</Version>
+    <ReleaseDate>16-Aug-19</ReleaseDate>
+    <Size>2414597</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hcd13w_son\n2hcd13w_son_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hry01w" name="IPLAS_N2HRY" description="Intel PRO/1000 LAN Adapter Software (Windows 10 Version 1607,1703 and 1709) - 10 [64]">
+    <FileName>n2hry01w_2_.xml</FileName>
+    <Version>12.17.8.7</Version>
+    <ReleaseDate>30-May-19</ReleaseDate>
+    <Size>987526</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hry01w\n2hry01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hdr21w" name="VGA_N2HDR" description="Intel HD Graphics Driver (Windows 10 Version 1607 or Later) - 10 [64]">
+    <FileName>n2hdr21w_2_.xml</FileName>
+    <Version>26.20.100.6911</Version>
+    <ReleaseDate>19-Jul-19</ReleaseDate>
+    <Size>210400170</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hdr21w\n2hdr21w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hru11w" name="GNUTF_N2HRU" description="GbE NVM Update Tool for i219-V Web Upload/TVSU( Windows 10 Version 1709 or later )  - 10 [64]">
+    <FileName>n2hru11w_2_.xml</FileName>
+    <Version>1.0.5</Version>
+    <ReleaseDate>22-Aug-19</ReleaseDate>
+    <Size>5475048</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hru11w\n2hru11w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hra10w" name="IMES_N2HRA" description="Intel Management Engine 12.0 Software (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hra10w_2_.xml</FileName>
+    <Version>1914.12.0.1256</Version>
+    <ReleaseDate>19-Jun-19</ReleaseDate>
+    <Size>15114655</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hra10w\n2hra10w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ha115w" name="AUD_N2HA1" description="Realtek Audio Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ha115w_2_.xml</FileName>
+    <Version>6.0.8750.3</Version>
+    <ReleaseDate>21-Aug-19</ReleaseDate>
+    <Size>112255853</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ha115w\n2ha115w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz6gf03w" name="FP_NZ6GF" description="Synaptics Prometheus MiS Touch Fingerprint Reader Driver (Windows 10 Version 1809 or later) - 10 [64]">
+    <FileName>nz6gf03w_2_.xml</FileName>
+    <Version>6.0.25.1105</Version>
+    <ReleaseDate>16-Aug-19</ReleaseDate>
+    <Size>1962770</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz6gf03w\nz6gf03w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hoi22w" name="TMF_N2HOI" description="ThinkPad Monitor File (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hoi22w_2_.xml</FileName>
+    <Version>6.13.1.0</Version>
+    <ReleaseDate>04-Jun-19</ReleaseDate>
+    <Size>506123</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hoi22w\n2hoi22w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hrg20w" name="FWU_INTE_N2HRG" description="Intel Management Engine 12.0 Firmware (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hrg20w_2_.xml</FileName>
+    <Version>12.0.40.1433</Version>
+    <ReleaseDate>10-Jul-19</ReleaseDate>
+    <Size>7213287</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hrg20w\n2hrg20w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hwz09w" name="DPRF_N2HWZ" description="Lenovo Dynamic Power Reduction Utility - 10 [64]">
+    <FileName>n2hwz09w_2_.xml</FileName>
+    <Version>1.0.0.5</Version>
+    <ReleaseDate>07-Aug-19</ReleaseDate>
+    <Size>1613655</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hwz09w\n2hwz09w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20pe04w" name="DOCK_AUDIO_N20PE" description="Realtek USB Audio for Docking Station - 10 [64]">
+    <FileName>n20pe04w_2_.xml</FileName>
+    <Version>6.3.9600.2208</Version>
+    <ReleaseDate>01-Jul-19</ReleaseDate>
+    <Size>3775360</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20pe04w\n20pe04w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1zdy38w" name="LITS_N1ZDY" description="Lenovo Intelligent Thermal Solution Driver - 10 [64]">
+    <FileName>n1zdy38w_2_.xml</FileName>
+    <Version>1.0.1.330</Version>
+    <ReleaseDate>25-Jul-19</ReleaseDate>
+    <Size>780578</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1zdy38w\n1zdy38w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hta07w" name="ITD_N2HTA" description="Intel Thunderbolt Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hta07w_2_.xml</FileName>
+    <Version>1.41.645.0</Version>
+    <ReleaseDate>03-Jun-19</ReleaseDate>
+    <Size>1078321</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hta07w\n2hta07w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hww05w" name="BT_N2HWW" description="Intel Wireless 9560 Bluetooth Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hww05w_2_.xml</FileName>
+    <Version>21.20.0.4</Version>
+    <ReleaseDate>13-Aug-19</ReleaseDate>
+    <Size>1118635</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hww05w\n2hww05w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0yvu27w" name="HOTKEYPACK4_W10" description="ThinkPad Hotkey Features Integration Package Setup - 10 [64]">
+    <FileName>r0yvu27w_2_.xml</FileName>
+    <Version>9.1.0.2</Version>
+    <ReleaseDate>19-Aug-19</ReleaseDate>
+    <Size>9929930</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0yvu27w\r0yvu27w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hw701w" name="IWLD_N2HW7" description="Intel 9560 Wireless LAN Driver (Windows 10 Version 1709) - 10 [64]">
+    <FileName>n2hw701w_2_.xml</FileName>
+    <Version>21.0.0.5</Version>
+    <ReleaseDate>23-May-19</ReleaseDate>
+    <Size>7623787</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hw701w\n2hw701w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hcd13w_rea" name="CAME_N2HCD_REA" description="Integrated Camera Driver for Realtek (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hcd13w_rea_2_.xml</FileName>
+    <Version>10.0.18362.20107</Version>
+    <ReleaseDate>16-Aug-19</ReleaseDate>
+    <Size>2414597</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hcd13w_rea\n2hcd13w_rea_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hst08w" name="LIS_N2HST" description="Lenovo Intelligent Sensing - 10 [64]">
+    <FileName>n2hst08w_2_.xml</FileName>
+    <Version>1.1.0.60</Version>
+    <ReleaseDate>04-Jun-19</ReleaseDate>
+    <Size>902912</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hst08w\n2hst08w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hli02w" name="SIO_N2HLI_RS45" description="Intel Serial IO Driver (Windows 10 Version 1803 or 1809) - 10 [64]">
+    <FileName>n2hli02w_2_.xml</FileName>
+    <Version>30.100.1902.3</Version>
+    <ReleaseDate>25-Jul-19</ReleaseDate>
+    <Size>921701</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hli02w\n2hli02w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hrw06w" name="IPLAS_N2HRW" description="Intel PRO/1000 LAN Adapter Software (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>n2hrw06w_2_.xml</FileName>
+    <Version>12.18.9.7</Version>
+    <ReleaseDate>23-Aug-19</ReleaseDate>
+    <Size>1004221</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hrw06w\n2hrw06w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hw807w" name="IWLD_N2HW8" description="Intel 9560 Wireless LAN Driver (Windows 10 Version 1803 or Later) - 10 [64]">
+    <FileName>n2hw807w_2_.xml</FileName>
+    <Version>21.30.2.1</Version>
+    <ReleaseDate>17-Jul-19</ReleaseDate>
+    <Size>8122512</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hw807w\n2hw807w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hgw08w" name="WD_N2HGW" description="Wintab Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hgw08w_2_.xml</FileName>
+    <Version>7.6.1.29</Version>
+    <ReleaseDate>26-Jun-19</ReleaseDate>
+    <Size>5578125</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hgw08w\n2hgw08w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hrv01w" name="IPLAS_N2HRV" description="Intel PRO/1000 LAN Adapter Software (Windows 10 Version 1803) - 10 [64]">
+    <FileName>n2hrv01w_2_.xml</FileName>
+    <Version>12.18.8.4</Version>
+    <ReleaseDate>23-May-19</ReleaseDate>
+    <Size>992024</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hrv01w\n2hrv01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hg404w" name="ETD_N2HG4" description="ELAN TrackPoint Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hg404w_2_.xml</FileName>
+    <Version>31.21.3.2</Version>
+    <ReleaseDate>11-Jun-19</ReleaseDate>
+    <Size>1099789</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hg404w\n2hg404w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hio09w" name="IRST_N2HIO" description="Intel(R) Rapid Storage Technology Driver (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>n2hio09w_2_.xml</FileName>
+    <Version>17.5.1.1021</Version>
+    <ReleaseDate>21-Aug-19</ReleaseDate>
+    <Size>3337868</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hio09w\n2hio09w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hin01w" name="IRST_N2HIN" description="Intel(R) Rapid Storage Technology Driver(Windows 10 Version 1709,1803 and 1809) - 10 [64]">
+    <FileName>n2hin01w_2_.xml</FileName>
+    <Version>17.2.7.1028</Version>
+    <ReleaseDate>30-May-19</ReleaseDate>
+    <Size>3244749</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hin01w\n2hin01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj03w" name="BIOS_N2HUJ_ECP" description="ThinkPad EC Update - 10 [64]">
+    <FileName>n2huj03w_2_.xml</FileName>
+    <Version>(none)-1.05</Version>
+    <ReleaseDate>19-Jul-19</ReleaseDate>
+    <Size>3948474</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj03w\n2huj03w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hlh01w" name="SIO_N2HLH" description="Intel Serial IO Driver (Windows 10 Version 1709) - 10 [64]">
+    <FileName>n2hlh01w_2_.xml</FileName>
+    <Version>30.100.1727.1</Version>
+    <ReleaseDate>10-Jun-19</ReleaseDate>
+    <Size>929349</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hlh01w\n2hlh01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hic02w" name="CHIP_N2HIC" description="Intel Chipset Device Software (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hic02w_2_.xml</FileName>
+    <Version>10.1.15.5</Version>
+    <ReleaseDate>13-Jun-19</ReleaseDate>
+    <Size>859942</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hic02w\n2hic02w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20p506w" name="FWU_THIN_N20P5" description="ThinkPad Ultra/Pro/Basic Docking Station PD Controller FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20p506w_2_.xml</FileName>
+    <Version>5.0.10.7</Version>
+    <ReleaseDate>27-Aug-19</ReleaseDate>
+    <Size>11985001</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20p506w\n20p506w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hwd02w" name="NFC_N2HWD" description="NXP NFC Driver(Windows 10 Version 1809) - 10 [64]">
+    <FileName>n2hwd02w_2_.xml</FileName>
+    <Version>12.0.4.0</Version>
+    <ReleaseDate>12-Jun-19</ReleaseDate>
+    <Size>963320</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hwd02w\n2hwd02w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hwc01w" name="NFC_N2HWC" description="NXP NFC Driver(Windows 10 Version 1803) - 10 [64]">
+    <FileName>n2hwc01w_2_.xml</FileName>
+    <Version>12.0.3.0</Version>
+    <ReleaseDate>30-May-19</ReleaseDate>
+    <Size>942115</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hwc01w\n2hwc01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hwb01w" name="NFC_N2HWB" description="NXP NFC Driver(Windows 10 Version 1709) - 10 [64]">
+    <FileName>n2hwb01w_2_.xml</FileName>
+    <Version>12.0.2.0</Version>
+    <ReleaseDate>11-Jun-19</ReleaseDate>
+    <Size>932484</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hwb01w\n2hwb01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hku54w_x86" name="PMD_WIN10X86" description="Lenovo Power Management Driver - 10 [32]">
+    <FileName>n2hku54w_x86_2_.xml</FileName>
+    <Version>1.67.17.28</Version>
+    <ReleaseDate>04-Jul-19</ReleaseDate>
+    <Size>1294023</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hku54w_x86\n2hku54w_x86_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20JT" os="Windows 10" />
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hku54w_x64" name="PMD_WIN10X64" description="Lenovo Power Management Driver - 10 [64]">
+    <FileName>n2hku54w_x64_2_.xml</FileName>
+    <Version>1.67.17.28</Version>
+    <ReleaseDate>04-Jul-19</ReleaseDate>
+    <Size>1294015</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hku54w_x64\n2hku54w_x64_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20JT" os="Windows 10" />
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hwj11w" name="FLSCD_N2HWJ" description="Fibocom L850-GL Software Common Driver Package (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hwj11w_2_.xml</FileName>
+    <Version>2.0.1.63</Version>
+    <ReleaseDate>03-Jun-19</ReleaseDate>
+    <Size>224712791</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hwj11w\n2hwj11w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hpf01w" name="FWU_TOUC_N2HPF" description="Touch Screen Firmware Update Tool - 10 [64]">
+    <FileName>n2hpf01w_2_.xml</FileName>
+    <Version>n2hpf01w</Version>
+    <ReleaseDate>08-Aug-19</ReleaseDate>
+    <Size>1935347</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hpf01w\n2hpf01w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hgc06w" name="FWU_STF_N2HGC" description="Synaptics Touchpad Firmware - 10 [64]">
+    <FileName>n2hgc06w_2_.xml</FileName>
+    <Version>PR3013337/PR3013412</Version>
+    <ReleaseDate>01-Aug-19</ReleaseDate>
+    <Size>1583891</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hgc06w\n2hgc06w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hdz08w" name="LENOVO_DO_N2HDZ" description="Lenovo Display Optimizer - 10 [64]">
+    <FileName>n2hdz08w_2_.xml</FileName>
+    <Version>3.0.27.0</Version>
+    <ReleaseDate>23-Jul-19</ReleaseDate>
+    <Size>25732046</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hdz08w\n2hdz08w_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hic03w_8th" name="CHIP_N2HIC_8TH" description="Intel Chipset Device Software (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hic03w_8th_2_.xml</FileName>
+    <Version>10.1.15.6</Version>
+    <ReleaseDate>10-Sep-19</ReleaseDate>
+    <Size>900304</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hic03w_8th\n2hic03w_8th_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20p414w" name="FWU_THIN_N20P4" description="ThinkPad Pro Docking Station DP Hub FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20p414w_2_.xml</FileName>
+    <Version>5.04.000</Version>
+    <ReleaseDate>16-Sep-19</ReleaseDate>
+    <Size>7393675</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20p414w\n20p414w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hst09w" name="LIS_N2HST" description="Lenovo Intelligent Sensing (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>n2hst09w_2_.xml</FileName>
+    <Version>1.1.0.60</Version>
+    <ReleaseDate>12-Sep-19</ReleaseDate>
+    <Size>1064987</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hst09w\n2hst09w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj10w" name="BIOS_N2HUJ" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2huj10w_2_.xml</FileName>
+    <Version>1.20</Version>
+    <ReleaseDate>19-Sep-19</ReleaseDate>
+    <Size>16883568</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj10w\n2huj10w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hrv02w" name="IPLAS_N2HRV" description="Intel PRO/1000 LAN Adapter Software (Windows 10 Version 1803) - 10 [64]">
+    <FileName>n2hrv02w_2_.xml</FileName>
+    <Version>12.18.9.7</Version>
+    <ReleaseDate>19-Sep-19</ReleaseDate>
+    <Size>1007849</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hrv02w\n2hrv02w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hdr22w" name="VGA_N2HDR" description="Intel HD Graphics Driver (Windows 10 Version 1607 or Later) - 10 [64]">
+    <FileName>n2hdr22w_2_.xml</FileName>
+    <Version>26.20.100.6999</Version>
+    <ReleaseDate>18-Sep-19</ReleaseDate>
+    <Size>199299773</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hdr22w\n2hdr22w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hic03w_10th" name="CHIP_N2HIC_10TH" description="Intel Chipset Device Software (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hic03w_10th_2_.xml</FileName>
+    <Version>10.1.27.2</Version>
+    <ReleaseDate>17-Sep-19</ReleaseDate>
+    <Size>900304</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hic03w_10th\n2hic03w_10th_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hlj01w" name="SIO_N2HLJ" description="Intel Serial IO Driver (Windows 10 Version 1903 or Later) - 10 [64]">
+    <FileName>n2hlj01w_2_.xml</FileName>
+    <Version>30.100.1915.1</Version>
+    <ReleaseDate>06-Sep-19</ReleaseDate>
+    <Size>925031</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hlj01w\n2hlj01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hta08w" name="ITD_N2HTA" description="Intel Thunderbolt Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hta08w_2_.xml</FileName>
+    <Version>1.41.648.5</Version>
+    <ReleaseDate>09-Sep-19</ReleaseDate>
+    <Size>1093910</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hta08w\n2hta08w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20p913w" name="FWU_THIN_N20P9" description="ThinkPad Ultra Docking Station DP Hub FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20p913w_2_.xml</FileName>
+    <Version>5.04.000</Version>
+    <ReleaseDate>16-Sep-19</ReleaseDate>
+    <Size>7393682</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20p913w\n20p913w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hdz10w" name="LENOVO_DO_N2HDZ" description="Lenovo Display Optimizer - 10 [64]">
+    <FileName>n2hdz10w_2_.xml</FileName>
+    <Version>3.0.27.0</Version>
+    <ReleaseDate>04-Sep-19</ReleaseDate>
+    <Size>25939492</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hdz10w\n2hdz10w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hsh04w" name="IISSD_N2HSH" description="Intel Integrated Sensor Solution Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hsh04w_2_.xml</FileName>
+    <Version>3.1.0.3920</Version>
+    <ReleaseDate>30-May-19</ReleaseDate>
+    <Size>837077</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hsh04w\n2hsh04w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hrg21w" name="FWU_INTE_N2HRG" description="Intel Management Engine Firmware (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hrg21w_2_.xml</FileName>
+    <Version>12.0.47.1524</Version>
+    <ReleaseDate>26-Sep-19</ReleaseDate>
+    <Size>7577919</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hrg21w\n2hrg21w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hrw07w" name="IPLAS_N2HRW" description="Intel PRO/1000 LAN Adapter Software (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>n2hrw07w_2_.xml</FileName>
+    <Version>12.18.9.8</Version>
+    <ReleaseDate>26-Sep-19</ReleaseDate>
+    <Size>1012174</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hrw07w\n2hrw07w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hra11w" name="IMES_N2HRA" description="Intel Management Engine Software (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hra11w_2_.xml</FileName>
+    <Version>1914.12.0.1256</Version>
+    <ReleaseDate>26-Sep-19</ReleaseDate>
+    <Size>16221165</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hra11w\n2hra11w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ha112w" name="AUD_N2HA1" description="Realtek Audio Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ha112w_2_.xml</FileName>
+    <Version>6.0.8699.1</Version>
+    <ReleaseDate>10-Jun-19</ReleaseDate>
+    <Size>108113070</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ha112w\n2ha112w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hwj14w" name="FLSCD_N2HWJ" description="Fibocom L850-GL Software Common Driver Package (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hwj14w_2_.xml</FileName>
+    <Version>2.0.1.73</Version>
+    <ReleaseDate>08-Oct-19</ReleaseDate>
+    <Size>222077239</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hwj14w\n2hwj14w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hth03w" name="FWU_TBT_N2HTH" description="Thunderbolt Firmware Update Utility (Windows 10 Version 1709 or later) - 10 [64]">
+    <FileName>n2hth03w_2_.xml</FileName>
+    <Version>1.1.10.3-N2HTF07W</Version>
+    <ReleaseDate>08-Oct-19</ReleaseDate>
+    <Size>1554870</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hth03w\n2hth03w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hsh05w" name="IISSD_N2HSH" description="Intel Integrated Sensor Solution Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hsh05w_2_.xml</FileName>
+    <Version>3.1.0.3923</Version>
+    <ReleaseDate>16-Oct-19</ReleaseDate>
+    <Size>836240</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hsh05w\n2hsh05w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj11w_n2h" name="BIOS_N2HUJ" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2huj11w_n2h_2_.xml</FileName>
+    <Version>1.20</Version>
+    <ReleaseDate>16-Oct-19</ReleaseDate>
+    <Size>29358588</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj11w_n2h\n2huj11w_n2h_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n25by15w" name="LSS_N25BY" description="Lenovo Smart Standby - 10 [64]">
+    <FileName>n25by15w_2_.xml</FileName>
+    <Version>3.1.139.0</Version>
+    <ReleaseDate>23-Oct-19</ReleaseDate>
+    <Size>1339416</Size>
+    <URL>d:\downloads\neww73\n25by15w\</URL>
+    <Mode>
+    </Mode>
+    <Type>Local</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n25by15w\n25by15w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hwe01w" name="NFC_N2HWE" description="NXP NFC Driver (Windows 10 Version 1903 or Later) - 10 [64]">
+    <FileName>n2hwe01w_2_.xml</FileName>
+    <Version>12.0.5.0</Version>
+    <ReleaseDate>21-Oct-19</ReleaseDate>
+    <Size>1599386</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hwe01w\n2hwe01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz6gf04w" name="FP_NZ6GF" description="Synaptics Prometheus MiS Touch Fingerprint Reader Driver (Windows 10 Version 1809 or later) - 10 [64]">
+    <FileName>nz6gf04w_2_.xml</FileName>
+    <Version>6.0.26.1105</Version>
+    <ReleaseDate>21-Oct-19</ReleaseDate>
+    <Size>1969222</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz6gf04w\nz6gf04w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ha114w" name="AUD_N2HA1" description="Realtek Audio Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ha114w_2_.xml</FileName>
+    <Version>6.0.8699.1</Version>
+    <ReleaseDate>24-Oct-19</ReleaseDate>
+    <Size>107968870</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ha114w\n2ha114w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj12w_n2h" name="BIOS_N2HUJ" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2huj12w_n2h_2_.xml</FileName>
+    <Version>1.22</Version>
+    <ReleaseDate>24-Oct-19</ReleaseDate>
+    <Size>29983483</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj12w_n2h\n2huj12w_n2h_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hw809w" name="IWLD_N2HW8" description="Intel 9560 Wireless LAN Driver (Windows 10 Version 1803 or Later) - 10 [64]">
+    <FileName>n2hw809w_2_.xml</FileName>
+    <Version>21.50.0.5</Version>
+    <ReleaseDate>24-Oct-19</ReleaseDate>
+    <Size>8093804</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hw809w\n2hw809w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1wta15w" name="ITS_N1WA" description="Intel Thunderbolt Software - 10 [64]">
+    <FileName>n1wta15w_2_.xml</FileName>
+    <Version>17.4.78.500</Version>
+    <ReleaseDate>06-Jun-19</ReleaseDate>
+    <Size>2367370</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1wta15w\n1wta15w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="hlud10ww_rs" name="USBDISPLAY_HLUD0_RS" description="Generic DisplayLink Driver for USB Docks and Adapters (Windows 10 Build 14393, 15063, 16299, 17134, 17763 or 18362) - 10 [32,64]">
+    <FileName>hlud10ww_rs_2_.xml</FileName>
+    <Version>9.1.1651.0</Version>
+    <ReleaseDate>11-Sep-19</ReleaseDate>
+    <Size>48802167</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\hlud10ww_rs\hlud10ww_rs_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fwsa113310" name="FWU_FWSD" description="Lenovo SSD and HDD Firmware Update Tool - 10 [64]">
+    <FileName>fwsa113310_2_.xml</FileName>
+    <Version>11.3310</Version>
+    <ReleaseDate>21-Oct-19</ReleaseDate>
+    <Size>72699846</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fwsa113310\fwsa113310_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1wth07w" name="FWU_TBT_N1WTH" description="Thunderbolt Firmware Update Utility (Windows 1809 or older) - 10 [64]">
+    <FileName>n1wth07w_2_.xml</FileName>
+    <Version>17.0.0.3</Version>
+    <ReleaseDate>05-Aug-19</ReleaseDate>
+    <Size>1481481</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1wth07w\n1wth07w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2itd03w" name="ITS_N2ITA" description="Intel Thunderbolt Software (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2itd03w_2_.xml</FileName>
+    <Version>1.41.729.0</Version>
+    <ReleaseDate>10-Oct-19</ReleaseDate>
+    <Size>1400853</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2itd03w\n2itd03w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2icm12w_sun" name="CAME_N2ICM_SUN" description="Integrated Camera Driver for Sunplus (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2icm12w_sun_2_.xml</FileName>
+    <Version>5.0.18.51</Version>
+    <ReleaseDate>11-Oct-19</ReleaseDate>
+    <Size>2704424</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2icm12w_sun\n2icm12w_sun_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ioi08w" name="TMF_N2IOI" description="ThinkPad Monitor File (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ioi08w_2_.xml</FileName>
+    <Version>6.13.2.0</Version>
+    <ReleaseDate>09-Oct-19</ReleaseDate>
+    <Size>708308</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ioi08w\n2ioi08w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NX" os="Windows 10" />
+      <System mtm="20NX" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2irw04w" name="IPLAS_N2IRW" description="Intel PRO/1000 LAN Adapter Software (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>n2irw04w_2_.xml</FileName>
+    <Version>12.18.8.4</Version>
+    <ReleaseDate>26-Feb-19</ReleaseDate>
+    <Size>993442</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2irw04w\n2irw04w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2iib05w" name="BT_N2IIB" description="Intel Bluetooth Driver (Windows 10 Version 1803 or Later) - 10 [64]">
+    <FileName>n2iib05w_2_.xml</FileName>
+    <Version>21.20.0.4</Version>
+    <ReleaseDate>28-Oct-19</ReleaseDate>
+    <Size>1321462</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2iib05w\n2iib05w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nzxms01w" name="IRST_ROLLBACK_NZXMS" description="Driver Rollback Tool for Intel NVMe SSD - 10 [64]">
+    <FileName>nzxms01w_2_.xml</FileName>
+    <Version>1.0.0.0</Version>
+    <ReleaseDate>26-Mar-19</ReleaseDate>
+    <Size>495834</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nzxms01w\nzxms01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2igr04w_rtk" name="MRD_N2IGR_RTK" description="MultiCard Reader Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2igr04w_rtk_2_.xml</FileName>
+    <Version>10.0.18362.21318</Version>
+    <ReleaseDate>10-Oct-19</ReleaseDate>
+    <Size>2687182</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2igr04w_rtk\n2igr04w_rtk_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz4wj01w" name="FLSCD_NZ4WJ" description="Fibocom L850-GL Software Common Driver Package(Windows 10 Version 1709 or Later)  - 10 [64]">
+    <FileName>nz4wj01w_2_.xml</FileName>
+    <Version>2.0.1.75</Version>
+    <ReleaseDate>06-Nov-19</ReleaseDate>
+    <Size>88069989</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz4wj01w\nz4wj01w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2isr04w" name="AMUSC_N2ISR" description="Alcor Micro USB Smart Card Reader Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2isr04w_2_.xml</FileName>
+    <Version>1.7.46.1308</Version>
+    <ReleaseDate>11-Oct-19</ReleaseDate>
+    <Size>736585</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2isr04w\n2isr04w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ist07w" name="ULTR_N2IST" description="Synaptics UltraNav Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ist07w_2_.xml</FileName>
+    <Version>19.5.19.50</Version>
+    <ReleaseDate>21-Oct-19</ReleaseDate>
+    <Size>7927028</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ist07w\n2ist07w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2icm12w_rtk" name="CAME_N2ICM_RTK" description="Integrated Camera Driver for Realtek (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2icm12w_rtk_2_.xml</FileName>
+    <Version>10.0.18362.20107</Version>
+    <ReleaseDate>11-Oct-19</ReleaseDate>
+    <Size>2704424</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2icm12w_rtk\n2icm12w_rtk_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2imd05w" name="IMES_N2IME" description="Intel Management Engine Software Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2imd05w_2_.xml</FileName>
+    <Version>1914.12.0.1256</Version>
+    <ReleaseDate>18-Oct-19</ReleaseDate>
+    <Size>16630325</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2imd05w\n2imd05w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2igr04w_gen" name="MRD_N2IGR_GEN" description="MultiCard Reader Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2igr04w_gen_2_.xml</FileName>
+    <Version>1.1.6.5</Version>
+    <ReleaseDate>10-Oct-19</ReleaseDate>
+    <Size>2687182</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2igr04w_gen\n2igr04w_gen_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ith02w" name="FWU_TBT_N2ITH" description="Intel Alpine Ridge Thunderbolt Firmware (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ith02w_2_.xml</FileName>
+    <Version>1.1.10.3-N2ITF09W</Version>
+    <ReleaseDate>17-Oct-19</ReleaseDate>
+    <Size>1465678</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ith02w\n2ith02w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ic202w" name="CHIP_N2ICH" description="Intel Chipset Device Software (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ic202w_2_.xml</FileName>
+    <Version>10.1.18019.8144</Version>
+    <ReleaseDate>24-Oct-19</ReleaseDate>
+    <Size>865484</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ic202w\n2ic202w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2iil04w" name="VGA_N2IIV" description="Intel UHD Graphics Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2iil04w_2_.xml</FileName>
+    <Version>26.20.100.6999</Version>
+    <ReleaseDate>09-Oct-19</ReleaseDate>
+    <Size>199040433</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2iil04w\n2iil04w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ia306w" name="AUD_N2IA" description="Realtek Audio Driver (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>n2ia306w_2_.xml</FileName>
+    <Version>6.0.8757.1</Version>
+    <ReleaseDate>08-Oct-19</ReleaseDate>
+    <Size>107957525</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ia306w\n2ia306w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz4wh01w" name="WWAN_NZ4WH" description="Fibocom L830-EB Wireless WAN Driver (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>nz4wh01w_2_.xml</FileName>
+    <Version>3.17763.1034.1</Version>
+    <ReleaseDate>21-Oct-19</ReleaseDate>
+    <Size>875457</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz4wh01w\nz4wh01w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2idg11w" name="IRST_N2IDG" description="Intel Rapid Storage Technology Driver Include TG Optane Memory (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2idg11w_2_.xml</FileName>
+    <Version>17.5.1.1021</Version>
+    <ReleaseDate>24-Oct-19</ReleaseDate>
+    <Size>3539776</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2idg11w\n2idg11w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2isi06w" name="INTE_N2ISI" description="Intel(R) SGX Device and Software Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2isi06w_2_.xml</FileName>
+    <Version>2.4.100.51228</Version>
+    <ReleaseDate>11-Oct-19</ReleaseDate>
+    <Size>4005741</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2isi06w\n2isi06w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2ihd06w" name="DFTP_N2IHD" description="Intel Dynamic Platform And Thermal Framework Driver (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2ihd06w_2_.xml</FileName>
+    <Version>8.6.10401.9906</Version>
+    <ReleaseDate>09-Oct-19</ReleaseDate>
+    <Size>3942225</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2ihd06w\n2ihd06w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2iiw07w" name="IWLD_N2IIW" description="Intel Wireless LAN Driver (Windows 10 Version 1803 or Later) - 10 [64]">
+    <FileName>n2iiw07w_2_.xml</FileName>
+    <Version>21.30.2.1</Version>
+    <ReleaseDate>11-Oct-19</ReleaseDate>
+    <Size>8082612</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2iiw07w\n2iiw07w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r0yvu28w" name="HOTKEYPACK4_W10" description="ThinkPad Hotkey Features Integration Package Setup - 10 [64]">
+    <FileName>r0yvu28w_2_.xml</FileName>
+    <Version>9.1.0.3</Version>
+    <ReleaseDate>29-Oct-19</ReleaseDate>
+    <Size>9970030</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r0yvu28w\r0yvu28w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2jrg23w" name="FWU_INTE_N2JRG" description="Intel Management Engine Firmware - 10 [64]">
+    <FileName>n2jrg23w_2_.xml</FileName>
+    <Version>12.0.47.1524</Version>
+    <ReleaseDate>18-Oct-19</ReleaseDate>
+    <Size>7502326</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2jrg23w\n2jrg23w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2iuj11w" name="BIOS_N2IUJ_ECP" description="ThinkPad EC Update - 10 [64]">
+    <FileName>n2iuj11w_2_.xml</FileName>
+    <Version>(none)-1.12</Version>
+    <ReleaseDate>22-Jul-19</ReleaseDate>
+    <Size>3950804</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2iuj11w\n2iuj11w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="nz4wi02w" name="FWU_L830_WWAN_NZ4WI" description="Fibocom L830-EB Wireless WAN Firmware Update Tool (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>nz4wi02w_2_.xml</FileName>
+    <Version>18300.1002.00.01.01.21</Version>
+    <ReleaseDate>02-Sep-19</ReleaseDate>
+    <Size>15430936</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\nz4wi02w\nz4wi02w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2iwa05w" name="NFC_N2IWA" description="NXP NFC Driver (Windows 10 Version 1903) - 10 [64]">
+    <FileName>n2iwa05w_2_.xml</FileName>
+    <Version>12.0.5.0</Version>
+    <ReleaseDate>11-Oct-19</ReleaseDate>
+    <Size>832354</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2iwa05w\n2iwa05w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20pb08w" name="FWU_THIN_N20PB" description="ThinkPad Pro Docking Station USB Hub FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20pb08w_2_.xml</FileName>
+    <Version>3.05.00.04.03</Version>
+    <ReleaseDate>17-Apr-19</ReleaseDate>
+    <Size>1690616</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20pb08w\n20pb08w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2id205w" name="VGA_NVIDIA_N2IDA" description="ThinkPad Video Features Driver(NVIDIA Geforce N17S)(Windows 10 Version 1809 and later) - 10 [64]">
+    <FileName>n2id205w_2_.xml</FileName>
+    <Version>26.21.14.3140</Version>
+    <ReleaseDate>09-Oct-19</ReleaseDate>
+    <Size>541207494</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2id205w\n2id205w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="wldcgt02" name="FWU_USB-C2_WLDCG" description="ThinkPad USB-C Dock Gen2 FW Package - 7/10 [64]">
+    <FileName>wldcgt02_2_.xml</FileName>
+    <Version>1.0.2.07081</Version>
+    <ReleaseDate>14-Aug-19</ReleaseDate>
+    <Size>33653396</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\wldcgt02\wldcgt02_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20JT" os="Windows 10" />
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n22th07w" name="FWU_TBT_N22TH" description="Thunderbolt Firmware Update Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n22th07w_2_.xml</FileName>
+    <Version>17.0.0.8-N22TF16W</Version>
+    <ReleaseDate>23-Jan-20</ReleaseDate>
+    <Size>2157800</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n22th07w\n22th07w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20L8" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n22tb03w" name="THUNDERBOLT_N22TB" description="Intel Thunderbolt Software for Version 1.x (Windows 10 Version 1809 or Later) - 10 [64]">
+    <FileName>n22tb03w_2_.xml</FileName>
+    <Version>1.41.789.0</Version>
+    <ReleaseDate>14-Feb-20</ReleaseDate>
+    <Size>1999092</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n22tb03w\n22tb03w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fusbcd05" name="FWU_USBDOCK_FUSBCD" description="ThinkPad USB-C Dock FW Package - 7/10 [64]">
+    <FileName>fusbcd05_2_.xml</FileName>
+    <Version>3.7.3</Version>
+    <ReleaseDate>26-Sep-19</ReleaseDate>
+    <Size>19528639</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fusbcd05\fusbcd05_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20JT" os="Windows 10" />
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fhybd13" name="FWU_HYBDOCK_FHYBD" description="ThinkPad Hybrid USB-C With USB-A Dock Firmware Update Package - 7/10 [64]">
+    <FileName>fhybd13_2_.xml</FileName>
+    <Version>V1.00.25</Version>
+    <ReleaseDate>20-Aug-19</ReleaseDate>
+    <Size>18962841</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fhybd13\fhybd13_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20L8" os="Windows 10" />
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n23rg12w" name="FWU_IME_N23RG" description="Intel Management Engine 11.8 Firmware - 10 [64]">
+    <FileName>n23rg12w_2_.xml</FileName>
+    <Version>11.8.70.3626</Version>
+    <ReleaseDate>18-Sep-19</ReleaseDate>
+    <Size>7135786</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n23rg12w\n23rg12w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n24th08w" name="FWU_TBT_N24TH" description="Thunderbolt Firmware Update Utility (Windows 10 Version 1803 or older)- 10 [64]">
+    <FileName>n24th08w_2_.xml</FileName>
+    <Version>17.0.0.3-N24TF16W</Version>
+    <ReleaseDate>10-Dec-19</ReleaseDate>
+    <Size>1488131</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n24th08w\n24th08w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20L6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fusbcd08" name="FWU_USBDOCK_FUSBCD" description="ThinkPad USB-C Dock FW Package - 7/10 [64]">
+    <FileName>fusbcd08_2_.xml</FileName>
+    <Version>3.7.4</Version>
+    <ReleaseDate>02-Jul-21</ReleaseDate>
+    <Size>14641811</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fusbcd08\fusbcd08_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20p812w" name="FWU_THIN_N20P8" description="ThinkPad Ultra Docking Station USB Hub FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20p812w_2_.xml</FileName>
+    <Version>5.05.00.03.04</Version>
+    <ReleaseDate>20-May-20</ReleaseDate>
+    <Size>2477151</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20p812w\n20p812w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NN" os="Windows 10" />
+      <System mtm="20NX" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20pb10w" name="FWU_THIN_N20PB" description="ThinkPad Pro Docking Station USB Hub FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20pb10w_2_.xml</FileName>
+    <Version>5.05.00.04.03</Version>
+    <ReleaseDate>20-May-20</ReleaseDate>
+    <Size>2474788</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20pb10w\n20pb10w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NN" os="Windows 10" />
+      <System mtm="20NX" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="wldcgt09" name="FWU_USB-C2_WLDCG" description="ThinkPad USB-C Dock Gen2 FW Package - 7/10 [64]">
+    <FileName>wldcgt09_2_.xml</FileName>
+    <Version>1.0.8.03231</Version>
+    <ReleaseDate>13-Apr-21</ReleaseDate>
+    <Size>28040749</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\wldcgt09\wldcgt09_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+      <System mtm="20U6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20pc06w" name="FWU_THIN_N20PC" description="ThinkPad Basic Docking Station USB Hub FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20pc06w_2_.xml</FileName>
+    <Version>5.05.00.01.03</Version>
+    <ReleaseDate>21-May-20</ReleaseDate>
+    <Size>2465784</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20pc06w\n20pc06w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+      <System mtm="20U6" os="Windows 10" />
+      <System mtm="20W4" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NN" os="Windows 10" />
+      <System mtm="20NX" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fhybd22" name="FWU_HYBDOCK_FHYBD" description="ThinkPad Hybrid USB-C With USB-A Dock Firmware Update Package - 10 [64]">
+    <FileName>fhybd22_2_.xml</FileName>
+    <Version>V1.00.30</Version>
+    <ReleaseDate>01-Jul-21</ReleaseDate>
+    <Size>17782500</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fhybd22\fhybd22_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+      <System mtm="20U6" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n20p510w" name="FWU_THIN_N20P5" description="ThinkPad Ultra/Pro/Basic Docking Station PD Controller FW Utility (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n20p510w_2_.xml</FileName>
+    <Version>5.0.10.14</Version>
+    <ReleaseDate>01-Sep-20</ReleaseDate>
+    <Size>6265939</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n20p510w\n20p510w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20U6" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NN" os="Windows 10" />
+      <System mtm="20NX" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="tvsu_trdockfw_3170_0631" name="FWU_TRDOCK_TR_TB" description="ThinkPad Thunderbolt 3 dock Gen2 / Workstation dock Firmware Update Tool - 10 [64]">
+    <FileName>tvsu_trdockfw_3170_0631_2_.xml</FileName>
+    <Version>3.1.70</Version>
+    <ReleaseDate>30-Jun-21</ReleaseDate>
+    <Size>14475575</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\tvsu_trdockfw_3170_0631\tvsu_trdockfw_3170_0631_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R3" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r15pd10w" name="FWU_PD_R15PD" description="Power Delivery Firmware - 10 [64]">
+    <FileName>r15pd10w_2_.xml</FileName>
+    <Version>F707.10.39</Version>
+    <ReleaseDate>13-Mar-20</ReleaseDate>
+    <Size>2548332</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r15pd10w\r15pd10w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20R3" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj40w_n2q" name="BIOS_N2HUJ_Q" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2huj40w_n2q_2_.xml</FileName>
+    <Version>1.35</Version>
+    <ReleaseDate>16-Jun-21</ReleaseDate>
+    <Size>29928110</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj40w_n2q\n2huj40w_n2q_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hth06w" name="FWU_TBT_N2HTH" description="Thunderbolt Firmware Update Tool for (Windows 10 Version 1709 or Later) - 10 [64]">
+    <FileName>n2hth06w_2_.xml</FileName>
+    <Version>1.1.11.24-N2HTF12W</Version>
+    <ReleaseDate>28-Jul-20</ReleaseDate>
+    <Size>2224156</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hth06w\n2hth06w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fwnva45" name="FWU_FWSD" description="Lenovo NVMe Solid State Drive Firmware Update Utility - 10 [64]">
+    <FileName>fwnva45_2_.xml</FileName>
+    <Version>45</Version>
+    <ReleaseDate>21-Jul-21</ReleaseDate>
+    <Size>68436291</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fwnva45\fwnva45_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fwsa14" name="FWU_FWSB" description="Lenovo SATA Solid State Drive and Hard Disk Drive Firmware Update Utility - 10 [64]">
+    <FileName>fwsa14_2_.xml</FileName>
+    <Version>1400</Version>
+    <ReleaseDate>27-Jul-21</ReleaseDate>
+    <Size>39333594</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fwsa14\fwsa14_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20R1" os="Windows 10" />
+      <System mtm="20U6" os="Windows 10" />
+      <System mtm="20EQ" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NN" os="Windows 10" />
+      <System mtm="20NX" os="Windows 10" />
+      <System mtm="20QN" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2hg705w" name="FWU_ETF_N2HG7" description="ELAN TrackPoint Firmware Update Utility - 10 [64]">
+    <FileName>n2hg705w_2_.xml</FileName>
+    <Version>0x4B03</Version>
+    <ReleaseDate>30-Mar-21</ReleaseDate>
+    <Size>4021412</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2hg705w\n2hg705w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj40w_n2h" name="BIOS_N2HUJ" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2huj40w_n2h_2_.xml</FileName>
+    <Version>1.46</Version>
+    <ReleaseDate>16-Jun-21</ReleaseDate>
+    <Size>29928110</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj40w_n2h\n2huj40w_n2h_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20R1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2iuj15w" name="BIOS_N2IUJ" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2iuj15w_2_.xml</FileName>
+    <Version>1.55</Version>
+    <ReleaseDate>30-Oct-19</ReleaseDate>
+    <Size>17167636</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2iuj15w\n2iuj15w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj12w_n2q" name="BIOS_N2HUJ_N2Q" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2huj12w_n2q_2_.xml</FileName>
+    <Version>1.08</Version>
+    <ReleaseDate>24-Oct-19</ReleaseDate>
+    <Size>29983483</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj12w_n2q\n2huj12w_n2q_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QF" os="Windows 10" />
+      <System mtm="20QG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n1wuj28w" name="BIOS_N1WUJ" description="ThinkPad BIOS Update - 7 [32,64]/8.1/10 [64]">
+    <FileName>n1wuj28w_2_.xml</FileName>
+    <Version>1.35</Version>
+    <ReleaseDate>27-Sep-19</ReleaseDate>
+    <Size>8427473</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n1wuj28w\n1wuj28w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20HF" os="Windows 10" />
+      <System mtm="20HG" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n10wu08w" name="BT_N10W_7" description="Intel Bluetooth Software - 7 [32,64]">
+    <FileName>n10wu08w_2_.xml</FileName>
+    <Version>19.0.1603.0650</Version>
+    <ReleaseDate>09-Oct-16</ReleaseDate>
+    <Size>64642011</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n10wu08w\n10wu08w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CK" os="Windows 7" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="usbcundkfw3073" name="FWU_FVIKING09" description="ThinkPad Universal USB-C Dock FW Package - 10 (1903 or Later)/11 (21H2 or Later)">
+    <FileName>usbcundkfw3073_2_.xml</FileName>
+    <Version>3.0.73</Version>
+    <ReleaseDate>14-Feb-22</ReleaseDate>
+    <Size>2720387</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\usbcundkfw3073\usbcundkfw3073_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="40AY" os="Windows 10" />
+      <System mtm="20XY" os="Windows 10" />
+      <System mtm="20W4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="usbcg2dkfw1116_3" name="FWU_USB-C2_WLDCG" description="ThinkPad USB-C Dock Gen2 FW Package - 10 (1809 or Later)">
+    <FileName>usbcg2dkfw1116_3_2_.xml</FileName>
+    <Version>1.1.16</Version>
+    <ReleaseDate>25-Feb-22</ReleaseDate>
+    <Size>34917703</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\usbcg2dkfw1116_3\usbcg2dkfw1116_3_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="40AS" os="Windows 10" />
+      <System mtm="20Y5" os="Windows 10" />
+      <System mtm="20XY" os="Windows 10" />
+      <System mtm="20W4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="tbt4dkfw1007_tvsu1" name="FWU_TBT4D" description="ThinkPad Thunderbolt 4 Dock Firmware Update Tool - 10 [64]">
+    <FileName>tbt4dkfw1007_tvsu1_2_.xml</FileName>
+    <Version>v1.0.07</Version>
+    <ReleaseDate>27-Aug-21</ReleaseDate>
+    <Size>11106215</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\tbt4dkfw1007_tvsu1\tbt4dkfw1007_tvsu1_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="40B0" os="Windows 10" />
+      <System mtm="20Y5" os="Windows 10" />
+      <System mtm="20XY" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="cs18dkdpfw506001_tvsu1" name="FWU_CS18DP_CS18D" description="ThinkPad Ultra/Pro Docking Station DP Hub FW Utility - 10 (1709 or Later)">
+    <FileName>cs18dkdpfw506001_tvsu1_2_.xml</FileName>
+    <Version>5.06.001</Version>
+    <ReleaseDate>28-Jun-22</ReleaseDate>
+    <Size>10728807</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\cs18dkdpfw506001_tvsu1\cs18dkdpfw506001_tvsu1_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NN" os="Windows 10" />
+      <System mtm="20W4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="tbt3wsdkfw3181_tvsu" name="FWU_TRDOCK_TR_TB" description="ThinkPad Thunderbolt 3 dock Gen2 / Workstation dock Firmware Update Tool - 10 (1809 or Later)/11 (21H2 or Later)">
+    <FileName>tbt3wsdkfw3181_tvsu_2_.xml</FileName>
+    <Version>3.1.81</Version>
+    <ReleaseDate>23-Feb-22</ReleaseDate>
+    <Size>13633724</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\tbt3wsdkfw3181_tvsu\tbt3wsdkfw3181_tvsu_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="40AN" os="Windows 10" />
+      <System mtm="20Y5" os="Windows 10" />
+      <System mtm="20XY" os="Windows 10" />
+      <System mtm="20W4" os="Windows 10" />
+      <System mtm="20YR" os="Windows 10" />
+      <System mtm="20N4" os="Windows 10" />
+      <System mtm="20NN" os="Windows 10" />
+      <System mtm="20NX" os="Windows 10" />
+      <System mtm="20NX" os="Windows 11" />
+      <System mtm="20QN" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n11v101w_w81" name="SCREADER_N11V_8164" description="Alcor Smart Card Reader Driver - 8.1 [64]">
+    <FileName>n11v101w_w81_2_.xml</FileName>
+    <Version>1.7.37.0</Version>
+    <ReleaseDate>20-Jul-16</ReleaseDate>
+    <Size>3841566</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n11v101w_w81\n11v101w_w81_2_.xml</LocalPath>
+    <Severity>Optional</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20CJ" os="Windows 7" />
+      <System mtm="20CK" os="Windows 7" />
+      <System mtm="20CJ" os="Windows 10" />
+      <System mtm="20CK" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n35a607w" name="AUD_N35A6" description="Realtek Audio Driver - 11 (21H2 or later)">
+    <FileName>n35a607w_2_.xml</FileName>
+    <Version>6.0.9366.1</Version>
+    <ReleaseDate>03-Nov-22</ReleaseDate>
+    <Size>204021370</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n35a607w\n35a607w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20W5" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n34a122w" name="AUD_N34A1" description="Realtek Audio Driver - 10 (1909 or Later)">
+    <FileName>n34a122w_2_.xml</FileName>
+    <Version>6.0.9366.1</Version>
+    <ReleaseDate>09-Aug-22</ReleaseDate>
+    <Size>250438662</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n34a122w\n34a122w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20W4" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n32a130w" name="AUD_N32A1" description="Realtek Audio Driver - 10 (1909 or Later)/11 (21H2 or Later)">
+    <FileName>n32a130w_2_.xml</FileName>
+    <Version>6.0.9556.1/10.29.00.8582</Version>
+    <ReleaseDate>06-Sep-23</ReleaseDate>
+    <Size>91906910</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n32a130w\n32a130w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20XY" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n3ouj04w" name="BIOS_N3OUJ" description="BIOS Update Utility - 10/11">
+    <FileName>n3ouj04w_2_.xml</FileName>
+    <Version>1.08</Version>
+    <ReleaseDate>10-Oct-23</ReleaseDate>
+    <Size>17200337</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n3ouj04w\n3ouj04w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21F3" os="Windows 10" />
+      <System mtm="21F3" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n3owh06w" name="WWAN_N3OWH" description="Fibocom L860-GL-16 Wireless WAN Driver - 10 (21H2 or Later)/11 (21H2 or Later)">
+    <FileName>n3owh06w_2_.xml</FileName>
+    <Version>3.8.00.3034</Version>
+    <ReleaseDate>14-Aug-23</ReleaseDate>
+    <Size>96181439</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n3owh06w\n3owh06w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21F3" os="Windows 10" />
+      <System mtm="21F3" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="tbt3wsdkfw3182_2" name="FWU_TRDOCK_TR_TB" description="ThinkPad Thunderbolt 3 dock Gen2 / Workstation dock Firmware Update Tool - 10 (1809 or Later)/11 (21H2 or Later)">
+    <FileName>tbt3wsdkfw3182_2_2_.xml</FileName>
+    <Version>3.1.82</Version>
+    <ReleaseDate>03-Jul-23</ReleaseDate>
+    <Size>22982728</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\tbt3wsdkfw3182_2\tbt3wsdkfw3182_2_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21HJ" os="Windows 11" />
+      <System mtm="21FW" os="Windows 10" />
+      <System mtm="21FD" os="Windows 10" />
+      <System mtm="21FB" os="Windows 11" />
+      <System mtm="21F3" os="Windows 10" />
+      <System mtm="21F3" os="Windows 11" />
+      <System mtm="21HE" os="Windows 10" />
+      <System mtm="21FB" os="Windows 10" />
+      <System mtm="21FD" os="Windows 11" />
+      <System mtm="21FW" os="Windows 11" />
+      <System mtm="21HE" os="Windows 11" />
+      <System mtm="21HJ" os="Windows 10" />
+      <System mtm="21HR" os="Windows 10" />
+      <System mtm="21HR" os="Windows 11" />
+      <System mtm="20TD" os="Windows 11" />
+      <System mtm="20TD" os="Windows 10" />
+      <System mtm="21BW" os="Windows 10" />
+      <System mtm="21BW" os="Windows 11" />
+      <System mtm="21H1" os="Windows 11" />
+      <System mtm="21H1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="pcieeth05w" name="TBT4DKPCIELAN_PCIEE" description="ThinkPad Thunderbolt 4 Dock Driver - 10 (1507 or Later)/11 (21H2 or Later)">
+    <FileName>pcieeth05w_2_.xml</FileName>
+    <Version>1.1.4.38</Version>
+    <ReleaseDate>03-Aug-23</ReleaseDate>
+    <Size>1683145</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\pcieeth05w\pcieeth05w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21HJ" os="Windows 11" />
+      <System mtm="21FW" os="Windows 10" />
+      <System mtm="21FW" os="Windows 11" />
+      <System mtm="21FD" os="Windows 10" />
+      <System mtm="21FB" os="Windows 11" />
+      <System mtm="21HE" os="Windows 10" />
+      <System mtm="21FB" os="Windows 10" />
+      <System mtm="21FD" os="Windows 11" />
+      <System mtm="21HE" os="Windows 11" />
+      <System mtm="21HJ" os="Windows 10" />
+      <System mtm="21HR" os="Windows 10" />
+      <System mtm="21HR" os="Windows 11" />
+      <System mtm="21BW" os="Windows 10" />
+      <System mtm="21BW" os="Windows 11" />
+      <System mtm="21H1" os="Windows 11" />
+      <System mtm="21H1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="tbt4dkfw1016_3" name="FWU_TBT4D" description="ThinkPad Thunderbolt 4 Dock Firmware Update Tool - 10 (1809 or Later)/11 (21H2 or Later)">
+    <FileName>tbt4dkfw1016_3_2_.xml</FileName>
+    <Version>v1.0.16</Version>
+    <ReleaseDate>03-Aug-23</ReleaseDate>
+    <Size>20141422</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\tbt4dkfw1016_3\tbt4dkfw1016_3_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21HJ" os="Windows 11" />
+      <System mtm="21FW" os="Windows 10" />
+      <System mtm="21FD" os="Windows 10" />
+      <System mtm="21FB" os="Windows 11" />
+      <System mtm="21F3" os="Windows 10" />
+      <System mtm="21F3" os="Windows 11" />
+      <System mtm="21HE" os="Windows 10" />
+      <System mtm="21FB" os="Windows 10" />
+      <System mtm="21FD" os="Windows 11" />
+      <System mtm="21FW" os="Windows 11" />
+      <System mtm="21HE" os="Windows 11" />
+      <System mtm="21HJ" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="u3etn10w_w11_x86" name="USBC_U3ETN_W11_X86" description="Lenovo USB3.0 LAN Driver for Docks and Adapters - 11 (21H2 or Later)">
+    <FileName>u3etn10w_w11_x86_2_.xml</FileName>
+    <Version>11.13.0420.2023</Version>
+    <ReleaseDate>27-Jul-23</ReleaseDate>
+    <Size>9874142</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\u3etn10w_w11_x86\u3etn10w_w11_x86_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21HJ" os="Windows 11" />
+      <System mtm="21FW" os="Windows 11" />
+      <System mtm="21FB" os="Windows 11" />
+      <System mtm="21FD" os="Windows 11" />
+      <System mtm="21HE" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="u3etn10w_w10_x86" name="USBC_U3ETN_W10_X86" description="Lenovo USB3.0 LAN Driver for Docks and Adapters - 10 [64]">
+    <FileName>u3etn10w_w10_x86_2_.xml</FileName>
+    <Version>10.59.0420.2023</Version>
+    <ReleaseDate>27-Jul-23</ReleaseDate>
+    <Size>9874142</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\u3etn10w_w10_x86\u3etn10w_w10_x86_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21HJ" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n3xrg01w" name="IMEFW_N3XRG" description="Intel Management Engine Firmware - 10 (21H2 or Later)/ 11 (21H2 or Later)">
+    <FileName>n3xrg01w_2_.xml</FileName>
+    <Version>16.1.25.2124</Version>
+    <ReleaseDate>06-Sep-23</ReleaseDate>
+    <Size>9327762</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n3xrg01w\n3xrg01w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21HR" os="Windows 10" />
+      <System mtm="21HR" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r24rg02w" name="FWU_IME_R24RG" description="Intel Management Engine Firmware - 10/11">
+    <FileName>r24rg02w_2_.xml</FileName>
+    <Version>16.1.32.2418</Version>
+    <ReleaseDate>07-Jun-24</ReleaseDate>
+    <Size>9833113</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r24rg02w\r24rg02w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21H1" os="Windows 10" />
+      <System mtm="21H1" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2huj07w" name="BIOS_N2HUJ" description="ThinkPad BIOS Update - 10 [64]">
+    <FileName>n2huj07w_2_.xml</FileName>
+    <Version>1.18</Version>
+    <ReleaseDate>30-Aug-19</ReleaseDate>
+    <Size>16974144</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2huj07w\n2huj07w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="20QG" os="Windows 10" />
+      <System mtm="20QF" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r24uj08w" name="BIOS_R24UJ_34W_EARLIER" description="BIOS Update Utility for R24ET34W or Earlier - 10/11">
+    <FileName>r24uj08w_2_.xml</FileName>
+    <Version>1.18</Version>
+    <ReleaseDate>31-May-24</ReleaseDate>
+    <Size>17638199</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r24uj08w\r24uj08w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21H1" os="Windows 10" />
+      <System mtm="21H1" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="tbt4dkfw1018_2" name="FWU_TBT4D" description="ThinkPad Thunderbolt 4 Dock Firmware Update Tool - 10 (1809 or Later)/11 (21H2 or Later)">
+    <FileName>tbt4dkfw1018_2_2_.xml</FileName>
+    <Version>v1.0.18</Version>
+    <ReleaseDate>26-Jun-24</ReleaseDate>
+    <Size>16153271</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\tbt4dkfw1018_2\tbt4dkfw1018_2_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21H1" os="Windows 11" />
+      <System mtm="21H1" os="Windows 10" />
+      <System mtm="21FB" os="Windows 10" />
+      <System mtm="21FB" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="fhybd1040_1" name="FWU_HYBDOCK_FHYBD" description="ThinkPad Hybrid USB-C with USB-A Dock Firmware - 10 (1809 or Later)/11 (21H2 or Later)">
+    <FileName>fhybd1040_1_2_.xml</FileName>
+    <Version>V1.0.40</Version>
+    <ReleaseDate>22-May-24</ReleaseDate>
+    <Size>6412774</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\fhybd1040_1\fhybd1040_1_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21H1" os="Windows 11" />
+      <System mtm="21H1" os="Windows 10" />
+      <System mtm="21HE" os="Windows 10" />
+      <System mtm="21HE" os="Windows 11" />
+      <System mtm="21HJ" os="Windows 11" />
+      <System mtm="21HJ" os="Windows 10" />
+      <System mtm="21FB" os="Windows 10" />
+      <System mtm="21FB" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="r24uj12w" name="BIOS_R24UJ" description="BIOS Update Utility for R24ET35W or Later - 10/11">
+    <FileName>r24uj12w_2_.xml</FileName>
+    <Version>1.24</Version>
+    <ReleaseDate>03-Jul-24</ReleaseDate>
+    <Size>17730598</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\r24uj12w\r24uj12w_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21H1" os="Windows 11" />
+      <System mtm="21H1" os="Windows 10" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n4buj09w_v2" name="BIOS_N4BUJ" description="BIOS Update Utility - 11">
+    <FileName>n4buj09w_v2_2_.xml</FileName>
+    <Version>1.28</Version>
+    <ReleaseDate>07-Mar-25</ReleaseDate>
+    <Size>17227407</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n4buj09w_v2\n4buj09w_v2_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21NT" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n4buj15w" name="FWU_N4BUJ_64WORLATER" description="System Firmware Update Utility - 11 (21H2 or Later)">
+    <FileName>n4buj15w_2_.xml</FileName>
+    <Version>1.12</Version>
+    <ReleaseDate>07-May-25</ReleaseDate>
+    <Size>26453577</Size>
+    <URL>https://download.lenovo.com/pccbbs/mobiles/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n4buj15w\n4buj15w_2_.xml</LocalPath>
+    <Severity>Critical</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="21NT" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="s0njy17usa" name="BIOS_S0NJY" description="BIOS Update Utility - 11">
+    <FileName>s0njy17usa_2_.xml</FileName>
+    <Version>S0NKT17A</Version>
+    <ReleaseDate>22/12/2025</ReleaseDate>
+    <Size>15329522</Size>
+    <URL>https://download.lenovo.com/pccbbs/thinkcentre_bios/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\s0njy17usa\s0njy17usa_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="30J6" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="m5xjy1busa" name="BIOS_M5XKT" description="BIOS Update Utility - 11">
+    <FileName>m5xjy1busa_2_.xml</FileName>
+    <Version>M5XKT1BA</Version>
+    <ReleaseDate>29/05/2026</ReleaseDate>
+    <Size>13668778</Size>
+    <URL>https://download.lenovo.com/pccbbs/desktop/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\m5xjy1busa\m5xjy1busa_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="13B9" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+  <Package id="n2vdo24us14avc_neo50q5_11" name="IVGA_N2VDO11US_NEO50QGEN5" description="Intel Graphics Driver - 11">
+    <FileName>n2vdo24us14avc_neo50q5_11_2_.xml</FileName>
+    <Version>32.0.101.7076</Version>
+    <ReleaseDate>30/03/2026</ReleaseDate>
+    <Size>561008868</Size>
+    <URL>https://download.lenovo.com/pccbbs/desktop/</URL>
+    <Mode>
+    </Mode>
+    <Type>Quest</Type>
+    <Status>Active</Status>
+    <PreviousStatus>None</PreviousStatus>
+    <LocalPath>\n2vdo24us14avc_neo50q5_11\n2vdo24us14avc_neo50q5_11_2_.xml</LocalPath>
+    <Severity>Recommended</Severity>
+    <DisplayLicense>NotDisplay</DisplayLicense>
+    <SystemCompatibility>
+      <System mtm="13B9" os="Windows 11" />
+    </SystemCompatibility>
+  </Package>
+</Database>

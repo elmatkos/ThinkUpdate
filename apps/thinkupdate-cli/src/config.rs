@@ -1,0 +1,134 @@
+//! `thinkupdate.toml`: where to look for updates.
+//!
+//! Lookup order: `--config <file>`, then `thinkupdate.toml` next to the
+//! executable (portable, like Thin Installer), then built-in defaults
+//! (Lenovo online catalog only).
+
+use serde::Deserialize;
+use std::path::{Path, PathBuf};
+use tu_repo::{LENOVO_CATALOG_URL, Source};
+
+pub const FILE_NAME: &str = "thinkupdate.toml";
+
+#[derive(Debug, Deserialize, Default)]
+#[serde(deny_unknown_fields)]
+pub struct Config {
+    /// Update sources, searched in order; the first one providing a package wins.
+    #[serde(default, rename = "repository")]
+    pub repositories: Vec<Repository>,
+}
+
+#[derive(Debug, Deserialize, PartialEq, Eq)]
+#[serde(tag = "type", rename_all = "lowercase")]
+pub enum Repository {
+    /// Lenovo online catalog.
+    Lenovo {
+        #[serde(default = "default_catalog_url")]
+        catalog_url: String,
+    },
+    /// Local or UNC folder in Thin Installer / Update Retriever layout.
+    Folder {
+        path: PathBuf,
+        /// Update Retriever statuses to accept when the folder has database.xml.
+        #[serde(default = "default_statuses")]
+        statuses: Vec<String>,
+    },
+}
+
+fn default_catalog_url() -> String {
+    LENOVO_CATALOG_URL.to_string()
+}
+
+fn default_statuses() -> Vec<String> {
+    vec!["Active".to_string()]
+}
+
+impl Config {
+    /// Loads the configuration; `explicit` must exist when given.
+    pub fn load(explicit: Option<&Path>) -> Result<(Self, Option<PathBuf>), String> {
+        let path = match explicit {
+            Some(p) => Some(p.to_path_buf()),
+            None => std::env::current_exe()
+                .ok()
+                .and_then(|exe| exe.parent().map(|d| d.join(FILE_NAME)))
+                .filter(|p| p.is_file()),
+        };
+        let Some(path) = path else { return Ok((Self::default(), None)) };
+        let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let config = Self::parse(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+        Ok((config, Some(path)))
+    }
+
+    pub fn parse(text: &str) -> Result<Self, String> {
+        let config: Self = toml::from_str(text).map_err(|e| e.to_string())?;
+        for repo in &config.repositories {
+            if let Repository::Lenovo { catalog_url } = repo
+                && !catalog_url.starts_with("https://")
+            {
+                return Err(format!("catalog_url must use https: {catalog_url}"));
+            }
+        }
+        Ok(config)
+    }
+
+    /// Effective sources (defaults to the Lenovo catalog when none are configured).
+    pub fn sources(&self) -> Vec<Source> {
+        if self.repositories.is_empty() {
+            return vec![Source::Lenovo { catalog_url: default_catalog_url() }];
+        }
+        self.repositories.iter().map(Repository::to_source).collect()
+    }
+}
+
+impl Repository {
+    pub fn to_source(&self) -> Source {
+        match self {
+            Repository::Lenovo { catalog_url } => Source::Lenovo { catalog_url: catalog_url.clone() },
+            Repository::Folder { path, statuses } => Source::Folder { path: path.clone(), statuses: statuses.clone() },
+        }
+    }
+
+    /// `--repository` value: `lenovo` or a folder path (Thin Installer `-repository`).
+    pub fn from_arg(arg: &str) -> Self {
+        if arg.eq_ignore_ascii_case("lenovo") {
+            Repository::Lenovo { catalog_url: default_catalog_url() }
+        } else {
+            Repository::Folder { path: PathBuf::from(arg), statuses: default_statuses() }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_example_config() {
+        let text = include_str!("../thinkupdate.toml.example");
+        let config = Config::parse(text).unwrap();
+        assert_eq!(
+            config.repositories,
+            vec![
+                Repository::Folder { path: r"\\server\share\ThinkRepo".into(), statuses: vec!["Active".into()] },
+                Repository::Lenovo { catalog_url: LENOVO_CATALOG_URL.into() },
+            ]
+        );
+    }
+
+    #[test]
+    fn defaults_to_lenovo_and_rejects_bad_input() {
+        assert_eq!(Config::parse("").unwrap().sources(), vec![Source::Lenovo { catalog_url: LENOVO_CATALOG_URL.into() }]);
+        assert!(Config::parse("[[repository]]\ntype = \"ftp\"").is_err());
+        assert!(Config::parse("[[repository]]\ntype = \"lenovo\"\ncatalog_url = \"http://x/\"").is_err());
+        assert!(Config::parse("[[repository]]\ntype = \"folder\"").is_err(), "path is required");
+        assert!(Config::parse("unknown = 1").is_err());
+        let c = Config::parse("[[repository]]\ntype = \"folder\"\npath = 'D:\\repo'\nstatuses = [\"Active\", \"Test\"]").unwrap();
+        assert_eq!(c.sources(), vec![Source::Folder { path: r"D:\repo".into(), statuses: vec!["Active".into(), "Test".into()] }]);
+    }
+
+    #[test]
+    fn repository_argument() {
+        assert!(matches!(Repository::from_arg("LENOVO"), Repository::Lenovo { .. }));
+        assert!(matches!(Repository::from_arg(r"C:\repo"), Repository::Folder { .. }));
+    }
+}

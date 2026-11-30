@@ -4,8 +4,12 @@
 //! - `WindowsProbe` (Windows only): the live system.
 
 mod sysreco;
+#[cfg(windows)]
+mod windows;
 
 pub use sysreco::{Error as SysrecoError, SysrecoProbe};
+#[cfg(windows)]
+pub use windows::WindowsProbe;
 
 /// BIOS identifier from the SMBIOS version string: `N4OET51W (1.14 )` -> `N4OET51W`.
 pub fn bios_id(smbios_version: &str) -> String {

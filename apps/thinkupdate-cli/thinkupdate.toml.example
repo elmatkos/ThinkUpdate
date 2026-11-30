@@ -1,0 +1,29 @@
+# ThinkUpdate configuration.
+#
+# Copy to "thinkupdate.toml" next to thinkupdate.exe (portable mode, like
+# Thin Installer) or pass it with --config <file>. The command-line option
+# --repository <folder|lenovo> overrides the repositories below.
+#
+# Repositories are searched in the order listed; when several provide the same
+# package id, the first one wins. An unreachable repository is reported and the
+# next one is used. Without any [[repository]] the Lenovo online catalog is used.
+#
+# Package descriptors must carry a valid Lenovo XML signature in every
+# repository type; unsigned or modified descriptors are rejected.
+
+# Local, mapped or UNC folder in Thin Installer / Update Retriever layout:
+# one sub-folder per package containing its descriptor XML and files.
+# With an Update Retriever database.xml only packages listed for this
+# machine type + OS and with an accepted status are used; without it every
+# sub-folder is searched.
+[[repository]]
+type = "folder"
+path = '\\server\share\ThinkRepo'
+# Update Retriever statuses to accept (default: Active). Add "Test" on pilot machines.
+statuses = ["Active"]
+
+# Lenovo online catalog (https://download.lenovo.com/catalog/<MTM>_<OS>.xml).
+# Remove this block for fully offline operation.
+[[repository]]
+type = "lenovo"
+# catalog_url = "https://download.lenovo.com/catalog/"
