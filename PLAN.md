@@ -83,8 +83,18 @@ Source for the first two: PowerShell modules `Lenovo.BIOS.Config` and
 | 1 MVP updater | `tu-platform`, `tu-catalog`, `tu-xmlsig`, `tu-detect`, `tu-install`, CLI `scan/list/download/install` | `scan` on P620 matches Lenovo System Update; reboot type 0/3 install works |
 | 2 BIOS config | `tu-bios`: get/set/save/discard, INI export/import, opcode passwords, defaults | Set + save + verify after reboot on P620 and one ThinkPad |
 | 3 BIOS certs | `tu-bioscert`: sign commands with local PEM/DER key, Set/Update/Clear cert, unlock code; Azure Key Vault optional | Works on a cert-capable ThinkPad |
-| 4 repo/management | UR-compatible repo (`database.xml`, Active/Test), ADMX policies, WMI export, scheduler | Intune deployment with own repository |
+| 4 repo/management | **Update Retriever replacement**: `thinkupdate repo` builds and maintains a repository for a list of MTM/OS (download from Lenovo catalog, verify, write `database.xml` compatible with Update Retriever / Thin Installer, statuses Active/Test/Archived/Hidden, severity override, scheduled refresh, prune old versions); ADMX policies, WMI export, scheduler | Our repo works with Thin Installer and ThinkUpdate; Intune deployment with own repository |
 | 5 GUI | Tauri or Slint over the same crates | - |
+
+## 3a. TODO backlog
+
+- [ ] Update Retriever functionality in ThinkUpdate (phase 4): build/refresh a
+      repository for selected MTM/OS from the Lenovo catalog, write
+      `database.xml` (schema in `testdata/urrepo`, sample from the user's
+      `E:\Repo`), manage package status and severity. Requested 2026-11-30.
+- [ ] HTTP repository via `database.xml` (Thin Installer supports HTTP repos).
+- [ ] Install history (needed for `_Coreq`, hidden updates, reporting).
+- [ ] `Cmdline context="user"` packages (run in the logged-on user's session).
 
 ## 4. Risks
 

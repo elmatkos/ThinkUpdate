@@ -29,6 +29,13 @@ enum Command {
 
 #[derive(clap::Args)]
 struct ScanArgs {
+    /// List what the repositories offer for this machine type (e.g. 21C9) instead
+    /// of assessing a machine.
+    #[arg(value_name = "MTM", conflicts_with_all = ["inventory", "all", "trace"])]
+    mtm: Option<String>,
+    /// Operating system for the MTM listing.
+    #[arg(long, value_enum, default_value_t = OsArg::Win11, requires = "mtm")]
+    os: OsArg,
     /// Configuration file (default: thinkupdate.toml next to the executable).
     #[arg(long, value_name = "FILE")]
     config: Option<PathBuf>,
@@ -44,6 +51,12 @@ struct ScanArgs {
     /// Print the rule evaluation trace of one package.
     #[arg(long, value_name = "PACKAGE_ID")]
     trace: Option<String>,
+}
+
+#[derive(Clone, Copy, clap::ValueEnum)]
+enum OsArg {
+    Win10,
+    Win11,
 }
 
 fn main() -> ExitCode {
@@ -68,6 +81,11 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
     } else {
         args.repositories.iter().map(|r| Repository::from_arg(r).to_source()).collect()
     };
+    let config_label = config_path.map_or("(defaults)".into(), |p| p.display().to_string());
+
+    if let Some(mtm) = &args.mtm {
+        return list_offer(mtm, args.os, &sources, &config_label);
+    }
 
     let (probe, machine): (Box<dyn SystemProbe>, String) = match &args.inventory {
         Some(path) => {
@@ -85,21 +103,7 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
 
     println!("Machine:    {machine}  BIOS {}  EC {}", probe.bios_version(), probe.ec_version().unwrap_or("-"));
     println!("OS:         {} build {}", probe.os().family, probe.os().build);
-    println!("Config:     {}", config_path.map_or("(defaults)".into(), |p| p.display().to_string()));
-    for s in &sources {
-        println!("Repository: {}", s.describe());
-    }
-
-    let loaded = load_all(&sources, &target, &UreqHttp::new());
-    for w in &loaded.warnings {
-        eprintln!("warning: {w}");
-    }
-    for p in &loaded.problems {
-        eprintln!("problem: {}: {}", p.location, p.message);
-    }
-    if loaded.candidates.is_empty() && !loaded.problems.is_empty() {
-        return Err("no repository could be used".into());
-    }
+    let loaded = load(&sources, &target, &config_label)?;
 
     let mut rows: Vec<_> = loaded
         .candidates
@@ -150,6 +154,59 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
     }
 
     Ok(if applicable > 0 { TI_SCAN_FOUND } else { TI_SCAN_NONE })
+}
+
+/// Loads candidates from all sources, reporting warnings and problems on stderr.
+fn load(sources: &[tu_repo::Source], target: &Target, config_label: &str) -> Result<tu_repo::Loaded, String> {
+    println!("Config:     {config_label}");
+    for s in sources {
+        println!("Repository: {}", s.describe());
+    }
+    let loaded = load_all(sources, target, &UreqHttp::new());
+    for w in &loaded.warnings {
+        eprintln!("warning: {w}");
+    }
+    for p in &loaded.problems {
+        eprintln!("problem: {}: {}", p.location, p.message);
+    }
+    if loaded.candidates.is_empty() && !loaded.problems.is_empty() {
+        return Err("no repository could be used".into());
+    }
+    Ok(loaded)
+}
+
+/// `scan <MTM>`: what the repositories offer for a machine type, no assessment.
+fn list_offer(mtm: &str, os: OsArg, sources: &[tu_repo::Source], config_label: &str) -> Result<i32, String> {
+    let mtm4: String = mtm.trim().chars().take(4).collect::<String>().to_ascii_uppercase();
+    if mtm4.len() != 4 || !mtm4.chars().all(|c| c.is_ascii_alphanumeric()) {
+        return Err(format!("invalid machine type {mtm:?} (expected e.g. 21C9 or 21C9S00000)"));
+    }
+    let os = match os {
+        OsArg::Win10 => TargetOs::Win10,
+        OsArg::Win11 => TargetOs::Win11,
+    };
+    println!("Machine type: {mtm4}  OS: {os:?}");
+    let loaded = load(sources, &Target { mtm4, os }, config_label)?;
+
+    let mut pkgs: Vec<_> = loaded.candidates.iter().map(|c| &c.package).collect();
+    pkgs.sort_by_key(|p| (severity_rank(p.severity), p.package_type.0, p.id.clone()));
+    println!();
+    println!("{:<12} {:<7} {:<5} {:<22} {:<16} {:<11} TITLE", "SEVERITY", "REBOOT", "TYPE", "ID", "VERSION", "RELEASED");
+    for p in &pkgs {
+        println!(
+            "{:<12} {:<7} {:<5} {:<22} {:<16} {:<11} {}",
+            severity_name(p.severity),
+            p.reboot.0,
+            package_type_name(p.package_type.0),
+            p.id,
+            p.version,
+            p.release_date.as_deref().unwrap_or("-"),
+            p.title
+        );
+    }
+    println!();
+    println!("{} packages offered", pkgs.len());
+    Ok(if pkgs.is_empty() { TI_SCAN_NONE } else { TI_SCAN_FOUND })
 }
 
 #[cfg(windows)]
