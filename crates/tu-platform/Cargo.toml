@@ -1,0 +1,20 @@
+[package]
+name = "tu-platform"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+roxmltree = "0.21.2"
+thiserror = "2.0.21"
+tu-detect = { version = "0.1.0", path = "../tu-detect" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tu-catalog = { path = "../tu-catalog" }

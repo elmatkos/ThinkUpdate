@@ -172,3 +172,27 @@ Classes present: `Lenovo_BiosSetting`, `Lenovo_SetBiosSetting`, `Lenovo_SaveBios
 `Lenovo_SetPlatformSetting`, `Lenovo_SetPreloadLanguage`, `Lenovo_BatteryInformation`.
 No `*Ex` / certificate classes -> certificate features are capability-detected
 by enumerating `Lenovo_*` classes.
+
+## 8. Thin Installer parity (phase 1, 2026-11-30)
+
+Baseline: Thin Installer 1.04.02.00024 `/CM -search A -action SCAN -debug` on
+the X1 Carbon Gen 14 test machine (MTM 21V8, BIOS N4OET51W, Win11 26200) against
+a local repository of all 42 `21V8_Win11` packages. Artifacts in
+`testdata/baseline/x1c14_21V8/` (trace, TI log, `sysreco.xml` inventory,
+captured registry facts, expected statuses).
+
+- Thin Installer needs complete package folders (installer + readme); a
+  descriptor-only repository is rejected with "the update is not LOCAL or PRELOAD".
+- Thin Installer evaluates `DetectInstall` **first**; an installed package is
+  reported as installed even when `Dependencies` is false. `tu-detect` follows this.
+- `(NE)` in the trace marks leaves that are not printed individually; for
+  `_WindowsBuildVersion` Thin Installer does not evaluate it at all.
+- `sysreco.xml` (egather) holds devices with all hardware/compatible IDs and
+  driver version/date, BIOS, EC, ESRT firmware (version as hex), OS. It has no
+  registry or file data.
+- Result: `tu-detect` over `SysrecoProbe` + captured registry values matches
+  Thin Installer for **42/42** packages (21 applicable, 9 installed,
+  12 not applicable). Validated assumptions: segment-aligned PnP matching,
+  `_Driver` decided by Version, OS family matching, BIOS level prefixes.
+  Still unexercised by this baseline: BIOS level without `*`, `_ExternalDetection`,
+  `_FileVersion`/`_FileExists`, `_Coreq`.

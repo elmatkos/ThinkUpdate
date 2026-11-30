@@ -1,0 +1,4 @@
+kind,key,name,value,present
+value,HKEY_CLASSES_ROOT\CLSID\{B6AC5B56-400D-4CA3-B70D-A5CE7A11358D},FSMEnableMsEffectsOptin,1,True
+value,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B37A0CB7-2C48-4651-B471-7FFD32B03BAB},DisplayVersion,,False
+key,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{4CA2892B-C541-4339-A91A-CCA169627E55},,,False

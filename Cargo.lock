@@ -460,6 +460,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tu-platform"
+version = "0.1.0"
+dependencies = [
+ "roxmltree",
+ "thiserror",
+ "tu-catalog",
+ "tu-detect",
+]
+
+[[package]]
 name = "tu-xmlsig"
 version = "0.1.0"
 dependencies = [

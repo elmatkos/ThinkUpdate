@@ -14,11 +14,11 @@ use tu_catalog::{Condition, Package, Rule, Severity};
 /// Result of assessing one package on this system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Status {
-    /// `Dependencies` false: the package does not target this system.
+    /// `DetectInstall` and `Dependencies` false: the package does not target this system.
     NotApplicable,
-    /// Targets this system and `DetectInstall` is false: an update is needed.
+    /// `DetectInstall` false, `Dependencies` true: an update is needed.
     Applicable,
-    /// Targets this system and `DetectInstall` is true.
+    /// `DetectInstall` true (evaluated first, as Thin Installer does).
     Installed,
 }
 
@@ -41,14 +41,16 @@ pub struct Context<'a> {
 pub fn assess(pkg: &Package, probe: &dyn SystemProbe, ctx: &Context) -> Assessment {
     let mut eval = Evaluator { probe, ctx, trace: Vec::new() };
 
-    eval.trace.push("Dependencies".into());
-    let targets = pkg.dependencies.as_ref().is_some_and(|r| eval.rule(r, 1));
-    let status = if !targets {
-        Status::NotApplicable
+    // Same order as Lenovo Thin Installer (verified on X1C14): an installed
+    // package is reported as Installed even if Dependencies no longer match.
+    eval.trace.push("DetectInstall".into());
+    let installed = pkg.detect_install.as_ref().is_some_and(|r| eval.rule(r, 1));
+    let status = if installed {
+        Status::Installed
     } else {
-        eval.trace.push("DetectInstall".into());
-        let installed = pkg.detect_install.as_ref().is_some_and(|r| eval.rule(r, 1));
-        if installed { Status::Installed } else { Status::Applicable }
+        eval.trace.push("Dependencies".into());
+        let targets = pkg.dependencies.as_ref().is_some_and(|r| eval.rule(r, 1));
+        if targets { Status::Applicable } else { Status::NotApplicable }
     };
 
     let mut severity = pkg.severity;
