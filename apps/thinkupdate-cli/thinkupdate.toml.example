@@ -11,6 +11,10 @@
 # Package descriptors must carry a valid Lenovo XML signature in every
 # repository type; unsigned or modified descriptors are rejected.
 
+# Working folder for downloads and extraction during install
+# (default: %ProgramData%\ThinkUpdate\work). Must not contain spaces.
+# work_dir = 'C:\ProgramData\ThinkUpdate\work'
+
 # Local, mapped or UNC folder in Thin Installer / Update Retriever layout:
 # one sub-folder per package containing its descriptor XML and files.
 # With an Update Retriever database.xml only packages listed for this

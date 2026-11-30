@@ -936,6 +936,7 @@ dependencies = [
  "toml",
  "tu-catalog",
  "tu-detect",
+ "tu-install",
  "tu-platform",
  "tu-repo",
 ]
@@ -1035,6 +1036,18 @@ name = "tu-detect"
 version = "0.1.0"
 dependencies = [
  "tu-catalog",
+]
+
+[[package]]
+name = "tu-install"
+version = "0.1.0"
+dependencies = [
+ "sha1",
+ "sha2",
+ "thiserror",
+ "tu-catalog",
+ "tu-platform",
+ "tu-repo",
 ]
 
 [[package]]

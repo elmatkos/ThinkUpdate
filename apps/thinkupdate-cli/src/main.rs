@@ -1,6 +1,7 @@
 //! ThinkUpdate command-line interface.
 
 mod config;
+mod install;
 
 use clap::{Parser, Subcommand};
 use config::{Config, Repository};
@@ -25,6 +26,33 @@ struct Cli {
 enum Command {
     /// Find updates applicable to this machine (no changes are made).
     Scan(ScanArgs),
+    /// Download, verify and install applicable updates (requires administrator).
+    Install(install::InstallArgs),
+}
+
+/// Where to look for updates (shared by all commands).
+#[derive(clap::Args)]
+struct SourceArgs {
+    /// Configuration file (default: thinkupdate.toml next to the executable).
+    #[arg(long, value_name = "FILE")]
+    config: Option<PathBuf>,
+    /// Repository to search instead of the configured ones: a folder or `lenovo`. Repeatable.
+    #[arg(long = "repository", value_name = "FOLDER|lenovo")]
+    repositories: Vec<String>,
+}
+
+impl SourceArgs {
+    /// Configuration, effective sources and a label describing the config origin.
+    fn resolve(&self) -> Result<(Config, Vec<tu_repo::Source>, String), String> {
+        let (config, path) = Config::load(self.config.as_deref())?;
+        let sources = if self.repositories.is_empty() {
+            config.sources()
+        } else {
+            self.repositories.iter().map(|r| Repository::from_arg(r).to_source()).collect()
+        };
+        let label = path.map_or("(defaults)".into(), |p| p.display().to_string());
+        Ok((config, sources, label))
+    }
 }
 
 #[derive(clap::Args)]
@@ -36,12 +64,8 @@ struct ScanArgs {
     /// Operating system for the MTM listing.
     #[arg(long, value_enum, default_value_t = OsArg::Win11, requires = "mtm")]
     os: OsArg,
-    /// Configuration file (default: thinkupdate.toml next to the executable).
-    #[arg(long, value_name = "FILE")]
-    config: Option<PathBuf>,
-    /// Repository to search instead of the configured ones: a folder or `lenovo`. Repeatable.
-    #[arg(long = "repository", value_name = "FOLDER|lenovo")]
-    repositories: Vec<String>,
+    #[command(flatten)]
+    sources: SourceArgs,
     /// Assess the machine described by a Lenovo inventory file (egather sysreco.xml) instead of this one.
     #[arg(long, value_name = "SYSRECO_XML")]
     inventory: Option<PathBuf>,
@@ -63,6 +87,7 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
         Command::Scan(args) => scan(&args),
+        Command::Install(args) => install::run(&args),
     };
     match result {
         // `ExitCode` is limited to u8; Thin Installer codes need the full 32-bit exit.
@@ -75,13 +100,7 @@ fn main() -> ExitCode {
 }
 
 fn scan(args: &ScanArgs) -> Result<i32, String> {
-    let (config, config_path) = Config::load(args.config.as_deref())?;
-    let sources = if args.repositories.is_empty() {
-        config.sources()
-    } else {
-        args.repositories.iter().map(|r| Repository::from_arg(r).to_source()).collect()
-    };
-    let config_label = config_path.map_or("(defaults)".into(), |p| p.display().to_string());
+    let (_config, sources, config_label) = args.sources.resolve()?;
 
     if let Some(mtm) = &args.mtm {
         return list_offer(mtm, args.os, &sources, &config_label);
@@ -96,13 +115,7 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
         }
         None => live_probe()?,
     };
-    if machine.len() < 4 {
-        return Err(format!("cannot determine the machine type (got {machine:?})"));
-    }
-    let target = Target { mtm4: machine[..4].to_ascii_uppercase(), os: TargetOs::from_build(probe.os().build) };
-
-    println!("Machine:    {machine}  BIOS {}  EC {}", probe.bios_version(), probe.ec_version().unwrap_or("-"));
-    println!("OS:         {} build {}", probe.os().family, probe.os().build);
+    let target = target_of(probe.as_ref(), &machine)?;
     let loaded = load(&sources, &target, &config_label)?;
 
     let mut rows: Vec<_> = loaded
@@ -156,8 +169,18 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
     Ok(if applicable > 0 { TI_SCAN_FOUND } else { TI_SCAN_NONE })
 }
 
+/// Prints the machine header and returns the repository target for it.
+pub(crate) fn target_of(probe: &dyn SystemProbe, machine: &str) -> Result<Target, String> {
+    if machine.len() < 4 || !machine.is_ascii() {
+        return Err(format!("cannot determine the machine type (got {machine:?})"));
+    }
+    println!("Machine:    {machine}  BIOS {}  EC {}", probe.bios_version(), probe.ec_version().unwrap_or("-"));
+    println!("OS:         {} build {}", probe.os().family, probe.os().build);
+    Ok(Target { mtm4: machine[..4].to_ascii_uppercase(), os: TargetOs::from_build(probe.os().build) })
+}
+
 /// Loads candidates from all sources, reporting warnings and problems on stderr.
-fn load(sources: &[tu_repo::Source], target: &Target, config_label: &str) -> Result<tu_repo::Loaded, String> {
+pub(crate) fn load(sources: &[tu_repo::Source], target: &Target, config_label: &str) -> Result<tu_repo::Loaded, String> {
     println!("Config:     {config_label}");
     for s in sources {
         println!("Repository: {}", s.describe());
@@ -210,14 +233,14 @@ fn list_offer(mtm: &str, os: OsArg, sources: &[tu_repo::Source], config_label: &
 }
 
 #[cfg(windows)]
-fn live_probe() -> Result<(Box<dyn SystemProbe>, String), String> {
+pub(crate) fn live_probe() -> Result<(Box<dyn SystemProbe>, String), String> {
     let p = tu_platform::WindowsProbe::collect()?;
     let machine = p.machine_type.clone();
     Ok((Box::new(p), machine))
 }
 
 #[cfg(not(windows))]
-fn live_probe() -> Result<(Box<dyn SystemProbe>, String), String> {
+pub(crate) fn live_probe() -> Result<(Box<dyn SystemProbe>, String), String> {
     Err("scanning the live system requires Windows; use --inventory".into())
 }
 
@@ -238,7 +261,7 @@ fn severity_rank(s: Severity) -> u8 {
     }
 }
 
-fn severity_name(s: Severity) -> String {
+pub(crate) fn severity_name(s: Severity) -> String {
     match s {
         Severity::Critical => "Critical".into(),
         Severity::Recommended => "Recommended".into(),

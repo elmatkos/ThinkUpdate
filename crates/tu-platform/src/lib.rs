@@ -5,9 +5,13 @@
 
 mod sysreco;
 #[cfg(windows)]
+mod trust;
+#[cfg(windows)]
 mod windows;
 
 pub use sysreco::{Error as SysrecoError, SysrecoProbe};
+#[cfg(windows)]
+pub use trust::{is_elevated, verify_authenticode};
 #[cfg(windows)]
 pub use windows::WindowsProbe;
 

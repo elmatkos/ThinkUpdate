@@ -101,6 +101,18 @@ pub struct Loaded {
 
 pub trait Http {
     fn get(&self, url: &str) -> Result<Vec<u8>, String>;
+
+    /// Streams `url` to `dest`, reading at most `max_bytes` (+1 to detect
+    /// oversize); returns the number of bytes written.
+    fn download(&self, url: &str, dest: &Path, max_bytes: u64) -> Result<u64, String> {
+        let bytes = self.get(url)?;
+        let len = bytes.len() as u64;
+        if len > max_bytes {
+            return Err(format!("{url}: larger than expected {max_bytes} bytes"));
+        }
+        std::fs::write(dest, &bytes).map_err(|e| format!("{}: {e}", dest.display()))?;
+        Ok(len)
+    }
 }
 
 /// HTTPS client using the Windows certificate store and system proxy settings.
@@ -128,6 +140,19 @@ impl Http for UreqHttp {
     fn get(&self, url: &str) -> Result<Vec<u8>, String> {
         let mut response = self.0.get(url).call().map_err(|e| e.to_string())?;
         response.body_mut().with_config().limit(32 * 1024 * 1024).read_to_vec().map_err(|e| e.to_string())
+    }
+
+    fn download(&self, url: &str, dest: &Path, max_bytes: u64) -> Result<u64, String> {
+        use std::io::Read;
+        // No global timeout for large files; the connection timeouts still apply.
+        let response = self.0.get(url).config().timeout_global(None).build().call().map_err(|e| format!("{url}: {e}"))?;
+        let mut reader = response.into_body().into_reader().take(max_bytes.saturating_add(1));
+        let mut file = std::fs::File::create(dest).map_err(|e| format!("{}: {e}", dest.display()))?;
+        let written = std::io::copy(&mut reader, &mut file).map_err(|e| format!("{url}: {e}"))?;
+        if written > max_bytes {
+            return Err(format!("{url}: larger than expected {max_bytes} bytes"));
+        }
+        Ok(written)
     }
 }
 

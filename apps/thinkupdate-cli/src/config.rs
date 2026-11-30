@@ -13,6 +13,10 @@ pub const FILE_NAME: &str = "thinkupdate.toml";
 #[derive(Debug, Deserialize, Default)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
+    /// Working folder for downloads and extraction (default
+    /// `%ProgramData%\ThinkUpdate\work`). Must not contain spaces.
+    #[serde(default)]
+    pub work_dir: Option<PathBuf>,
     /// Update sources, searched in order; the first one providing a package wins.
     #[serde(default, rename = "repository")]
     pub repositories: Vec<Repository>,

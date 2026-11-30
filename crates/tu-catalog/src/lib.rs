@@ -8,7 +8,7 @@ mod model;
 mod parse;
 
 pub use model::*;
-pub use tu_xmlsig::Signer;
+pub use tu_xmlsig::{Algorithm as SignatureAlgorithm, Signer};
 
 use sha2::{Digest, Sha256};
 
