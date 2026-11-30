@@ -208,3 +208,9 @@ captured registry facts, expected statuses).
   both from the offline repository in 13 s; Windows shows the TapToXService
   running and Goodix driver 3.4.57.3010; Thin Installer run afterwards agrees
   (42/42, both Installed).
+- Reboot type 3: `install --include-reboot 3 --noreboot --package nzemt01w,n3yfz33w_w11`
+  installed both (installers exit 0), no restart was scheduled and the exit
+  code was 3010 as with Thin Installer. After a restart both are still
+  Installed and the PMT driver 7.3.12.3 reports status OK.
+- `thinkupdate inventory --export` writes the sysreco.xml tables the engine
+  reads; a P620 scan from its export equals the live scan (1/14/21).
