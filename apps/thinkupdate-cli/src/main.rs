@@ -1,5 +1,6 @@
 //! ThinkUpdate command-line interface.
 
+mod bios;
 mod config;
 mod install;
 mod repo;
@@ -32,6 +33,8 @@ enum Command {
     /// Save this machine's inventory (machine type, BIOS, OS, devices, drivers,
     /// firmware) for `scan --inventory` on another computer.
     Inventory(InventoryArgs),
+    /// BIOS settings: status, list, get, set, export, import.
+    Bios(bios::BiosArgs),
     /// Build and maintain an update repository (Update Retriever replacement).
     Repo(repo::RepoArgs),
     /// Show the install history (data_dir\history.jsonl).
@@ -126,6 +129,7 @@ fn main() -> ExitCode {
         Command::Inventory(args) => export_inventory(&args),
         Command::History(args) => show_history(&args),
         Command::Repo(args) => repo::run(&args),
+        Command::Bios(args) => bios::run(&args),
     };
     match result {
         // `ExitCode` is limited to u8; Thin Installer codes need the full 32-bit exit.

@@ -243,3 +243,21 @@ captured registry facts, expected statuses).
 - `repo schedule` creates `\ThinkUpdate\Repo refresh <path>` (SYSTEM, highest)
   running `repo refresh --prune`; on X1C14 the task ran with result 0 and
   rewrote database.xml.
+
+## 11. BIOS settings over WMI (phase 2, 2026-12-01)
+
+- Method signatures (X1C14): `SetBiosSetting`, `SaveBiosSettings`,
+  `DiscardBiosSettings`, `*Ex` variants: in `parameter`, out `return`;
+  `WmiOpcodeInterface`: `Parameter` / `Return`; `GetBiosSelections`: `Item` /
+  `Selections`. Instance path `<Class>.InstanceName="ACPI\PNP0C14\1_0"`.
+- `CurrentSetting` formats: `Name,Value` (X1C14, 106 settings);
+  ThinkStation P620 appends `[Status:ShowOnly]` to read-only values without
+  `;`, and values can contain brackets (`AlarmDate,[01/01/2019][Status:ShowOnly]`).
+- ThinkStation P620 has **no `Lenovo_GetBiosSelections`** (WBEM_E_INVALID_CLASS);
+  allowed values are then unknown and only the BIOS validates.
+- `BootOrder` is a `:`-separated list; `GetBiosSelections` lists the devices.
+- `__CLASS` is not returned by row deserialization; class detection reads it
+  from the objects.
+- Verified read-only on P620 and X1C14; X1C14 (supervisor password set)
+  refuses changes without a password before touching the BIOS. A real
+  set/save on X1C14 needs the supervisor password (not yet provided).

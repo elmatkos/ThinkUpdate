@@ -214,12 +214,12 @@ fn select<'a>(candidates: &'a [Candidate], probe: &dyn SystemProbe, args: &Insta
 }
 
 #[cfg(windows)]
-fn elevated() -> bool {
+pub(crate) fn elevated() -> bool {
     tu_platform::is_elevated()
 }
 
 #[cfg(not(windows))]
-fn elevated() -> bool {
+pub(crate) fn elevated() -> bool {
     false
 }
 

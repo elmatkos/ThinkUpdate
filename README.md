@@ -27,6 +27,10 @@ Repository: https://github.com/elmatkos/ThinkUpdate (private)
 - Update Retriever replacement: build and maintain repositories
   (`database.xml` + `database.xsd`) usable by ThinkUpdate, Thin Installer and
   System Update; existing Update Retriever repositories can be managed too.
+- BIOS settings over the Lenovo WMI interface: list, validate against the
+  allowed values (incl. boot order lists), set + save as one transaction
+  (discarded on any error), supervisor password via the opcode interface
+  (never on the command line), Think BIOS Config Tool INI export/import.
 - Single portable `thinkupdate.exe` (static C runtime, no installation needed).
 
 ## Usage
@@ -53,6 +57,11 @@ thinkupdate repo refresh D:\Repo --prune          # refresh + archive superseded
 thinkupdate repo schedule D:\Repo --every weekly --day SUN --time 03:00   # scheduled task (SYSTEM)
 thinkupdate repo unschedule D:\Repo
 
+thinkupdate bios status                           # passwords set, certificate support
+thinkupdate bios list | get BootOrder             # current values; get shows allowed values
+thinkupdate bios set WakeOnLANDock=Disable --password-prompt   # validated, applied and saved together
+thinkupdate bios export bios.ini | import bios.ini --password-file pw.txt   # Think BIOS Config Tool format
+
 thinkupdate inventory --export pc.xml             # save this machine's inventory (sysreco.xml format)
 thinkupdate history                               # install history
 ```
@@ -66,7 +75,8 @@ thinkupdate history                               # install history
 | `--repository <folder\|lenovo>` | `-repository` | overrides the configured repositories |
 
 Exit codes: `scan` 10000 (nothing applicable) / 10001 (updates found);
-`install` 0 / 3010 (restart required) / 1 (a package failed); `repo add/refresh`
+`install` 0 / 3010 (restart required) / 1 (a package failed); `bios set/import`
+0 (nothing to change) / 3010 (saved, restart to apply) / 1; `repo add/refresh`
 0 / 1 (a package could not be added); errors 1.
 
 ## Configuration
@@ -88,12 +98,13 @@ crates/
   tu-repo       update sources: Lenovo catalog, folder repositories, database.xml
   tu-install    fetch, verify, extract, install, exit codes, install history
   tu-retriever  repository builder (Update Retriever replacement)
+  tu-bios       BIOS settings over WMI
 apps/
   thinkupdate-cli   thinkupdate.exe
 ```
 
-Planned: BIOS settings over WMI (phase 2), certificate-based BIOS
-authentication (phase 3), MSI installer (WiX), GUI.
+Planned: GUI with custom package wizard, certificate-based BIOS
+authentication (phase 3), MSI installer (WiX).
 
 ## Build
 
