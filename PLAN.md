@@ -88,7 +88,7 @@ Source for the first two: PowerShell modules `Lenovo.BIOS.Config` and
 
 ## 3a. TODO backlog
 
-- [x] Update Retriever functionality in ThinkUpdate (phase 4, `thinkupdate repo`, done 2026-11-30; open: scheduled refresh, pruning superseded versions): build/refresh a
+- [x] Update Retriever functionality in ThinkUpdate (phase 4, `thinkupdate repo`, done 2026-11-30; scheduled refresh and prune done 2026-12-01): build/refresh a
       repository for selected MTM/OS from the Lenovo catalog, write
       `database.xml` (schema in `testdata/urrepo`, sample from the user's
       `E:\Repo`), manage package status and severity. Requested 2026-11-30.

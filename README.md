@@ -48,6 +48,10 @@ thinkupdate repo refresh D:\Repo                  # new packages for all machine
 thinkupdate repo list D:\Repo [--mtm 21V8]
 thinkupdate repo set D:\Repo --package n4ouj10w --status Test [--severity Critical]
 thinkupdate repo remove D:\Repo --package n4ouj10w
+thinkupdate repo prune D:\Repo [--dry-run] [--delete]  # archive packages Lenovo no longer offers
+thinkupdate repo refresh D:\Repo --prune          # refresh + archive superseded packages
+thinkupdate repo schedule D:\Repo --every weekly --day SUN --time 03:00   # scheduled task (SYSTEM)
+thinkupdate repo unschedule D:\Repo
 
 thinkupdate inventory --export pc.xml             # save this machine's inventory (sysreco.xml format)
 thinkupdate history                               # install history

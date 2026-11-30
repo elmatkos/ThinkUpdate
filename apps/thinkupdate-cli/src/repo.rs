@@ -34,7 +34,40 @@ enum RepoCommand {
         path: PathBuf,
         #[command(flatten)]
         filter: FilterArgs,
+        /// Afterwards archive packages Lenovo no longer offers (like `repo prune`).
+        #[arg(long)]
+        prune: bool,
     },
+    /// Archive (or delete) packages that Lenovo no longer offers for any of their systems.
+    Prune {
+        path: PathBuf,
+        /// Delete the packages instead of setting their status to Archived.
+        #[arg(long)]
+        delete: bool,
+        /// Only show what would change.
+        #[arg(long)]
+        dry_run: bool,
+        /// Configuration file (for the Lenovo catalog URL).
+        #[arg(long, value_name = "FILE")]
+        config: Option<PathBuf>,
+    },
+    /// Create a Windows scheduled task (SYSTEM) that runs `repo refresh --prune`.
+    Schedule {
+        path: PathBuf,
+        #[arg(long, value_enum, default_value_t = Every::Weekly)]
+        every: Every,
+        /// Day for weekly runs: MON..SUN.
+        #[arg(long, default_value = "SUN")]
+        day: String,
+        /// Start time HH:MM (24 h).
+        #[arg(long, default_value = "03:00")]
+        time: String,
+        /// Configuration file passed to the scheduled run.
+        #[arg(long, value_name = "FILE")]
+        config: Option<PathBuf>,
+    },
+    /// Delete the scheduled task created by `repo schedule`.
+    Unschedule { path: PathBuf },
     /// List the packages in the repository.
     List {
         path: PathBuf,
@@ -60,6 +93,12 @@ enum RepoCommand {
         #[arg(long = "package", value_delimiter = ',', required = true, value_name = "ID")]
         packages: Vec<String>,
     },
+}
+
+#[derive(Clone, Copy, clap::ValueEnum)]
+enum Every {
+    Daily,
+    Weekly,
 }
 
 #[derive(clap::Args)]
@@ -93,12 +132,22 @@ pub fn run(args: &RepoArgs) -> Result<i32, String> {
             }
             add(path, &systems, filter)
         }
-        RepoCommand::Refresh { path, filter } => {
+        RepoCommand::Refresh { path, filter, prune: do_prune } => {
             let systems = Repository::open(path)?.systems();
             if systems.is_empty() {
                 return Err("the repository has no Windows 10/11 systems; use `repo add` first".into());
             }
-            add(path, &systems, filter)
+            let added = add(path, &systems, filter)?;
+            let pruned = if *do_prune { prune(path, false, false, filter.config.as_deref())? } else { 0 };
+            Ok(added.max(pruned))
+        }
+        RepoCommand::Prune { path, delete, dry_run, config } => prune(path, *delete, *dry_run, config.as_deref()),
+        RepoCommand::Schedule { path, every, day, time, config } => schedule(path, *every, day, time, config.as_deref()),
+        RepoCommand::Unschedule { path } => {
+            let name = task_name(path);
+            run_schtasks(&["/Delete", "/TN", &name, "/F"])?;
+            println!("Scheduled task {name} deleted.");
+            Ok(0)
         }
         RepoCommand::List { path, mtm } => list(path, mtm.as_deref()),
         RepoCommand::Set { path, packages, status, severity } => {
@@ -122,15 +171,7 @@ fn add(path: &std::path::Path, systems: &[(String, TargetOs)], filter: &FilterAr
     if !STATUSES.contains(&filter.status.as_str()) {
         return Err(format!("invalid status {:?}; expected one of {STATUSES:?}", filter.status));
     }
-    let (config, _) = Config::load(filter.config.as_deref())?;
-    let catalog_url = config
-        .repositories
-        .iter()
-        .find_map(|r| match r {
-            RepoConfig::Lenovo { catalog_url } => Some(catalog_url.clone()),
-            RepoConfig::Folder { .. } => None,
-        })
-        .unwrap_or_else(|| LENOVO_CATALOG_URL.to_string());
+    let catalog_url = catalog_url(filter.config.as_deref())?;
     let accepts = |p: &Package| filter.search.accepts(p.severity) && filter.package_types.contains(&p.package_type.0);
 
     let mut repo = Repository::open(path)?;
@@ -191,4 +232,104 @@ fn list(path: &std::path::Path, mtm: Option<&str>) -> Result<i32, String> {
     }
     println!("\n{} packages", packages.len());
     Ok(0)
+}
+
+/// Lenovo catalog URL from the configuration (first `lenovo` repository) or the default.
+fn catalog_url(config: Option<&std::path::Path>) -> Result<String, String> {
+    let (config, _) = Config::load(config)?;
+    Ok(config
+        .repositories
+        .iter()
+        .find_map(|r| match r {
+            RepoConfig::Lenovo { catalog_url } => Some(catalog_url.clone()),
+            RepoConfig::Folder { .. } => None,
+        })
+        .unwrap_or_else(|| LENOVO_CATALOG_URL.to_string()))
+}
+
+fn prune(path: &std::path::Path, delete: bool, dry_run: bool, config: Option<&std::path::Path>) -> Result<i32, String> {
+    let url = catalog_url(config)?;
+    let mut repo = Repository::open(path)?;
+    println!("\nChecking {} system catalog(s) for packages Lenovo no longer offers...", repo.systems().len());
+    let report = repo.find_obsolete(&url, &UreqHttp::new());
+    for f in &report.failed_systems {
+        eprintln!("  problem: {f} (its packages were not judged)");
+    }
+    let targets: Vec<String> = report
+        .obsolete
+        .iter()
+        .filter(|id| delete || repo.packages().iter().any(|p| &p.id == *id && p.status != "Archived"))
+        .cloned()
+        .collect();
+    for id in &targets {
+        if let Some(p) = repo.packages().iter().find(|p| &p.id == id) {
+            let action = if delete { "delete " } else { "archive" };
+            println!("  {action} {:<22} {:<16} {}", p.id, p.version, p.description);
+        }
+    }
+    if targets.is_empty() {
+        println!("  nothing to {}", if delete { "delete" } else { "archive" });
+    } else if dry_run {
+        println!("  dry run: no changes");
+    } else {
+        let n = if delete { repo.remove(&targets)? } else { repo.set(&targets, Some("Archived"), None)? };
+        repo.save()?;
+        println!("  {n} package(s) {}", if delete { "deleted" } else { "archived" });
+    }
+    Ok(if report.failed_systems.is_empty() { 0 } else { 1 })
+}
+
+/// Scheduled task name derived from the repository path.
+fn task_name(path: &std::path::Path) -> String {
+    let full = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+    let tag: String = full.to_string_lossy().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '_' }).collect();
+    format!(r"\ThinkUpdate\Repo refresh {}", tag.trim_matches('_'))
+}
+
+fn schedule(path: &std::path::Path, every: Every, day: &str, time: &str, config: Option<&std::path::Path>) -> Result<i32, String> {
+    let valid_time = time.len() == 5
+        && time.as_bytes()[2] == b':'
+        && time[..2].parse::<u8>().is_ok_and(|h| h < 24)
+        && time[3..].parse::<u8>().is_ok_and(|m| m < 60);
+    if !valid_time {
+        return Err(format!("invalid --time {time:?}; expected HH:MM"));
+    }
+    let day = day.to_ascii_uppercase();
+    if !["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"].contains(&day.as_str()) {
+        return Err(format!("invalid --day {day:?}; expected MON..SUN"));
+    }
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let repo = std::path::absolute(path).map_err(|e| e.to_string())?;
+    let mut command = format!(r#""{}" repo refresh "{}" --prune"#, exe.display(), repo.display());
+    if let Some(c) = config {
+        let c = std::path::absolute(c).map_err(|e| e.to_string())?;
+        command.push_str(&format!(r#" --config "{}""#, c.display()));
+    }
+    if command.len() > 261 {
+        return Err("the scheduled command line exceeds 261 characters (schtasks limit); use shorter paths".into());
+    }
+    let name = task_name(path);
+    let mut args = vec!["/Create", "/TN", &name, "/TR", &command, "/RU", "SYSTEM", "/RL", "HIGHEST", "/ST", time, "/F"];
+    match every {
+        Every::Daily => args.extend(["/SC", "DAILY"]),
+        Every::Weekly => args.extend(["/SC", "WEEKLY", "/D", &day]),
+    }
+    run_schtasks(&args)?;
+    println!("Scheduled task {name}:\n  {command}");
+    Ok(0)
+}
+
+fn run_schtasks(args: &[&str]) -> Result<(), String> {
+    let root = std::env::var_os("SystemRoot").unwrap_or_else(|| r"C:\Windows".into());
+    let exe = PathBuf::from(root).join("System32").join("schtasks.exe");
+    let out = std::process::Command::new(exe).args(args).output().map_err(|e| e.to_string())?;
+    if out.status.success() {
+        Ok(())
+    } else {
+        Err(format!(
+            "schtasks failed: {} {}",
+            String::from_utf8_lossy(&out.stdout).trim(),
+            String::from_utf8_lossy(&out.stderr).trim()
+        ))
+    }
 }

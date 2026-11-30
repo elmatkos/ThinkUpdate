@@ -44,6 +44,16 @@ pub struct AddReport {
     pub warnings: Vec<String>,
 }
 
+/// Result of [`Repository::find_obsolete`].
+#[derive(Debug, Default)]
+pub struct PruneReport {
+    /// Package ids no longer offered for any of their systems.
+    pub obsolete: Vec<String>,
+    pub checked_systems: usize,
+    /// Catalogs that could not be read; their packages were not judged.
+    pub failed_systems: Vec<String>,
+}
+
 impl Repository {
     /// Opens a repository folder, creating it when missing.
     pub fn open(root: &Path) -> Result<Self, String> {
@@ -189,6 +199,53 @@ impl Repository {
             }
         }
         Ok(report)
+    }
+
+    /// Packages no longer offered by the Lenovo catalog of any of their systems
+    /// (Lenovo removes superseded versions from catalogs). Only Lenovo packages
+    /// (`Quest`) whose every Windows 10/11 system catalog could be read are judged;
+    /// `Local` packages and Windows 7/8-only packages are never obsolete.
+    pub fn find_obsolete(&self, catalog_url: &str, http: &dyn Http) -> PruneReport {
+        let base = if catalog_url.ends_with('/') { catalog_url.to_string() } else { format!("{catalog_url}/") };
+        let mut report = PruneReport::default();
+        let mut offered: std::collections::HashMap<(String, &'static str), std::collections::HashSet<String>> = Default::default();
+        for (mtm, os) in self.systems() {
+            let url = format!("{base}{mtm}_{}.xml", os.catalog_name());
+            match http.get(&url).map_err(|e| e.to_string()).and_then(|b| tu_catalog::parse_catalog(&b).map_err(|e| e.to_string())) {
+                Ok(entries) => {
+                    let names = entries
+                        .iter()
+                        .map(|e| e.location.rsplit('/').next().unwrap_or_default().to_ascii_lowercase())
+                        .collect();
+                    offered.insert((mtm, os.database_name()), names);
+                    report.checked_systems += 1;
+                }
+                Err(e) => report.failed_systems.push(format!("{url}: {e}")),
+            }
+        }
+        for p in &self.packages {
+            if !p.kind.eq_ignore_ascii_case("Quest") {
+                continue;
+            }
+            let systems: Vec<_> = p
+                .systems
+                .iter()
+                .filter_map(|(m, o)| {
+                    [TargetOs::Win10, TargetOs::Win11]
+                        .into_iter()
+                        .find(|t| t.database_name().eq_ignore_ascii_case(o))
+                        .map(|t| (m.to_ascii_uppercase(), t.database_name()))
+                })
+                .collect();
+            if systems.is_empty() || systems.iter().any(|s| !offered.contains_key(s)) {
+                continue;
+            }
+            let file = p.file_name.to_ascii_lowercase();
+            if !systems.iter().any(|s| offered[s].contains(&file)) {
+                report.obsolete.push(p.id.clone());
+            }
+        }
+        report
     }
 
     /// Changes status and/or severity; the previous status is recorded.

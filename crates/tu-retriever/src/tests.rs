@@ -107,3 +107,31 @@ fn adds_a_real_package_from_lenovo() {
     assert!(loaded.problems.is_empty(), "{:?}", loaded.problems);
     assert_eq!(loaded.candidates.len(), 1);
 }
+
+#[test]
+fn obsolete_packages_are_those_missing_from_current_catalogs() {
+    let root = temp_dir("prune");
+    let entry = |id: &str, file: &str, kind: &str, systems: &[(&str, &str)]| DbPackage {
+        id: id.into(),
+        file_name: file.into(),
+        kind: kind.into(),
+        status: "Active".into(),
+        local_path: format!(r"\{id}\{file}"),
+        systems: systems.iter().map(|(m, o)| (m.to_string(), o.to_string())).collect(),
+        ..Default::default()
+    };
+    let db = vec![
+        entry("current", "k11miea15us17_p620_2_.xml", "Quest", &[("30E0", "Windows 11")]),
+        entry("old", "k11miea14us17_p620_2_.xml", "Quest", &[("30E0", "Windows 11")]),
+        entry("custom", "custom_2_.xml", "Local", &[("30E0", "Windows 11")]),
+        entry("win7", "w7_2_.xml", "Quest", &[("20F5", "Windows 7")]),
+        // 9999 has no catalog in the fake: not judged.
+        entry("unknown", "x_2_.xml", "Quest", &[("30E0", "Windows 11"), ("9999", "Windows 11")]),
+    ];
+    std::fs::write(root.join(DATABASE_FILE), database::write(&db)).unwrap();
+    let repo = Repository::open(&root).unwrap();
+    let report = repo.find_obsolete("https://example.invalid/catalog", &CatalogOnly::new("30E0_Win11.xml"));
+    assert_eq!(report.obsolete, ["old"]);
+    assert_eq!(report.checked_systems, 1);
+    assert_eq!(report.failed_systems.len(), 1);
+}

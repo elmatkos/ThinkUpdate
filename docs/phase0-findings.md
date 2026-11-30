@@ -234,3 +234,12 @@ captured registry facts, expected statuses).
 - The user's Update Retriever repository (`E:\Repo`, 185 packages) round-trips
   through our `database.xml` reader/writer without changes (test with a copy
   in `testdata/urrepo`).
+- `repo prune`: a package is obsolete when its descriptor file is no longer in
+  the current Lenovo catalog of any of its Windows 10/11 systems. Dry run on the
+  user's Update Retriever repository: 59 catalogs in 8 s, 138 of 185 packages
+  obsolete; spot check `n2vdo24us14avc_neo50q5_11` - the 13B9 catalog now
+  offers `n2vdo2dus14avc_neo50q5_11` instead. Default action is status
+  Archived (reversible); `--delete` removes.
+- `repo schedule` creates `\ThinkUpdate\Repo refresh <path>` (SYSTEM, highest)
+  running `repo refresh --prune`; on X1C14 the task ran with result 0 and
+  rewrote database.xml.
