@@ -175,7 +175,7 @@ impl App {
             status: if tu_app::elevated() {
                 "Running as administrator.".into()
             } else {
-                "Not elevated: installing updates and changing BIOS settings need administrator rights.".into()
+                "Not elevated: installing updates and reading or changing BIOS settings need administrator rights.".into()
             },
             settings,
             updates: updates::UpdatesTab::default(),

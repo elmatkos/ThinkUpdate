@@ -32,6 +32,9 @@ impl BiosTab {
                 self.changes.clear();
                 format!("{n} BIOS settings read.")
             }
+            Err(e) if e.contains("0x80041003") && !tu_app::elevated() => {
+                format!("BIOS: access denied ({e}). The Lenovo BIOS WMI interface needs administrator rights: use Restart as administrator.")
+            }
             Err(e) => format!("BIOS: {e}"),
         }
     }
@@ -83,6 +86,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         if ui.add_enabled(!busy, crate::primary("Read BIOS settings", !busy)).clicked() {
             app.worker.spawn(ui.ctx(), "Reading BIOS settings", |r| Msg::Bios(read(r)));
+        }
+        if !tu_app::elevated()
+            && ui.button("Restart as administrator").on_hover_text("Reading and changing BIOS settings need administrator rights").clicked()
+        {
+            crate::updates::restart_elevated();
         }
         let tab = &mut app.bios;
         if let Some(d) = &tab.data {
