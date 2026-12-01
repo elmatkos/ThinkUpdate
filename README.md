@@ -41,7 +41,10 @@ Repository: https://github.com/elmatkos/ThinkUpdate (private)
 - GUI `thinkupdate-gui.exe` (egui): scan + install with rule trace per
   package, repository list with editable status/severity, add machine types,
   refresh, archive superseded, custom package wizard and signing, BIOS
-  settings with allowed values + INI export/import, install history.
+  settings with allowed values + INI export/import, install history, dark
+  mode. Installs run in a separate worker process, so they finish (with log
+  and history) even if the window dies, e.g. while a graphics driver resets
+  the display.
 - Single portable `thinkupdate.exe` / `thinkupdate-gui.exe` (static C runtime,
   no installation needed).
 

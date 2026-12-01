@@ -11,6 +11,8 @@ pub struct Settings {
     pub repo_path: String,
     /// SHA-1 thumbprint of the code-signing certificate for custom packages.
     pub signing_thumbprint: String,
+    /// "dark", "light" or empty (follow the system).
+    pub theme: String,
 }
 
 fn file() -> Option<PathBuf> {
@@ -26,10 +28,20 @@ impl Settings {
                 Some(("config", v)) if !v.is_empty() => s.config_path = Some(PathBuf::from(v)),
                 Some(("repo", v)) => s.repo_path = v.to_string(),
                 Some(("thumbprint", v)) => s.signing_thumbprint = v.to_string(),
+                Some(("theme", v)) => s.theme = v.to_string(),
                 _ => {}
             }
         }
         s
+    }
+
+    /// Applies the saved theme (none saved: follow the system).
+    pub fn apply_theme(&self, ctx: &egui::Context) {
+        match self.theme.as_str() {
+            "dark" => ctx.set_theme(egui::Theme::Dark),
+            "light" => ctx.set_theme(egui::Theme::Light),
+            _ => {}
+        }
     }
 
     pub fn save(&self) {
@@ -40,7 +52,10 @@ impl Settings {
         let config = self.config_path.as_ref().map(|p| p.display().to_string()).unwrap_or_default();
         let _ = std::fs::write(
             f,
-            format!("config={config}\nrepo={}\nthumbprint={}\n", self.repo_path, self.signing_thumbprint),
+            format!(
+                "config={config}\nrepo={}\nthumbprint={}\ntheme={}\n",
+                self.repo_path, self.signing_thumbprint, self.theme
+            ),
         );
     }
 }

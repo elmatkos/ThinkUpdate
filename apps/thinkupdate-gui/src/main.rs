@@ -16,6 +16,10 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 fn main() -> eframe::Result<()> {
+    let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some(updates::WORKER_ARG) {
+        std::process::exit(updates::install_worker(&args[2..]));
+    }
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title(format!("ThinkUpdate v{VERSION}"))
@@ -23,7 +27,7 @@ fn main() -> eframe::Result<()> {
             .with_min_inner_size([800.0, 500.0]),
         ..Default::default()
     };
-    eframe::run_native("ThinkUpdate", options, Box::new(|_cc| Ok(Box::new(App::new()))))
+    eframe::run_native("ThinkUpdate", options, Box::new(|cc| Ok(Box::new(App::new(&cc.egui_ctx)))))
 }
 
 /// Result of a background job, applied to the UI state on the UI thread.
@@ -104,8 +108,9 @@ pub struct App {
 }
 
 impl App {
-    fn new() -> Self {
+    fn new(ctx: &egui::Context) -> Self {
         let settings = settings::Settings::load();
+        settings.apply_theme(ctx);
         let repo = repo::RepoTab::new(&settings.repo_path);
         Self {
             tab: Tab::Updates,
@@ -188,6 +193,12 @@ impl eframe::App for App {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if ui.button("About").clicked() {
                         self.about = true;
+                    }
+                    let dark = ui.visuals().dark_mode;
+                    if ui.button(if dark { "Light mode" } else { "Dark mode" }).clicked() {
+                        ui.ctx().set_theme(if dark { egui::Theme::Light } else { egui::Theme::Dark });
+                        self.settings.theme = if dark { "light" } else { "dark" }.into();
+                        self.settings.save();
                     }
                 });
             });

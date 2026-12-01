@@ -3,6 +3,7 @@
 use crate::{App, Msg, Reporter};
 use eframe::egui;
 use std::collections::BTreeSet;
+use std::io::Write;
 use std::path::PathBuf;
 use tu_app::install::{Filter, Search};
 use tu_detect::{Context, Status, assess};
@@ -36,9 +37,12 @@ pub struct InstallResult {
 pub struct UpdatesTab {
     data: Option<ScanData>,
     selected: BTreeSet<String>,
-    show_all: bool,
+    show_installed: bool,
+    show_not_applicable: bool,
     detail: Option<String>,
     reboot_pending: bool,
+    /// Scan again once the worker is free (after an install).
+    rescan: bool,
 }
 
 impl UpdatesTab {
@@ -60,7 +64,9 @@ impl UpdatesTab {
         match r {
             Ok(r) => {
                 self.reboot_pending = r.reboot_needed;
+                self.selected.clear();
                 self.data = None;
+                self.rescan = true;
                 let log = r.log_path.map(|p| format!(" Log: {}", p.display())).unwrap_or_default();
                 format!(
                     "{} installed, {} failed{}.{log}",
@@ -69,7 +75,12 @@ impl UpdatesTab {
                     if r.reboot_needed { ", restart required" } else { "" }
                 )
             }
-            Err(e) => format!("Install failed: {e}"),
+            Err(e) => {
+                self.selected.clear();
+                self.data = None;
+                self.rescan = true;
+                format!("Install failed: {e}")
+            }
         }
     }
 }
@@ -130,9 +141,88 @@ fn scan(config: Option<PathBuf>, r: &Reporter) -> Result<ScanData, String> {
     Ok(ScanData { header, rows })
 }
 
-fn install(config: Option<PathBuf>, ids: Vec<String>, r: &Reporter) -> Result<InstallResult, String> {
+/// First argument that starts the GUI executable as a hidden install worker.
+pub const WORKER_ARG: &str = "--install-worker";
+const RESULT: &str = "@@RESULT\t";
+const FAILED: &str = "@@FAILED\t";
+
+/// Install worker process: `--install-worker <progress file> <config or ""> <ids...>`.
+/// Installing runs outside the GUI process, so a GUI crash (for example while a
+/// graphics driver resets the display) does not stop the install, its log or history.
+pub fn install_worker(args: &[String]) -> i32 {
+    let [progress, config, ids @ ..] = args else { return 2 };
+    let Ok(mut out) = std::fs::OpenOptions::new().create(true).append(true).open(progress) else { return 2 };
+    let mut line = |l: &str| {
+        let _ = writeln!(out, "{l}");
+    };
+    let config = (!config.is_empty()).then(|| PathBuf::from(config));
+    match install(config, ids.to_vec(), &mut line) {
+        Ok(r) => {
+            let log = r.log_path.map(|p| p.display().to_string()).unwrap_or_default();
+            line(&format!("{RESULT}{}\t{}\t{}\t{log}", r.installed, r.failed, r.reboot_needed));
+            0
+        }
+        Err(e) => {
+            line(&format!("{FAILED}{e}"));
+            1
+        }
+    }
+}
+
+/// Runs the install worker process and relays its progress lines.
+fn install_in_process(config: Option<PathBuf>, ids: Vec<String>, r: &Reporter) -> Result<InstallResult, String> {
+    let progress = std::env::temp_dir().join(format!("thinkupdate-install-{}.txt", std::process::id()));
+    std::fs::write(&progress, "").map_err(|e| format!("{}: {e}", progress.display()))?;
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let config = config.map(|p| p.display().to_string()).unwrap_or_default();
+    let mut child = std::process::Command::new(exe)
+        .arg(WORKER_ARG)
+        .arg(&progress)
+        .arg(config)
+        .args(&ids)
+        .spawn()
+        .map_err(|e| format!("cannot start the install worker: {e}"))?;
+    let mut pos = 0;
+    let mut result = None;
+    loop {
+        let done = child.try_wait().map_err(|e| e.to_string())?.is_some();
+        if let Ok(text) = std::fs::read_to_string(&progress)
+            && let Some(end) = text.get(pos..).and_then(|t| t.rfind('\n')).map(|i| pos + i + 1)
+        {
+            for l in text[pos..end].lines() {
+                if let Some(v) = l.strip_prefix(RESULT) {
+                    result = Some(parse_result(v));
+                } else if let Some(e) = l.strip_prefix(FAILED) {
+                    result = Some(Err(e.to_string()));
+                } else {
+                    r.line(l);
+                }
+            }
+            pos = end;
+        }
+        if done {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(300));
+    }
+    let _ = std::fs::remove_file(&progress);
+    result.unwrap_or_else(|| Err("the install worker ended without a result; see the install log".into()))
+}
+
+fn parse_result(v: &str) -> Result<InstallResult, String> {
+    let f: Vec<&str> = v.splitn(4, '\t').collect();
+    let [installed, failed, reboot, log] = f[..] else { return Err(format!("bad worker result: {v}")) };
+    Ok(InstallResult {
+        installed: installed.parse().unwrap_or(0),
+        failed: failed.parse().unwrap_or(0),
+        reboot_needed: reboot == "true",
+        log_path: (!log.is_empty()).then(|| PathBuf::from(log)),
+    })
+}
+
+fn install(config: Option<PathBuf>, ids: Vec<String>, on_line: &mut dyn FnMut(&str)) -> Result<InstallResult, String> {
     let (config, _) = tu_app::Config::load(config.as_deref())?;
-    r.line("Reading the system inventory...");
+    on_line("Reading the system inventory...");
     let live = tu_app::live_probe(&config)?;
     let probe = live.probe.as_ref();
     let target = tu_app::target_of(probe, &live.machine)?;
@@ -145,7 +235,7 @@ fn install(config: Option<PathBuf>, ids: Vec<String>, r: &Reporter) -> Result<In
     if plan.is_empty() {
         return Err("none of the selected packages is applicable any more".into());
     }
-    let s = tu_app::install::run(&plan, probe, &live.machine, &config, false, &http, &mut |l| r.line(l))?;
+    let s = tu_app::install::run(&plan, probe, &live.machine, &config, false, &http, on_line)?;
     Ok(InstallResult { installed: s.installed, failed: s.failed, reboot_needed: s.reboot_needed, log_path: s.log_path })
 }
 
@@ -153,6 +243,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let busy = app.worker.busy.is_some();
     let elevated = tu_app::elevated();
     ui.horizontal(|ui| {
+        if app.updates.rescan && !busy {
+            app.updates.rescan = false;
+            let config = app.config_path();
+            app.worker.spawn(ui.ctx(), "Scanning", move |r| Msg::Scan(scan(config, r)));
+        }
         if ui.add_enabled(!busy, egui::Button::new("Scan")).clicked() {
             let config = app.config_path();
             app.worker.spawn(ui.ctx(), "Scanning", move |r| Msg::Scan(scan(config, r)));
@@ -169,10 +264,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         } else if button.clicked() {
             let ids: Vec<String> = tab.selected.iter().cloned().collect();
             let config = app.config_path();
-            app.worker.spawn(ui.ctx(), "Installing", move |r| Msg::Installed(install(config, ids, r)));
+            app.worker.spawn(ui.ctx(), "Installing", move |r| Msg::Installed(install_in_process(config, ids, r)));
         }
         let tab = &mut app.updates;
-        ui.checkbox(&mut tab.show_all, "Show not applicable");
+        ui.checkbox(&mut tab.show_installed, "Show installed");
+        ui.checkbox(&mut tab.show_not_applicable, "Show not applicable");
         if tab.reboot_pending && ui.button("Restart in 5 minutes").clicked() {
             app.status = match tu_app::install::schedule_restart() {
                 Ok(()) => "Restart scheduled (cancel with: shutdown /a).".into(),
@@ -219,7 +315,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 ui.strong(h);
             }
             ui.end_row();
-            for row in data.rows.iter().filter(|r| tab.show_all || r.status != Status::NotApplicable) {
+            for row in data.rows.iter().filter(|r| match r.status {
+                Status::Applicable => true,
+                Status::Installed => tab.show_installed,
+                Status::NotApplicable => tab.show_not_applicable,
+            }) {
                 let mut checked = tab.selected.contains(&row.id);
                 let enabled = row.status == Status::Applicable;
                 if ui.add_enabled(enabled, egui::Checkbox::without_text(&mut checked)).changed() {
