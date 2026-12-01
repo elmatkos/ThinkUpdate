@@ -1,15 +1,14 @@
 //! ThinkUpdate command-line interface.
 
 mod bios;
-mod config;
 mod install;
 mod repo;
 
 use clap::{Parser, Subcommand};
-use config::{Config, Repository};
 use std::path::PathBuf;
 use std::process::ExitCode;
-use tu_catalog::Severity;
+use tu_app::config::{Config, Repository};
+use tu_app::{HISTORY_FILE, package_type_name, severity_name, severity_rank, status_rank};
 use tu_detect::{Context, Status, SystemProbe, assess};
 use tu_repo::{Target, TargetOs, UreqHttp, load_all};
 
@@ -47,9 +46,6 @@ struct HistoryArgs {
     #[arg(long, value_name = "FILE")]
     config: Option<PathBuf>,
 }
-
-/// Install history file name inside the data folder.
-pub(crate) const HISTORY_FILE: &str = "history.jsonl";
 
 #[derive(clap::Args)]
 struct InventoryArgs {
@@ -157,7 +153,7 @@ fn scan(args: &ScanArgs) -> Result<i32, String> {
         }
         None => live_probe(&config)?,
     };
-    let target = target_of(probe.as_ref(), &machine)?;
+    let target = print_machine(probe.as_ref(), &machine)?;
     let loaded = load(&sources, &target, &config_label)?;
 
     let mut rows: Vec<_> = loaded
@@ -256,13 +252,11 @@ fn export_inventory(_args: &InventoryArgs) -> Result<i32, String> {
 }
 
 /// Prints the machine header and returns the repository target for it.
-pub(crate) fn target_of(probe: &dyn SystemProbe, machine: &str) -> Result<Target, String> {
-    if machine.len() < 4 || !machine.is_ascii() {
-        return Err(format!("cannot determine the machine type (got {machine:?})"));
-    }
+pub(crate) fn print_machine(probe: &dyn SystemProbe, machine: &str) -> Result<Target, String> {
+    let target = tu_app::target_of(probe, machine)?;
     println!("Machine:    {machine}  BIOS {}  EC {}", probe.bios_version(), probe.ec_version().unwrap_or("-"));
     println!("OS:         {} build {}", probe.os().family, probe.os().build);
-    Ok(Target { mtm4: machine[..4].to_ascii_uppercase(), os: TargetOs::from_build(probe.os().build) })
+    Ok(target)
 }
 
 /// Loads candidates from all sources, reporting warnings and problems on stderr.
@@ -286,10 +280,7 @@ pub(crate) fn load(sources: &[tu_repo::Source], target: &Target, config_label: &
 
 /// `scan <MTM>`: what the repositories offer for a machine type, no assessment.
 fn list_offer(mtm: &str, os: OsArg, sources: &[tu_repo::Source], config_label: &str) -> Result<i32, String> {
-    let mtm4: String = mtm.trim().chars().take(4).collect::<String>().to_ascii_uppercase();
-    if mtm4.len() != 4 || !mtm4.chars().all(|c| c.is_ascii_alphanumeric()) {
-        return Err(format!("invalid machine type {mtm:?} (expected e.g. 21C9 or 21C9S00000)"));
-    }
+    let mtm4 = tu_app::parse_mtm4(mtm)?;
     let os = TargetOs::from(os);
     println!("Machine type: {mtm4}  OS: {os:?}");
     let loaded = load(sources, &Target { mtm4, os }, config_label)?;
@@ -315,55 +306,11 @@ fn list_offer(mtm: &str, os: OsArg, sources: &[tu_repo::Source], config_label: &
     Ok(if pkgs.is_empty() { TI_SCAN_NONE } else { TI_SCAN_FOUND })
 }
 
-#[cfg(windows)]
+/// Live probe of this machine; warnings go to stderr.
 pub(crate) fn live_probe(config: &Config) -> Result<(Box<dyn SystemProbe>, String), String> {
-    let mut p = tu_platform::WindowsProbe::collect()?;
-    let (records, bad) = tu_install::history::read(&config.data_dir().join(HISTORY_FILE))?;
-    if bad > 0 {
-        eprintln!("warning: {bad} unreadable line(s) in the install history");
+    let live = tu_app::live_probe(config)?;
+    for w in &live.warnings {
+        eprintln!("warning: {w}");
     }
-    p.set_installed_packages(tu_install::history::installed_versions(&records));
-    let machine = p.machine_type.clone();
-    Ok((Box::new(p), machine))
-}
-
-#[cfg(not(windows))]
-pub(crate) fn live_probe(_config: &Config) -> Result<(Box<dyn SystemProbe>, String), String> {
-    Err("scanning the live system requires Windows; use --inventory".into())
-}
-
-fn status_rank(s: Status) -> u8 {
-    match s {
-        Status::Applicable => 0,
-        Status::Installed => 1,
-        Status::NotApplicable => 2,
-    }
-}
-
-fn severity_rank(s: Severity) -> u8 {
-    match s {
-        Severity::Critical => 0,
-        Severity::Recommended => 1,
-        Severity::Optional => 2,
-        Severity::Other(_) => 3,
-    }
-}
-
-pub(crate) fn severity_name(s: Severity) -> String {
-    match s {
-        Severity::Critical => "Critical".into(),
-        Severity::Recommended => "Recommended".into(),
-        Severity::Optional => "Optional".into(),
-        Severity::Other(n) => format!("({n})"),
-    }
-}
-
-fn package_type_name(t: u8) -> &'static str {
-    match t {
-        1 => "App",
-        2 => "Drv",
-        3 => "BIOS",
-        4 => "FW",
-        _ => "-",
-    }
+    Ok((live.probe, live.machine))
 }

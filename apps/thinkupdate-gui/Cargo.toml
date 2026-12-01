@@ -1,0 +1,27 @@
+[package]
+name = "thinkupdate-gui"
+version = "0.2.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+authors = ["Martin Balaj"]
+
+[[bin]]
+name = "thinkupdate-gui"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.37.0"
+rfd = "0.18.0"
+tu-app = { path = "../../crates/tu-app" }
+tu-bios = { path = "../../crates/tu-bios" }
+tu-catalog = { path = "../../crates/tu-catalog" }
+tu-detect = { path = "../../crates/tu-detect" }
+tu-install = { path = "../../crates/tu-install" }
+tu-platform = { path = "../../crates/tu-platform" }
+tu-repo = { path = "../../crates/tu-repo" }
+tu-retriever = { path = "../../crates/tu-retriever" }
+zeroize = "1.9.2"
+
+[lints]
+workspace = true

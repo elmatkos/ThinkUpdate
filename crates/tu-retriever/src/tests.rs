@@ -144,3 +144,70 @@ fn lenovo_packages_are_never_re_signed() {
     let err = repo.sign(&["nz1wl01w".to_string()], b"cert", &|_| panic!("must not sign")).unwrap_err();
     assert!(err.contains("only custom"), "{err}");
 }
+
+#[test]
+fn custom_package_round_trip() {
+    let root = temp_dir("custom");
+    let src = temp_dir("custom-src");
+    std::fs::write(src.join("setup.cmd"), b"@echo off\r\nexit /b 0\r\n").unwrap();
+    std::fs::write(src.join("data & more.txt"), b"x").unwrap();
+    let spec = CustomPackage {
+        id: "mytool1".into(),
+        title: "My <tool> & co".into(),
+        version: "2.1.0".into(),
+        vendor: "Me".into(),
+        release_date: "2026-12-01".into(),
+        files: vec![src.join("setup.cmd"), src.join("data & more.txt")],
+        install_command: r"%PACKAGEPATH%\setup.cmd /quiet".into(),
+        detection: Detection::RegistryVersion {
+            key: r"HKLM\SOFTWARE\Me\MyTool".into(),
+            value_name: "Version".into(),
+            min_version: "2.1.0".into(),
+        },
+        systems: vec![("21V8".into(), TargetOs::Win11), ("30E0".into(), TargetOs::Win10)],
+        ..Default::default()
+    };
+    let mut bad = spec.clone();
+    bad.id = "a b".into();
+    bad.files.clear();
+    assert_eq!(bad.validate().len(), 2);
+
+    let mut repo = Repository::open(&root).unwrap();
+    repo.add_custom(&spec, "Test").unwrap();
+    repo.save().unwrap();
+    // Editing keeps the status chosen in the repository.
+    let mut v2 = spec.clone();
+    v2.version = "2.2.0".into();
+    v2.files = vec![root.join("mytool1").join("setup.cmd"), src.join("data & more.txt")];
+    repo.add_custom(&v2, "Active").unwrap();
+    repo.save().unwrap();
+
+    let repo = Repository::open(&root).unwrap();
+    let db = &repo.packages()[0];
+    assert_eq!((db.kind.as_str(), db.status.as_str(), db.version.as_str()), ("Local", "Test", "2.2.0"));
+    let bytes = std::fs::read(repo.descriptor_path(db)).unwrap();
+    let pkg = tu_catalog::parse_package_unverified(&bytes).unwrap();
+    assert_eq!(pkg.title, "My <tool> & co");
+    assert_eq!(pkg.files.installer.len(), 2);
+    let back = CustomPackage::from_package(&pkg, &root.join("mytool1"), &db.systems).unwrap();
+    assert_eq!(back.detection, v2.detection);
+    assert_eq!(back.systems, v2.systems);
+    assert_eq!(back.install_command, v2.install_command);
+
+    // Clients see it only with the opt-in (it is unsigned), then it verifies by hash.
+    let target = tu_repo::Target { mtm4: "30E0".into(), os: TargetOs::Win10 };
+    let src = |allow| {
+        [tu_repo::Source::Folder { path: root.clone(), statuses: vec!["Test".into()], allow_local: allow, trusted_signers: vec![] }]
+    };
+    assert!(tu_repo::load_all(&src(false), &target, &CatalogOnly(HashMap::new())).candidates.is_empty());
+    let loaded = tu_repo::load_all(&src(true), &target, &CatalogOnly(HashMap::new()));
+    assert_eq!(loaded.candidates.len(), 1, "{:?}", loaded.problems);
+
+    // A Lenovo package is never replaced by a custom one.
+    let ur = temp_dir("custom-ur");
+    std::fs::copy(testdata().join("urrepo/database.xml"), ur.join(DATABASE_FILE)).unwrap();
+    let mut ur = Repository::open(&ur).unwrap();
+    let mut clash = spec.clone();
+    clash.id = "nz1wl01w".into();
+    assert!(ur.add_custom(&clash, "Active").unwrap_err().contains("Lenovo package"));
+}

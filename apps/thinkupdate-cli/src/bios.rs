@@ -116,7 +116,7 @@ pub fn run(args: &BiosArgs) -> Result<i32, String> {
 }
 
 fn apply<B: tu_bios::Backend>(bios: &Bios<B>, changes: &[Setting], password: &PasswordArgs) -> Result<i32, String> {
-    if !crate::install::elevated() {
+    if !tu_app::elevated() {
         return Err("changing BIOS settings requires an elevated (administrator) prompt".into());
     }
     let pw = password.read()?;

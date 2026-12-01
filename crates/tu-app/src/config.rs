@@ -100,6 +100,17 @@ impl Config {
         Ok(config)
     }
 
+    /// Lenovo catalog URL: the first `lenovo` repository, else the default.
+    pub fn catalog_url(&self) -> String {
+        self.repositories
+            .iter()
+            .find_map(|r| match r {
+                Repository::Lenovo { catalog_url } => Some(catalog_url.clone()),
+                Repository::Folder { .. } => None,
+            })
+            .unwrap_or_else(default_catalog_url)
+    }
+
     /// Effective sources (defaults to the Lenovo catalog when none are configured).
     pub fn sources(&self) -> Vec<Source> {
         if self.repositories.is_empty() {
@@ -138,7 +149,7 @@ mod tests {
 
     #[test]
     fn parses_example_config() {
-        let text = include_str!("../thinkupdate.toml.example");
+        let text = include_str!("../../../apps/thinkupdate-cli/thinkupdate.toml.example");
         let config = Config::parse(text).unwrap();
         assert_eq!(
             config.repositories,

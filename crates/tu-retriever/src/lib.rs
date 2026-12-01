@@ -7,6 +7,10 @@
 //! verified. Packages are downloaded into `<id>.partial` and renamed when
 //! complete; `database.xml` is backed up and replaced atomically.
 
+pub mod custom;
+
+pub use custom::{CustomPackage, Detection};
+
 use std::path::{Path, PathBuf};
 use tu_catalog::{FileEntry, HashCheck, Package, Severity};
 use tu_repo::database::{self, DbPackage};

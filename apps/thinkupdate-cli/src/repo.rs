@@ -1,11 +1,11 @@
 //! `thinkupdate repo`: Update Retriever replacement.
 
 use crate::OsArg;
-use crate::config::{Config, Repository as RepoConfig};
+use tu_app::config::Config;
 use crate::install::Search;
 use std::path::PathBuf;
 use tu_catalog::Package;
-use tu_repo::{LENOVO_CATALOG_URL, TargetOs, UreqHttp};
+use tu_repo::{TargetOs, UreqHttp};
 use tu_retriever::{Repository, STATUSES};
 
 #[derive(clap::Args)]
@@ -132,10 +132,7 @@ pub fn run(args: &RepoArgs) -> Result<i32, String> {
         RepoCommand::Add { path, mtm, os, filter } => {
             let mut systems = Vec::new();
             for m in mtm {
-                let m4: String = m.trim().chars().take(4).collect::<String>().to_ascii_uppercase();
-                if m4.len() != 4 || !m4.chars().all(|c| c.is_ascii_alphanumeric()) {
-                    return Err(format!("invalid machine type {m:?}"));
-                }
+                let m4 = tu_app::parse_mtm4(m)?;
                 for o in os {
                     systems.push((m4.clone(), TargetOs::from(*o)));
                 }
@@ -255,15 +252,7 @@ fn list(path: &std::path::Path, mtm: Option<&str>) -> Result<i32, String> {
 
 /// Lenovo catalog URL from the configuration (first `lenovo` repository) or the default.
 fn catalog_url(config: Option<&std::path::Path>) -> Result<String, String> {
-    let (config, _) = Config::load(config)?;
-    Ok(config
-        .repositories
-        .iter()
-        .find_map(|r| match r {
-            RepoConfig::Lenovo { catalog_url } => Some(catalog_url.clone()),
-            RepoConfig::Folder { .. } => None,
-        })
-        .unwrap_or_else(|| LENOVO_CATALOG_URL.to_string()))
+    Ok(Config::load(config)?.0.catalog_url())
 }
 
 fn prune(path: &std::path::Path, delete: bool, dry_run: bool, config: Option<&std::path::Path>) -> Result<i32, String> {

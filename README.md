@@ -36,7 +36,14 @@ Repository: https://github.com/elmatkos/ThinkUpdate (private)
   allowed values (incl. boot order lists), set + save as one transaction
   (discarded on any error), supervisor password via the opcode interface
   (never on the command line), Think BIOS Config Tool INI export/import.
-- Single portable `thinkupdate.exe` (static C runtime, no installation needed).
+- Custom packages: wizard (GUI) generates the descriptor from files, install
+  command, "already installed" rule and machine types; editable later.
+- GUI `thinkupdate-gui.exe` (egui): scan + install with rule trace per
+  package, repository list with editable status/severity, add machine types,
+  refresh, archive superseded, custom package wizard and signing, BIOS
+  settings with allowed values + INI export/import, install history.
+- Single portable `thinkupdate.exe` / `thinkupdate-gui.exe` (static C runtime,
+  no installation needed).
 
 ## Usage
 
@@ -105,17 +112,21 @@ crates/
   tu-install    fetch, verify, extract, install, exit codes, install history
   tu-retriever  repository builder (Update Retriever replacement)
   tu-bios       BIOS settings over WMI
+  tu-app        configuration, update selection and install run (CLI + GUI)
 apps/
   thinkupdate-cli   thinkupdate.exe
+  thinkupdate-gui   thinkupdate-gui.exe (egui)
 ```
 
-Planned: GUI with custom package wizard, certificate-based BIOS
-authentication (phase 3), MSI installer (WiX).
+The GUI keeps its preferences (configuration file, last repository, signing
+certificate thumbprint) in `%APPDATA%\ThinkUpdate\gui.txt`.
+
+Planned: certificate-based BIOS authentication (phase 3), MSI installer (WiX).
 
 ## Build
 
 ```
-cargo build --release          # target\release\thinkupdate.exe
+cargo build --release          # target\release\thinkupdate.exe + thinkupdate-gui.exe
 cargo test --release
 cargo clippy --all-targets
 ```
