@@ -66,7 +66,7 @@ fn missing_catalog_is_a_problem_and_next_source_is_used() {
     put_package(&root, "k11miea15us17_p620", "k11miea15us17_p620_2_.xml", &corpus_descriptor("k11miea15us17_p620_2_.xml"));
     let sources = [
         Source::Lenovo { catalog_url: "https://example.invalid/catalog/".into() },
-        Source::Folder { path: root.clone(), statuses: vec!["Active".into()] },
+        Source::Folder { path: root.clone(), statuses: vec!["Active".into()], allow_local: false, trusted_signers: vec![] },
     ];
     let loaded = load_all(&sources, &target("9999", TargetOs::Win11), &FakeHttp(HashMap::new()));
     assert_eq!(loaded.problems.len(), 1);
@@ -84,7 +84,7 @@ fn folder_without_database_searches_all_subfolders() {
     let tampered = String::from_utf8(corpus_descriptor("n48rg02w_2_.xml")).unwrap().replacen("</Title>", "</Title><X/>", 1);
     put_package(&root, "n48rg02w", "n48rg02w_2_.xml", tampered.as_bytes());
 
-    let src = [Source::Folder { path: root.clone(), statuses: vec!["Active".into()] }];
+    let src = [Source::Folder { path: root.clone(), statuses: vec!["Active".into()], allow_local: false, trusted_signers: vec![] }];
     let loaded = load_all(&src, &target("21V8", TargetOs::Win11), &FakeHttp(HashMap::new()));
     assert_eq!(loaded.candidates.len(), 2);
     assert_eq!(loaded.problems.len(), 1, "{:?}", loaded.problems);
@@ -111,13 +111,13 @@ fn database_filters_by_system_and_status_and_overrides_severity() {
     );
     std::fs::write(root.join("database.xml"), db).unwrap();
 
-    let active = [Source::Folder { path: root.clone(), statuses: vec!["Active".into()] }];
+    let active = [Source::Folder { path: root.clone(), statuses: vec!["Active".into()], allow_local: false, trusted_signers: vec![] }];
     let loaded = load_all(&active, &target("21V8", TargetOs::Win11), &FakeHttp(HashMap::new()));
     assert!(loaded.problems.is_empty(), "{:?}", loaded.problems);
     assert_eq!(loaded.candidates.len(), 1);
     assert_eq!(loaded.candidates[0].package.severity, Severity::Critical);
 
-    let with_test = [Source::Folder { path: root, statuses: vec!["Active".into(), "Test".into()] }];
+    let with_test = [Source::Folder { path: root, statuses: vec!["Active".into(), "Test".into()], allow_local: false, trusted_signers: vec![] }];
     assert_eq!(load_all(&with_test, &target("21V8", TargetOs::Win11), &FakeHttp(HashMap::new())).candidates.len(), 2);
 }
 
@@ -139,8 +139,8 @@ fn first_source_wins_for_duplicate_ids() {
         put_package(root, "k11miea15us17_p620", "k11miea15us17_p620_2_.xml", &corpus_descriptor("k11miea15us17_p620_2_.xml"));
     }
     let sources = [
-        Source::Folder { path: a.clone(), statuses: vec!["Active".into()] },
-        Source::Folder { path: b, statuses: vec!["Active".into()] },
+        Source::Folder { path: a.clone(), statuses: vec!["Active".into()], allow_local: false, trusted_signers: vec![] },
+        Source::Folder { path: b, statuses: vec!["Active".into()], allow_local: false, trusted_signers: vec![] },
     ];
     let loaded = load_all(&sources, &target("30E0", TargetOs::Win11), &FakeHttp(HashMap::new()));
     assert_eq!(loaded.candidates.len(), 1);
@@ -164,4 +164,77 @@ fn release_date_format() {
     assert_eq!(database::release_date("2022-03-02"), "02-Mar-22");
     assert_eq!(database::release_date("2016-04-20"), "20-Apr-16");
     assert_eq!(database::release_date("garbage"), "garbage");
+}
+
+/// Signs with the throwaway test key from tu-xmlsig/tests/data.
+fn test_sign(xml: &[u8]) -> Vec<u8> {
+    use rsa::pkcs8::DecodePrivateKey;
+    use rsa::signature::SignatureEncoding;
+    use rsa::signature::hazmat::PrehashSigner;
+    let key = include_bytes!("../../tu-xmlsig/tests/data/test-signer.key.der");
+    let key = rsa::pkcs1v15::SigningKey::<sha2::Sha256>::new(rsa::PrivateKey::from_pkcs8_der(key).unwrap());
+    tu_catalog::sign_package(xml, TEST_CERT, |d| key.sign_prehash(d).map(|s| s.to_vec()).map_err(|e| e.to_string())).unwrap()
+}
+
+const TEST_CERT: &[u8] = include_bytes!("../../tu-xmlsig/tests/data/test-signer.der");
+
+#[test]
+fn custom_packages_need_a_trusted_signature_or_explicit_opt_in() {
+    let root = temp_dir("custom");
+    let plain = corpus_descriptor("k11miea15us17_p620_2_.xml");
+    let unsigned = String::from_utf8(plain.clone()).unwrap();
+    let start = unsigned.find("<Signature").unwrap();
+    let end = unsigned.find("</Signature>").unwrap() + "</Signature>".len();
+    let unsigned = format!("{}{}", &unsigned[..start], &unsigned[end..]);
+    let with_id = |id: &str| unsigned.replacen(r#"id="k11miea15us17_p620""#, &format!(r#"id="{id}""#), 1).into_bytes();
+    let signed = test_sign(&with_id("signed"));
+    let tampered = String::from_utf8(test_sign(&with_id("tampered"))).unwrap().replacen("</Title>", "</Title><X/>", 1).into_bytes();
+    let unsigned = with_id("unsigned");
+    put_package(&root, "lenovo", "l_2_.xml", &plain);
+    put_package(&root, "unsigned", "u_2_.xml", &unsigned);
+    put_package(&root, "signed", "s_2_.xml", &signed);
+    put_package(&root, "tampered", "t_2_.xml", &tampered);
+    let entry = |id: &str, file: &str| DbPackage {
+        id: id.into(),
+        file_name: file.into(),
+        kind: "Local".into(),
+        status: "Active".into(),
+        local_path: format!(r"\{id}\{file}"),
+        systems: vec![("21V8".into(), "Windows 11".into())],
+        ..Default::default()
+    };
+    let db = [entry("lenovo", "l_2_.xml"), entry("unsigned", "u_2_.xml"), entry("signed", "s_2_.xml"), entry("tampered", "t_2_.xml")];
+    std::fs::write(root.join("database.xml"), database::write(&db)).unwrap();
+
+    let load = |allow_local: bool, trusted: Vec<String>| {
+        let src = [Source::Folder { path: root.clone(), statuses: vec!["Active".into()], allow_local, trusted_signers: trusted }];
+        load_all(&src, &target("21V8", TargetOs::Win11), &FakeHttp(HashMap::new()))
+    };
+    let kinds = |l: &Loaded| -> Vec<&'static str> {
+        l.candidates
+            .iter()
+            .map(|c| match c.trust {
+                Trust::Lenovo(_) => "lenovo",
+                Trust::Custom(_) => "custom",
+                Trust::Local => "local",
+            })
+            .collect()
+    };
+
+    // Nothing trusted: Lenovo-signed works, the rest is reported.
+    let none = load(false, vec![]);
+    assert_eq!(kinds(&none), ["lenovo"]);
+    assert_eq!(none.problems.len(), 3, "{:?}", none.problems);
+
+    let tp = tu_catalog::cert_thumbprint(TEST_CERT);
+    let trusted = load(false, vec![tp.clone()]);
+    assert_eq!(kinds(&trusted), ["lenovo", "custom"], "{:?}", trusted.problems);
+    assert!(matches!(&trusted.candidates[1].trust, Trust::Custom(s) if s.thumbprint == tp));
+    assert!(!trusted.candidates[1].trust.requires_authenticode());
+
+    // Opt-in accepts unsigned ones, never a broken signature.
+    let all = load(true, vec![tp]);
+    assert_eq!(kinds(&all), ["lenovo", "local", "custom"]);
+    assert_eq!(all.problems.len(), 1);
+    assert!(all.problems[0].location.contains("t_2_"), "{:?}", all.problems);
 }

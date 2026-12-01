@@ -276,6 +276,27 @@ impl Repository {
         Ok(indexes.len())
     }
 
+    /// Signs the descriptors of custom (`Type=Local`) packages in place with the
+    /// certificate `cert_der`; `sign_digest` signs a SHA-256 digest with its key.
+    /// Lenovo packages keep their Lenovo signature and are refused.
+    pub fn sign(&self, ids: &[String], cert_der: &[u8], sign_digest: &DigestSigner<'_>) -> Result<usize, String> {
+        let indexes = self.find(ids)?;
+        for &i in &indexes {
+            let p = &self.packages[i];
+            if !p.kind.eq_ignore_ascii_case("Local") {
+                return Err(format!("{}: only custom (Local) packages can be signed; Lenovo packages keep Lenovo's signature", p.id));
+            }
+        }
+        for i in indexes.iter().copied() {
+            let p = &self.packages[i];
+            let file = self.root.join(p.local_path.trim_start_matches(['\\', '/']).replace('\\', std::path::MAIN_SEPARATOR_STR));
+            let bytes = std::fs::read(&file).map_err(|e| format!("{}: {e}", file.display()))?;
+            let signed = tu_catalog::sign_package(&bytes, cert_der, sign_digest).map_err(|e| format!("{}: {e}", file.display()))?;
+            write_atomic(&file, &signed)?;
+        }
+        Ok(indexes.len())
+    }
+
     /// Deletes packages (folder and database entry).
     pub fn remove(&mut self, ids: &[String]) -> Result<usize, String> {
         let mut indexes = self.find(ids)?;
@@ -348,7 +369,7 @@ impl Repository {
     ) -> Result<(), String> {
         for (file, readme) in files_of(pkg) {
             let path = dir.join(&file.name);
-            let ok = if readme { path.is_file() } else { tu_install::verify(file, &path).is_ok() };
+            let ok = if readme { path.is_file() } else { tu_install::verify(file, &path, true).is_ok() };
             if !ok {
                 log(&format!("repair {} {}", pkg.id, file.name));
                 std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
@@ -381,15 +402,25 @@ fn fetch(file: &FileEntry, readme: bool, dir: &Path, base_url: &str, http: &dyn 
     let url = format!("{base_url}{}", file.name);
     if readme {
         http.download(&url, &dest, README_MAX_BYTES)?;
-        if let Err(e) = tu_install::verify(file, &dest) {
+        if let Err(e) = tu_install::verify(file, &dest, true) {
             warnings.push(format!("readme differs from the descriptor (kept): {e}"));
         }
         return Ok(());
     }
     http.download(&url, &dest, file.size)?;
-    tu_install::verify(file, &dest).inspect_err(|_| {
+    tu_install::verify(file, &dest, true).inspect_err(|_| {
         let _ = std::fs::remove_file(&dest);
     })
+}
+
+/// Signs a SHA-256 digest (RSA PKCS#1 v1.5) with the private key of a certificate.
+pub type DigestSigner<'a> = dyn Fn(&[u8]) -> Result<Vec<u8>, String> + 'a;
+
+/// Writes `bytes` next to `file` first, then replaces it.
+fn write_atomic(file: &Path, bytes: &[u8]) -> Result<(), String> {
+    let tmp = file.with_extension("xml.tmp");
+    std::fs::write(&tmp, bytes).map_err(|e| format!("{}: {e}", tmp.display()))?;
+    std::fs::rename(&tmp, file).map_err(|e| format!("{}: {e}", file.display()))
 }
 
 pub fn severity_name(s: Severity) -> &'static str {

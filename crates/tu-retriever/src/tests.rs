@@ -102,7 +102,7 @@ fn adds_a_real_package_from_lenovo() {
     assert!(root.join("nzeg501w").join("nzeg501w_2_.xml").is_file());
     // Our scanner accepts the repository built here.
     let target = tu_repo::Target { mtm4: "21V8".into(), os: TargetOs::Win11 };
-    let src = [tu_repo::Source::Folder { path: root.clone(), statuses: vec!["Active".into()] }];
+    let src = [tu_repo::Source::Folder { path: root.clone(), statuses: vec!["Active".into()], allow_local: false, trusted_signers: vec![] }];
     let loaded = tu_repo::load_all(&src, &target, &http);
     assert!(loaded.problems.is_empty(), "{:?}", loaded.problems);
     assert_eq!(loaded.candidates.len(), 1);
@@ -134,4 +134,13 @@ fn obsolete_packages_are_those_missing_from_current_catalogs() {
     assert_eq!(report.obsolete, ["old"]);
     assert_eq!(report.checked_systems, 1);
     assert_eq!(report.failed_systems.len(), 1);
+}
+
+#[test]
+fn lenovo_packages_are_never_re_signed() {
+    let root = temp_dir("sign");
+    std::fs::copy(testdata().join("urrepo/database.xml"), root.join(DATABASE_FILE)).unwrap();
+    let repo = Repository::open(&root).unwrap();
+    let err = repo.sign(&["nz1wl01w".to_string()], b"cert", &|_| panic!("must not sign")).unwrap_err();
+    assert!(err.contains("only custom"), "{err}");
 }

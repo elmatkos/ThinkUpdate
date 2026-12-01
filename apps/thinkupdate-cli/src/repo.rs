@@ -87,6 +87,16 @@ enum RepoCommand {
         #[arg(long)]
         severity: Option<String>,
     },
+    /// Sign custom (Local) packages with your code-signing certificate from
+    /// CurrentUser\My; clients trust it via `trusted_signers` in thinkupdate.toml.
+    Sign {
+        path: PathBuf,
+        #[arg(long = "package", value_delimiter = ',', required = true, value_name = "ID")]
+        packages: Vec<String>,
+        /// SHA-1 thumbprint of the certificate.
+        #[arg(long, value_name = "THUMBPRINT")]
+        cert: String,
+    },
     /// Delete packages from the repository (folder and database entry).
     Remove {
         path: PathBuf,
@@ -155,6 +165,15 @@ pub fn run(args: &RepoArgs) -> Result<i32, String> {
             let n = repo.set(packages, status.as_deref(), severity.as_deref())?;
             repo.save()?;
             println!("{n} package(s) updated.");
+            Ok(0)
+        }
+        RepoCommand::Sign { path, packages, cert } => {
+            let repo = Repository::open(path)?;
+            let cert = tu_platform::StoreCertificate::open(cert)?;
+            let der = cert.der();
+            let n = repo.sign(packages, &der, &|digest| cert.sign_sha256(digest))?;
+            println!("{n} package(s) signed. Clients need in their folder repository:");
+            println!("  trusted_signers = [\"{}\"]", tu_catalog::cert_thumbprint(&der));
             Ok(0)
         }
         RepoCommand::Remove { path, packages } => {

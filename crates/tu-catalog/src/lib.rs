@@ -37,6 +37,52 @@ pub fn parse_package(bytes: &[u8]) -> Result<(Package, Signer), Error> {
     Ok((parse::package(&doc)?, signer))
 }
 
+/// Signature state of a custom package descriptor.
+#[derive(Debug, Clone)]
+pub enum CustomSignature {
+    Unsigned,
+    /// Signed by one of the trusted thumbprints.
+    Trusted(Signer),
+    /// Signed by Lenovo (pinned Lenovo policy).
+    Lenovo(Signer),
+}
+
+/// Custom package descriptor: when it carries a signature, the signer must be
+/// one of the `trusted` thumbprints (or Lenovo) and an invalid signature is an
+/// error; an unsigned descriptor is left to the caller's policy.
+pub fn parse_package_custom(bytes: &[u8], trusted: &[String]) -> Result<(Package, CustomSignature), Error> {
+    let doc = roxmltree::Document::parse(decode(bytes)?)?;
+    let signature = if !tu_xmlsig::has_signature(&doc) {
+        CustomSignature::Unsigned
+    } else {
+        match tu_xmlsig::verify_enveloped_pinned(&doc, trusted) {
+            Ok(s) => CustomSignature::Trusted(s),
+            Err(tu_xmlsig::Error::UntrustedSigner(why)) => CustomSignature::Lenovo(
+                tu_xmlsig::verify_enveloped(&doc).map_err(|_| tu_xmlsig::Error::UntrustedSigner(why))?,
+            ),
+            Err(e) => return Err(e.into()),
+        }
+    };
+    Ok((parse::package(&doc)?, signature))
+}
+
+/// Signs a descriptor with the user's certificate (replacing any signature);
+/// see [`tu_xmlsig::sign_enveloped`]. A UTF-8 BOM is dropped.
+pub fn sign_package(
+    bytes: &[u8],
+    cert_der: &[u8],
+    sign_digest: impl FnOnce(&[u8]) -> Result<Vec<u8>, String>,
+) -> Result<Vec<u8>, Error> {
+    let xml = decode(bytes)?;
+    parse::package(&roxmltree::Document::parse(xml)?)?;
+    Ok(tu_xmlsig::sign_enveloped(xml, cert_der, sign_digest)?.into_bytes())
+}
+
+/// Uppercase hex SHA-1 thumbprint of a DER certificate.
+pub fn cert_thumbprint(cert_der: &[u8]) -> String {
+    tu_xmlsig::thumbprint(cert_der)
+}
+
 /// Parses a descriptor without verifying its signature. Not for installation.
 pub fn parse_package_unverified(bytes: &[u8]) -> Result<Package, Error> {
     let doc = roxmltree::Document::parse(decode(bytes)?)?;

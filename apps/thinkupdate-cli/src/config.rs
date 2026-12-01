@@ -40,6 +40,16 @@ pub enum Repository {
         /// Update Retriever statuses to accept when the folder has database.xml.
         #[serde(default = "default_statuses")]
         statuses: Vec<String>,
+        /// Accept custom (Type=Local) packages without a Lenovo signature.
+        /// Only the file hashes are checked: whoever can write to the
+        /// repository can run code on the clients. Default false.
+        #[serde(default)]
+        allow_unsigned_local: bool,
+        /// SHA-1 thumbprints of certificates trusted to sign custom packages
+        /// (`thinkupdate repo sign`). Signed custom packages are accepted
+        /// without `allow_unsigned_local`; a bad signature is always rejected.
+        #[serde(default)]
+        trusted_signers: Vec<String>,
     },
 }
 
@@ -103,7 +113,12 @@ impl Repository {
     pub fn to_source(&self) -> Source {
         match self {
             Repository::Lenovo { catalog_url } => Source::Lenovo { catalog_url: catalog_url.clone() },
-            Repository::Folder { path, statuses } => Source::Folder { path: path.clone(), statuses: statuses.clone() },
+            Repository::Folder { path, statuses, allow_unsigned_local, trusted_signers } => Source::Folder {
+                path: path.clone(),
+                statuses: statuses.clone(),
+                allow_local: *allow_unsigned_local,
+                trusted_signers: trusted_signers.clone(),
+            },
         }
     }
 
@@ -112,7 +127,7 @@ impl Repository {
         if arg.eq_ignore_ascii_case("lenovo") {
             Repository::Lenovo { catalog_url: default_catalog_url() }
         } else {
-            Repository::Folder { path: PathBuf::from(arg), statuses: default_statuses() }
+            Repository::Folder { path: PathBuf::from(arg), statuses: default_statuses(), allow_unsigned_local: false, trusted_signers: vec![] }
         }
     }
 }
@@ -128,7 +143,12 @@ mod tests {
         assert_eq!(
             config.repositories,
             vec![
-                Repository::Folder { path: r"\\server\share\ThinkRepo".into(), statuses: vec!["Active".into()] },
+                Repository::Folder {
+                    path: r"\\server\share\ThinkRepo".into(),
+                    statuses: vec!["Active".into()],
+                    allow_unsigned_local: false,
+                    trusted_signers: vec![]
+                },
                 Repository::Lenovo { catalog_url: LENOVO_CATALOG_URL.into() },
             ]
         );
@@ -142,7 +162,15 @@ mod tests {
         assert!(Config::parse("[[repository]]\ntype = \"folder\"").is_err(), "path is required");
         assert!(Config::parse("unknown = 1").is_err());
         let c = Config::parse("[[repository]]\ntype = \"folder\"\npath = 'D:\\repo'\nstatuses = [\"Active\", \"Test\"]").unwrap();
-        assert_eq!(c.sources(), vec![Source::Folder { path: r"D:\repo".into(), statuses: vec!["Active".into(), "Test".into()] }]);
+        assert_eq!(
+            c.sources(),
+            vec![Source::Folder { path: r"D:\repo".into(), statuses: vec!["Active".into(), "Test".into()], allow_local: false, trusted_signers: vec![] }]
+        );
+        let local = Config::parse("[[repository]]\ntype = \"folder\"\npath = 'D:\\repo'\nallow_unsigned_local = true").unwrap();
+        assert!(matches!(&local.sources()[0], Source::Folder { allow_local: true, .. }));
+        let signed =
+            Config::parse("[[repository]]\ntype = \"folder\"\npath = 'D:\\repo'\ntrusted_signers = [\"EC77FC73\"]").unwrap();
+        assert!(matches!(&signed.sources()[0], Source::Folder { trusted_signers, .. } if trusted_signers == &["EC77FC73"]));
     }
 
     #[test]

@@ -20,6 +20,11 @@ Repository: https://github.com/elmatkos/ThinkUpdate (private)
 - Every package descriptor's Lenovo XML signature is verified; installer files
   must match the signed size + hash and carry a valid Authenticode signature
   before anything runs.
+- Custom packages (`Type=Local` in `database.xml`) can be signed with your own
+  code-signing certificate (`repo sign`, key from the Windows certificate
+  store, also smart card / cloud HSM) and are trusted by thumbprint
+  (`trusted_signers`); unsigned ones only with `allow_unsigned_local = true`.
+  Custom packages are pinned by their file hashes and need no Authenticode.
 - Applicability rules evaluated like Thin Installer (devices, drivers, BIOS,
   EC, firmware/ESRT, OS, registry, files, external detection).
 - Thin Installer compatible filters and exit codes; BitLocker is suspended
@@ -52,6 +57,7 @@ thinkupdate repo refresh D:\Repo                  # new packages for all machine
 thinkupdate repo list D:\Repo [--mtm 21V8]
 thinkupdate repo set D:\Repo --package n4ouj10w --status Test [--severity Critical]
 thinkupdate repo remove D:\Repo --package n4ouj10w
+thinkupdate repo sign D:\Repo --package mytool1 --cert <SHA-1 thumbprint>   # sign custom packages
 thinkupdate repo prune D:\Repo [--dry-run] [--delete]  # archive packages Lenovo no longer offers
 thinkupdate repo refresh D:\Repo --prune          # refresh + archive superseded packages
 thinkupdate repo schedule D:\Repo --every weekly --day SUN --time 03:00   # scheduled task (SYSTEM)

@@ -77,6 +77,13 @@ pub(crate) fn check_trusted_leaf(der: &[u8]) -> Result<TrustedLeaf, String> {
     })
 }
 
+/// Subject, issuer and RSA public key of any certificate (no trust decision).
+pub(crate) fn describe(der: &[u8]) -> Result<(String, String, PublicKey), String> {
+    let cert = Certificate::from_der(der).map_err(|e| format!("cannot parse certificate: {e}"))?;
+    let tbs = cert.tbs_certificate();
+    Ok((tbs.subject().to_string(), tbs.issuer().to_string(), public_key(&cert)?))
+}
+
 fn public_key(cert: &Certificate) -> Result<PublicKey, String> {
     let spki = cert.tbs_certificate().subject_public_key_info().to_der().map_err(|e| e.to_string())?;
     PublicKey::from_public_key_der(&spki).map_err(|e| format!("not an RSA key: {e}"))

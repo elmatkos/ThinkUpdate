@@ -1284,6 +1284,8 @@ name = "tu-repo"
 version = "0.1.0"
 dependencies = [
  "roxmltree",
+ "rsa",
+ "sha2",
  "thiserror",
  "tu-catalog",
  "ureq",

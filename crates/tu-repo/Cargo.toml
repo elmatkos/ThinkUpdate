@@ -16,3 +16,7 @@ ureq = { version = "3.5.2", features = ["platform-verifier", "win-system-proxy"]
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+rsa = { version = "0.10.0", features = ["pkcs1v15", "sha1"] }
+sha2 = "0.11.3"

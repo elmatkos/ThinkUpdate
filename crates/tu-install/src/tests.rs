@@ -8,7 +8,7 @@ fn corpus_package() -> tu_catalog::Package {
 }
 
 fn signer() -> Signer {
-    Signer { subject: "CN=Lenovo".into(), issuer: "test".into(), algorithm: tu_catalog::SignatureAlgorithm::RsaSha256 }
+    Signer { subject: "CN=Lenovo".into(), issuer: "test".into(), algorithm: tu_catalog::SignatureAlgorithm::RsaSha256, thumbprint: String::new() }
 }
 
 fn temp_dir(name: &str) -> PathBuf {
@@ -50,7 +50,7 @@ fn folder_candidate(repo: &Path, content: &[u8], command: &str, rc: Vec<i64>) ->
         success_codes: rc,
         cancel_codes: vec![-10],
     };
-    Candidate { package: pkg, signer: signer(), origin: Origin::Folder { dir: repo.to_path_buf() } }
+    Candidate { package: pkg, trust: tu_repo::Trust::Lenovo(signer()), origin: Origin::Folder { dir: repo.to_path_buf() } }
 }
 
 fn opts(work: &Path) -> Options {
@@ -115,6 +115,12 @@ fn unsigned_executable_is_rejected() {
     c.package.files.installer[0].name = "setup.exe".into();
     let outcome = install(&c, &NoHttp, &opts(&work), &mut |_| {});
     assert!(matches!(&outcome, Outcome::Failed { stage: Stage::Verify, message } if message.contains("Authenticode")), "{outcome:?}");
+
+    // A custom (Local) package may ship an unsigned installer; the hash is still checked.
+    c.trust = tu_repo::Trust::Local;
+    assert_eq!(install(&c, &NoHttp, &opts(&work), &mut |_| {}), Outcome::Installed { exit_code: 0 });
+    std::fs::write(repo.join("setup.exe"), b"MZ not signeD").unwrap();
+    assert!(matches!(install(&c, &NoHttp, &opts(&work), &mut |_| {}), Outcome::Failed { stage: Stage::Verify, .. }));
 }
 
 #[cfg(windows)]

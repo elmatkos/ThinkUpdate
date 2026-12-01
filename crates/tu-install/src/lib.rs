@@ -62,7 +62,7 @@ pub fn install(candidate: &Candidate, http: &dyn Http, opts: &Options, log: &mut
         if let Err(message) = fetch(candidate, file, &dest, http) {
             return Outcome::Failed { stage: Stage::Fetch, message };
         }
-        if let Err(message) = verify(file, &dest) {
+        if let Err(message) = verify(file, &dest, candidate.trust.requires_authenticode()) {
             return Outcome::Failed { stage: Stage::Verify, message };
         }
     }
@@ -133,8 +133,10 @@ fn fetch(candidate: &Candidate, file: &FileEntry, dest: &Path, http: &dyn Http) 
     }
 }
 
-/// Size + hash from the signed descriptor, then Authenticode for executables.
-pub fn verify(file: &FileEntry, path: &Path) -> Result<(), String> {
+/// Size + hash from the descriptor, then (for Lenovo packages) Authenticode for
+/// executables. Custom packages may ship unsigned installers; their hash is
+/// still enforced.
+pub fn verify(file: &FileEntry, path: &Path, require_authenticode: bool) -> Result<(), String> {
     let len = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
     if len != file.size {
         return Err(format!("{}: size {len}, expected {}", file.name, file.size));
@@ -147,7 +149,7 @@ pub fn verify(file: &FileEntry, path: &Path) -> Result<(), String> {
         return Err(format!("{}: hash mismatch", file.name));
     }
     let ext = path.extension().map(|e| e.to_ascii_lowercase());
-    if matches!(ext.as_deref().and_then(|e| e.to_str()), Some("exe" | "msi")) {
+    if require_authenticode && matches!(ext.as_deref().and_then(|e| e.to_str()), Some("exe" | "msi")) {
         authenticode(path).map_err(|e| format!("{}: {e}", file.name))?;
     }
     Ok(())

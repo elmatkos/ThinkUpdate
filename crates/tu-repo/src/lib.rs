@@ -11,7 +11,7 @@ pub use database::DbPackage;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
-use tu_catalog::{HashCheck, Package, Severity, Signer};
+use tu_catalog::{CustomSignature, HashCheck, Package, Severity, Signer};
 
 pub const LENOVO_CATALOG_URL: &str = "https://download.lenovo.com/catalog/";
 
@@ -24,6 +24,14 @@ pub enum Source {
         path: PathBuf,
         /// Accepted Update Retriever statuses when `database.xml` exists.
         statuses: Vec<String>,
+        /// Accept custom packages (`Type=Local` in `database.xml`) without a
+        /// Lenovo signature, trusting only the file hashes in their descriptor.
+        /// Anyone who can write to the repository can then run code on clients.
+        allow_local: bool,
+        /// SHA-1 thumbprints of certificates trusted to sign custom packages.
+        /// A signed custom package is accepted when its signature verifies
+        /// against one of them; an invalid signature is always rejected.
+        trusted_signers: Vec<String>,
     },
 }
 
@@ -68,11 +76,35 @@ impl TargetOs {
     }
 }
 
+/// Why a package is trusted.
+#[derive(Debug, Clone)]
+pub enum Trust {
+    /// Descriptor carries a valid Lenovo signature.
+    Lenovo(Signer),
+    /// Custom package signed with a certificate from `trusted_signers`.
+    Custom(Signer),
+    /// Unsigned custom package from a repository that allows them; only the
+    /// file hashes in its descriptor are checked.
+    Local,
+}
+
+impl Trust {
+    pub fn is_local(&self) -> bool {
+        matches!(self, Trust::Local)
+    }
+
+    /// Lenovo packages must ship Authenticode-signed executables; custom
+    /// packages are pinned by the hashes in their descriptor only.
+    pub fn requires_authenticode(&self) -> bool {
+        matches!(self, Trust::Lenovo(_))
+    }
+}
+
 /// A verified package and where its files are.
 #[derive(Debug, Clone)]
 pub struct Candidate {
     pub package: Package,
-    pub signer: Signer,
+    pub trust: Trust,
     pub origin: Origin,
 }
 
@@ -164,7 +196,9 @@ pub fn load_all(sources: &[Source], target: &Target, http: &dyn Http) -> Loaded 
     for source in sources {
         let loaded = match source {
             Source::Lenovo { catalog_url } => load_lenovo(catalog_url, target, http),
-            Source::Folder { path, statuses } => load_folder(path, statuses, target),
+            Source::Folder { path, statuses, allow_local, trusted_signers } => {
+                load_folder(path, statuses, &LocalPolicy { allow_unsigned: *allow_local, trusted: trusted_signers }, target)
+            }
         };
         match loaded {
             Ok(mut l) => {
@@ -196,7 +230,7 @@ fn load_lenovo(catalog_url: &str, target: &Target, http: &dyn Http) -> Result<Lo
         match result {
             Ok((package, signer)) => {
                 let base_url = entry.location[..=entry.location.rfind('/').unwrap_or(0)].to_string();
-                loaded.candidates.push(Candidate { package, signer, origin: Origin::Remote { base_url } });
+                loaded.candidates.push(Candidate { package, trust: Trust::Lenovo(signer), origin: Origin::Remote { base_url } });
             }
             Err(message) => loaded.problems.push(Problem { location: entry.location, message }),
         }
@@ -204,7 +238,13 @@ fn load_lenovo(catalog_url: &str, target: &Target, http: &dyn Http) -> Result<Lo
     Ok(loaded)
 }
 
-fn load_folder(root: &Path, statuses: &[String], target: &Target) -> Result<Loaded, String> {
+/// How custom (`Type=Local`) packages of a folder repository are trusted.
+struct LocalPolicy<'a> {
+    allow_unsigned: bool,
+    trusted: &'a [String],
+}
+
+fn load_folder(root: &Path, statuses: &[String], policy: &LocalPolicy, target: &Target) -> Result<Loaded, String> {
     if !root.is_dir() {
         return Err("repository folder not found".into());
     }
@@ -221,7 +261,9 @@ fn load_folder(root: &Path, statuses: &[String], target: &Target) -> Result<Load
             }
             let rel = entry.local_path.trim_start_matches(['\\', '/']).replace('\\', std::path::MAIN_SEPARATOR_STR);
             let file = root.join(rel);
-            match read_descriptor(&file) {
+            let local = entry.kind.eq_ignore_ascii_case("Local");
+            let read = if local { read_local_descriptor(&file, policy) } else { read_descriptor(&file) };
+            match read {
                 Ok(mut c) => {
                     if let Some(s) = severity_from_db(&entry.severity) {
                         c.package.severity = s;
@@ -264,7 +306,24 @@ fn read_descriptor(file: &Path) -> Result<Candidate, String> {
     let bytes = std::fs::read(file).map_err(|e| e.to_string())?;
     let (package, signer) = tu_catalog::parse_package(&bytes).map_err(|e| e.to_string())?;
     let dir = file.parent().map(Path::to_path_buf).unwrap_or_default();
-    Ok(Candidate { package, signer, origin: Origin::Folder { dir } })
+    Ok(Candidate { package, trust: Trust::Lenovo(signer), origin: Origin::Folder { dir } })
+}
+
+/// Custom package listed as `Type=Local`: signed by a trusted certificate, or
+/// unsigned when the repository allows that.
+fn read_local_descriptor(file: &Path, policy: &LocalPolicy) -> Result<Candidate, String> {
+    let bytes = std::fs::read(file).map_err(|e| e.to_string())?;
+    let (package, signature) = tu_catalog::parse_package_custom(&bytes, policy.trusted).map_err(|e| e.to_string())?;
+    let trust = match signature {
+        CustomSignature::Lenovo(s) => Trust::Lenovo(s),
+        CustomSignature::Trusted(s) => Trust::Custom(s),
+        CustomSignature::Unsigned if policy.allow_unsigned => Trust::Local,
+        CustomSignature::Unsigned => {
+            return Err("unsigned custom (Local) package skipped: sign it or set allow_unsigned_local".into());
+        }
+    };
+    let dir = file.parent().map(Path::to_path_buf).unwrap_or_default();
+    Ok(Candidate { package, trust, origin: Origin::Folder { dir } })
 }
 
 /// Cheap check that an XML file is a package descriptor (`<Package` root) so

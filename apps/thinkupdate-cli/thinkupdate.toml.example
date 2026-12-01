@@ -9,7 +9,8 @@
 # next one is used. Without any [[repository]] the Lenovo online catalog is used.
 #
 # Package descriptors must carry a valid Lenovo XML signature in every
-# repository type; unsigned or modified descriptors are rejected.
+# repository type; unsigned or modified descriptors are rejected. Custom
+# packages (Type=Local in database.xml) are the only exception, see below.
 
 # Folder for logs\install_*.log and history.jsonl (default: %ProgramData%\ThinkUpdate).
 # data_dir = 'C:\ProgramData\ThinkUpdate'
@@ -28,6 +29,12 @@ type = "folder"
 path = '\\server\share\ThinkRepo'
 # Update Retriever statuses to accept (default: Active). Add "Test" on pilot machines.
 statuses = ["Active"]
+# Custom packages signed with `thinkupdate repo sign`: SHA-1 thumbprints of the
+# trusted signing certificates. A bad or untrusted signature is always rejected.
+# trusted_signers = ["EC77FC73D716A9F0A1E9FF94A6700AD66414EBF4"]
+# Also accept UNSIGNED custom packages (only their file hashes are checked):
+# whoever can write to the repository can then run code on every client.
+# allow_unsigned_local = false
 
 # Lenovo online catalog (https://download.lenovo.com/catalog/<MTM>_<OS>.xml).
 # Remove this block for fully offline operation.
