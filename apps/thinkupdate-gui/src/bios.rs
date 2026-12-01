@@ -81,7 +81,7 @@ fn apply(changes: Vec<Setting>, password: Option<Zeroizing<String>>, r: &Reporte
 pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let busy = app.worker.busy.is_some();
     ui.horizontal(|ui| {
-        if ui.add_enabled(!busy, egui::Button::new("Read BIOS settings")).clicked() {
+        if ui.add_enabled(!busy, crate::primary("Read BIOS settings", !busy)).clicked() {
             app.worker.spawn(ui.ctx(), "Reading BIOS settings", |r| Msg::Bios(read(r)));
         }
         let tab = &mut app.bios;
@@ -128,7 +128,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 ui.add(egui::TextEdit::singleline(&mut tab.password).password(true).desired_width(140.0));
             }
             let elevated = tu_app::elevated();
-            let b = ui.add_enabled(!busy && elevated, egui::Button::new("Apply and save"));
+            let b = ui.add_enabled(!busy && elevated, crate::primary("Apply and save", !busy && elevated));
             let b = b.on_disabled_hover_text("Requires administrator rights.");
             if b.clicked() {
                 let changes: Vec<Setting> = tab.changes.iter().map(|(n, v)| Setting { name: n.clone(), value: v.clone() }).collect();

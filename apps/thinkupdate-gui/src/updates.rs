@@ -248,14 +248,14 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             let config = app.config_path();
             app.worker.spawn(ui.ctx(), "Scanning", move |r| Msg::Scan(scan(config, r)));
         }
-        if ui.add_enabled(!busy, egui::Button::new("Scan")).clicked() {
+        if ui.add_enabled(!busy, crate::primary("Scan", !busy)).clicked() {
             let config = app.config_path();
             app.worker.spawn(ui.ctx(), "Scanning", move |r| Msg::Scan(scan(config, r)));
         }
         let tab = &mut app.updates;
         let n = tab.selected.len();
         let can_install = !busy && n > 0 && elevated;
-        let button = ui.add_enabled(can_install, egui::Button::new(format!("Install selected ({n})")));
+        let button = ui.add_enabled(can_install, crate::primary(format!("Install selected ({n})"), can_install));
         if !elevated {
             button.on_disabled_hover_text("Run ThinkUpdate as administrator to install updates.");
             if ui.button("Restart as administrator").clicked() {

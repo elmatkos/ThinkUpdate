@@ -1,6 +1,7 @@
 //! Repository tab: package list, editable properties, add machine types,
 //! refresh, prune, sign and custom packages.
 
+use crate::picker::Picker;
 use crate::wizard::Wizard;
 use crate::{App, Msg, Reporter, parse_mtms};
 use eframe::egui;
@@ -24,6 +25,11 @@ pub struct RepoTab {
     add_win11: bool,
     add_status: String,
     pub wizard: Option<Wizard>,
+    pub picker: Option<Picker>,
+    /// Severity shown in the package list; empty = all.
+    severity_filter: String,
+    /// Machine type shown in the package list; empty = all.
+    mtm_filter: String,
 }
 
 impl RepoTab {
@@ -72,7 +78,7 @@ impl RepoTab {
 }
 
 /// Runs a repository job on the worker thread; the repository is reopened afterwards.
-fn spawn_repo_job(
+pub fn spawn_repo_job(
     app: &mut App,
     ctx: &egui::Context,
     label: &str,
@@ -139,6 +145,7 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui, busy: bool) {
     ui.horizontal_wrapped(|ui| {
         ui.label("Machine types");
         ui.add(egui::TextEdit::singleline(&mut app.repo.add_mtms).hint_text("21V8, 20KH").desired_width(140.0));
+        mtm_menu(app, ui);
         ui.checkbox(&mut app.repo.add_win11, "Win11");
         ui.checkbox(&mut app.repo.add_win10, "Win10");
         egui::ComboBox::from_id_salt("add_status").selected_text(&app.repo.add_status).show_ui(ui, |ui| {
@@ -146,19 +153,27 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui, busy: bool) {
                 ui.selectable_value(&mut app.repo.add_status, s.to_string(), s);
             }
         });
-        if ui.add_enabled(!busy, egui::Button::new("Add")).on_hover_text("Download Lenovo packages for these machine types").clicked() {
-            let oses: Vec<TargetOs> = [(app.repo.add_win11, TargetOs::Win11), (app.repo.add_win10, TargetOs::Win10)]
-                .into_iter()
-                .filter_map(|(on, os)| on.then_some(os))
-                .collect();
-            match (parse_mtms(&app.repo.add_mtms), catalog_url(app)) {
-                (Ok(mtms), Ok(url)) if !oses.is_empty() => {
-                    let systems: Vec<_> = mtms.iter().flat_map(|m| oses.iter().map(|o| (m.clone(), *o))).collect();
+        if ui.add_enabled(!busy, crate::primary("Add all", !busy)).on_hover_text("Download every Lenovo package for these machine types").clicked() {
+            match chosen_systems(app) {
+                Ok((systems, url)) => {
                     let status = app.repo.add_status.clone();
-                    spawn_repo_job(app, ui.ctx(), "Adding packages", move |repo, r| add_systems(repo, &systems, &url, &status, r));
+                    spawn_repo_job(app, ui.ctx(), "Adding packages", move |repo, r| {
+                        add_systems(repo, &systems, &url, &status, &|_| true, r)
+                    });
                 }
-                (Err(e), _) | (_, Err(e)) => app.status = e,
-                _ => app.status = "Choose Win11 and/or Win10.".into(),
+                Err(e) => app.status = e,
+            }
+        }
+        let pick = ui.add_enabled(!busy, crate::primary("Select and add...", !busy));
+        if pick.on_hover_text("Choose which packages of these machine types to download").clicked() {
+            match chosen_systems(app) {
+                Ok((systems, url)) => {
+                    app.repo.picker = Some(Picker::new(systems.clone(), url.clone(), app.repo.add_status.clone()));
+                    app.worker.spawn(ui.ctx(), "Reading catalogs", move |r| {
+                        Msg::Catalog(crate::picker::list(&systems, &url, r))
+                    });
+                }
+                Err(e) => app.status = e,
             }
         }
         ui.separator();
@@ -171,7 +186,7 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui, busy: bool) {
                         if systems.is_empty() {
                             return Err("the repository has no Windows 10/11 systems yet".into());
                         }
-                        add_systems(repo, &systems, &url, &status, r)
+                        add_systems(repo, &systems, &url, &status, &|_| true, r)
                     });
                 }
                 Err(e) => app.status = e,
@@ -190,12 +205,78 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui, busy: bool) {
     });
 }
 
-fn add_systems(repo: &mut Repository, systems: &[(String, TargetOs)], url: &str, status: &str, r: &Reporter) -> Result<String, String> {
+/// Machine types already in the repository, sorted.
+fn repo_mtms(app: &App) -> Vec<String> {
+    let mut m: Vec<String> = app.repo.repo.as_ref().map(|r| r.systems().into_iter().map(|(m, _)| m).collect()).unwrap_or_default();
+    m.sort();
+    m.dedup();
+    m
+}
+
+/// Menu with the repository's machine types; ticking one adds it to the toolbar list.
+fn mtm_menu(app: &mut App, ui: &mut egui::Ui) {
+    let known = repo_mtms(app);
+    ui.menu_button("Known...", |ui| {
+        if known.is_empty() {
+            ui.label("The repository has no machine types yet.");
+            return;
+        }
+        let mut current: Vec<String> = app.repo.add_mtms.split([',', ' ', ';']).filter(|s| !s.is_empty()).map(|s| s.to_ascii_uppercase()).collect();
+        let mut changed = false;
+        if ui.button("All").clicked() {
+            current = known.clone();
+            changed = true;
+        }
+        egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+            for m in &known {
+                let mut on = current.contains(m);
+                if ui.checkbox(&mut on, m).changed() {
+                    if on {
+                        current.push(m.clone());
+                    } else {
+                        current.retain(|c| c != m);
+                    }
+                    changed = true;
+                }
+            }
+        });
+        if changed {
+            app.repo.add_mtms = current.join(", ");
+        }
+    })
+    .response
+    .on_hover_text("Machine types already in this repository");
+}
+
+/// Machine types x OS chosen in the toolbar, with the catalog URL.
+fn chosen_systems(app: &App) -> Result<(Vec<(String, TargetOs)>, String), String> {
+    let oses: Vec<TargetOs> = [(app.repo.add_win11, TargetOs::Win11), (app.repo.add_win10, TargetOs::Win10)]
+        .into_iter()
+        .filter_map(|(on, os)| on.then_some(os))
+        .collect();
+    if oses.is_empty() {
+        return Err("Choose Win11 and/or Win10.".into());
+    }
+    let mtms = parse_mtms(&app.repo.add_mtms)?;
+    let url = catalog_url(app)?;
+    Ok((mtms.iter().flat_map(|m| oses.iter().map(|o| (m.clone(), *o))).collect(), url))
+}
+
+/// Adds the packages passing `filter` for every system. A package offered for
+/// several systems is stored once and lists all of them in `database.xml`.
+pub fn add_systems(
+    repo: &mut Repository,
+    systems: &[(String, TargetOs)],
+    url: &str,
+    status: &str,
+    filter: &dyn Fn(&tu_catalog::Package) -> bool,
+    r: &Reporter,
+) -> Result<String, String> {
     let http = UreqHttp::new();
     let (mut added, mut failed) = (0, 0);
     for (mtm, os) in systems {
         r.line(format!("{mtm} {}", os.catalog_name()));
-        match repo.add_system(mtm, *os, url, &|_| true, status, &http, &mut |l| r.line(format!("  {l}"))) {
+        match repo.add_system(mtm, *os, url, filter, status, &http, &mut |l| r.line(format!("  {l}"))) {
             Ok(rep) => {
                 for p in &rep.problems {
                     r.line(format!("  problem: {p}"));
@@ -248,12 +329,36 @@ fn package_list(app: &mut App, ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         ui.label("Filter");
         ui.add(egui::TextEdit::singleline(&mut tab.filter).hint_text("id, title, MTM, status").desired_width(220.0));
+        ui.label("Severity");
+        let label = if tab.severity_filter.is_empty() { "All" } else { tab.severity_filter.as_str() };
+        egui::ComboBox::from_id_salt("list_severity").selected_text(label.to_string()).show_ui(ui, |ui| {
+            ui.selectable_value(&mut tab.severity_filter, String::new(), "All");
+            for s in SEVERITIES {
+                ui.selectable_value(&mut tab.severity_filter, s.to_string(), s);
+            }
+        });
+        ui.label("Machine type");
+        let mtms = {
+            let mut m: Vec<String> = repo.systems().into_iter().map(|(m, _)| m).collect();
+            m.sort();
+            m.dedup();
+            m
+        };
+        let label = if tab.mtm_filter.is_empty() { "All" } else { tab.mtm_filter.as_str() };
+        egui::ComboBox::from_id_salt("list_mtm").selected_text(label.to_string()).height(400.0).show_ui(ui, |ui| {
+            ui.selectable_value(&mut tab.mtm_filter, String::new(), "All");
+            for m in mtms {
+                ui.selectable_value(&mut tab.mtm_filter, m.clone(), m);
+            }
+        });
         ui.label(format!("{} packages", repo.packages().len()));
     });
     let needle = tab.filter.trim().to_ascii_lowercase();
     let mut packages: Vec<_> = repo
         .packages()
         .iter()
+        .filter(|p| tab.severity_filter.is_empty() || p.severity.eq_ignore_ascii_case(&tab.severity_filter))
+        .filter(|p| tab.mtm_filter.is_empty() || p.systems.iter().any(|(m, _)| m.eq_ignore_ascii_case(&tab.mtm_filter)))
         .filter(|p| {
             needle.is_empty()
                 || [&p.id, &p.description, &p.status, &p.kind, &p.version].iter().any(|s| s.to_ascii_lowercase().contains(&needle))
@@ -263,8 +368,8 @@ fn package_list(app: &mut App, ui: &mut egui::Ui) {
     packages.sort_by(|a, b| a.id.cmp(&b.id));
     let mut clicked = None;
     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-        egui::Grid::new("repo_packages").striped(true).num_columns(7).spacing([10.0, 4.0]).show(ui, |ui| {
-            for h in ["ID", "Version", "Status", "Severity", "Type", "Released", "Description"] {
+        egui::Grid::new("repo_packages").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in ["ID", "Version", "Status", "Severity", "Type", "Released", "Machine types", "Description"] {
                 ui.strong(h);
             }
             ui.end_row();
@@ -278,6 +383,8 @@ fn package_list(app: &mut App, ui: &mut egui::Ui) {
                 ui.label(&p.severity);
                 ui.label(if p.kind.eq_ignore_ascii_case("Local") { "Custom" } else { "Lenovo" });
                 ui.label(&p.release_date);
+                let all: Vec<String> = p.systems.iter().map(|(m, o)| format!("{m} {o}")).collect();
+                ui.label(crate::mtm_list(&p.systems)).on_hover_text(all.join("\n"));
                 ui.label(&p.description);
                 ui.end_row();
             }
@@ -335,7 +442,7 @@ fn properties(app: &mut App, ui: &mut egui::Ui, busy: bool) {
         ui.end_row();
     });
     let changed = tab.edit_status != p.status || tab.edit_severity != p.severity;
-    if ui.add_enabled(changed && !busy, egui::Button::new("Apply")).clicked() {
+    if ui.add_enabled(changed && !busy, crate::primary("Apply", changed && !busy)).clicked() {
         let (status, severity) = (tab.edit_status.clone(), tab.edit_severity.clone());
         let id = p.id.clone();
         spawn_repo_job(app, ui.ctx(), "Saving", move |repo, _| {
@@ -384,7 +491,7 @@ fn properties(app: &mut App, ui: &mut egui::Ui, busy: bool) {
     } else {
         ui.colored_label(ui.visuals().warn_fg_color, format!("Delete {} and its folder?", p.id));
         ui.horizontal(|ui| {
-            if ui.button("Delete").clicked() {
+            if ui.add(crate::danger("Delete")).clicked() {
                 let id = p.id.clone();
                 app.repo.selected = None;
                 spawn_repo_job(app, ui.ctx(), "Removing", move |repo, _| {

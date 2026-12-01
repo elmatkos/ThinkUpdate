@@ -130,36 +130,16 @@ impl Repository {
         log: &mut dyn FnMut(&str),
     ) -> Result<AddReport, String> {
         let mtm4 = mtm4.to_ascii_uppercase();
-        let base = if catalog_url.ends_with('/') { catalog_url.to_string() } else { format!("{catalog_url}/") };
-        let url = format!("{base}{mtm4}_{}.xml", os.catalog_name());
-        let catalog = http.get(&url).map_err(|e| format!("{url}: {e}"))?;
-        let entries = tu_catalog::parse_catalog(&catalog).map_err(|e| format!("{url}: {e}"))?;
         let mut report = AddReport::default();
+        let fetched = fetch_catalog(&mtm4, os, catalog_url, http, &mut report.problems, &mut report.warnings)?;
 
-        for entry in entries {
-            let descriptor = match http.get(&entry.location) {
-                Ok(b) => b,
-                Err(e) => {
-                    report.problems.push(format!("{}: {e}", entry.location));
-                    continue;
-                }
-            };
-            if tu_catalog::check_descriptor_hash(&descriptor, &entry) == HashCheck::Mismatch {
-                report.warnings.push(format!("{}: catalog checksum is stale (signature still verified)", entry.location));
-            }
-            let (pkg, _signer) = match tu_catalog::parse_package(&descriptor) {
-                Ok(p) => p,
-                Err(e) => {
-                    report.problems.push(format!("{}: {e}", entry.location));
-                    continue;
-                }
-            };
+        for Fetched { location, descriptor, pkg } in fetched {
             if !filter(&pkg) {
                 report.filtered += 1;
                 continue;
             }
-            let base_url = entry.location[..=entry.location.rfind('/').unwrap_or(0)].to_string();
-            let file_name = entry.location.rsplit('/').next().unwrap_or_default().to_string();
+            let base_url = location[..=location.rfind('/').unwrap_or(0)].to_string();
+            let file_name = location.rsplit('/').next().unwrap_or_default().to_string();
 
             if let Some(i) = self.packages.iter().position(|p| p.id.eq_ignore_ascii_case(&pkg.id)) {
                 // Present already: make sure the files are complete, then link the system.
@@ -382,6 +362,66 @@ impl Repository {
         }
         Ok(())
     }
+}
+
+/// Packages a Lenovo catalog offers for one machine type + OS (see [`list_catalog`]).
+#[derive(Debug, Default)]
+pub struct CatalogListing {
+    pub packages: Vec<Package>,
+    /// Descriptors that could not be read or failed verification.
+    pub problems: Vec<String>,
+    pub warnings: Vec<String>,
+}
+
+/// Lists the packages a Lenovo catalog offers for one machine type + OS, with
+/// every descriptor's signature verified. Nothing is written to a repository;
+/// pick packages and pass a filter to [`Repository::add_system`].
+pub fn list_catalog(mtm4: &str, os: TargetOs, catalog_url: &str, http: &dyn Http) -> Result<CatalogListing, String> {
+    let mut l = CatalogListing::default();
+    let fetched = fetch_catalog(&mtm4.to_ascii_uppercase(), os, catalog_url, http, &mut l.problems, &mut l.warnings)?;
+    l.packages = fetched.into_iter().map(|f| f.pkg).collect();
+    Ok(l)
+}
+
+/// A verified descriptor from a catalog.
+struct Fetched {
+    location: String,
+    descriptor: Vec<u8>,
+    pkg: Package,
+}
+
+/// Reads a catalog and downloads + verifies all its descriptors. Unreadable or
+/// invalid descriptors go to `problems`; only the catalog itself is fatal.
+fn fetch_catalog(
+    mtm4: &str,
+    os: TargetOs,
+    catalog_url: &str,
+    http: &dyn Http,
+    problems: &mut Vec<String>,
+    warnings: &mut Vec<String>,
+) -> Result<Vec<Fetched>, String> {
+    let base = if catalog_url.ends_with('/') { catalog_url.to_string() } else { format!("{catalog_url}/") };
+    let url = format!("{base}{mtm4}_{}.xml", os.catalog_name());
+    let catalog = http.get(&url).map_err(|e| format!("{url}: {e}"))?;
+    let entries = tu_catalog::parse_catalog(&catalog).map_err(|e| format!("{url}: {e}"))?;
+    let mut out = Vec::new();
+    for entry in entries {
+        let descriptor = match http.get(&entry.location) {
+            Ok(b) => b,
+            Err(e) => {
+                problems.push(format!("{}: {e}", entry.location));
+                continue;
+            }
+        };
+        if tu_catalog::check_descriptor_hash(&descriptor, &entry) == HashCheck::Mismatch {
+            warnings.push(format!("{}: catalog checksum is stale (signature still verified)", entry.location));
+        }
+        match tu_catalog::parse_package(&descriptor) {
+            Ok((pkg, _signer)) => out.push(Fetched { location: entry.location.clone(), descriptor, pkg }),
+            Err(e) => problems.push(format!("{}: {e}", entry.location)),
+        }
+    }
+    Ok(out)
 }
 
 /// Upper bound for readme/license downloads, whose recorded size is not enforced.

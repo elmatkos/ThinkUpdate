@@ -77,6 +77,16 @@ fn failed_download_leaves_nothing_behind() {
     assert!(leftovers.is_empty(), "{leftovers:?}");
 }
 
+#[test]
+fn list_catalog_verifies_descriptors_and_writes_nothing() {
+    let http = CatalogOnly::new("30E0_Win11.xml");
+    let l = list_catalog("30e0", TargetOs::Win11, "https://example.invalid/catalog", &http).unwrap();
+    assert_eq!(l.packages.len(), 36, "{:?}", l.problems);
+    assert!(l.problems.is_empty(), "{:?}", l.problems);
+    assert!(l.packages.iter().any(|p| p.id == "k11miea15us17_p620"));
+    assert!(list_catalog("0000", TargetOs::Win11, "https://example.invalid/catalog", &http).is_err());
+}
+
 /// Downloads one small real package (about 1 MB) from Lenovo and checks the
 /// resulting repository layout. `cargo test -p tu-retriever -- --ignored`
 #[test]

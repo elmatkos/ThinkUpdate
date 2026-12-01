@@ -4,6 +4,7 @@
 
 mod bios;
 mod history;
+mod picker;
 mod repo;
 mod settings;
 mod updates;
@@ -14,6 +15,54 @@ use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
+const ICON_256: &[u8] = include_bytes!("../assets/icon-256.png");
+const ABOUT_LOGO: &[u8] = include_bytes!("../assets/about_logo.png");
+
+/// Accent colour of the logo, used for the main action buttons.
+const ACCENT: egui::Color32 = egui::Color32::from_rgb(204, 30, 66);
+
+/// Main action button: filled with the accent colour while `enabled`, plain when not.
+pub fn primary(text: impl Into<String>, enabled: bool) -> egui::Button<'static> {
+    let t = egui::RichText::new(text.into()).strong();
+    if enabled { egui::Button::new(t.color(egui::Color32::WHITE)).fill(ACCENT) } else { egui::Button::new(t) }
+}
+
+/// Destructive action button (dark red).
+pub fn danger(text: impl Into<String>) -> egui::Button<'static> {
+    egui::Button::new(egui::RichText::new(text.into()).color(egui::Color32::WHITE)).fill(egui::Color32::from_rgb(150, 20, 20))
+}
+
+/// Unique machine types of `systems`, in order ("21V8, 20KH").
+pub fn mtm_list(systems: &[(String, String)]) -> String {
+    let mut out: Vec<String> = Vec::new();
+    for (m, _) in systems {
+        let m = m.to_ascii_uppercase();
+        if !out.contains(&m) {
+            out.push(m);
+        }
+    }
+    out.join(", ")
+}
+
+/// Decodes an embedded PNG into a texture (an empty one if decoding fails).
+fn texture(ctx: &egui::Context, name: &str, png: &[u8]) -> egui::TextureHandle {
+    let image = match image::load_from_memory_with_format(png, image::ImageFormat::Png) {
+        Ok(i) => {
+            let rgba = i.to_rgba8();
+            let size = [rgba.width() as usize, rgba.height() as usize];
+            egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw())
+        }
+        Err(_) => egui::ColorImage::filled([1, 1], egui::Color32::TRANSPARENT),
+    };
+    ctx.load_texture(name, image, egui::TextureOptions::LINEAR)
+}
+
+/// Shows `tex` scaled to `width`, keeping its aspect ratio.
+fn image_width(ui: &mut egui::Ui, tex: &egui::TextureHandle, width: f32) {
+    let [w, h] = tex.size();
+    let size = egui::vec2(width, width * h as f32 / w.max(1) as f32);
+    ui.add(egui::Image::new(egui::load::SizedTexture::new(tex.id(), size)));
+}
 
 fn main() -> eframe::Result<()> {
     let args: Vec<String> = std::env::args().collect();
@@ -24,7 +73,8 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_title(format!("ThinkUpdate v{VERSION}"))
             .with_inner_size([1200.0, 780.0])
-            .with_min_inner_size([800.0, 500.0]),
+            .with_min_inner_size([800.0, 500.0])
+            .with_icon(eframe::icon_data::from_png_bytes(ICON_256).unwrap_or_default()),
         ..Default::default()
     };
     eframe::run_native("ThinkUpdate", options, Box::new(|cc| Ok(Box::new(App::new(&cc.egui_ctx)))))
@@ -40,6 +90,7 @@ pub enum Msg {
     RepoChanged(Result<String, String>),
     Bios(Result<bios::BiosData, String>),
     History(Result<Vec<tu_install::history::Record>, String>),
+    Catalog(Result<Vec<picker::Row>, String>),
 }
 
 /// Sends progress lines and the final result from a worker thread.
@@ -105,12 +156,17 @@ pub struct App {
     bios: bios::BiosTab,
     history: history::HistoryTab,
     about: bool,
+    about_logo: egui::TextureHandle,
 }
 
 impl App {
     fn new(ctx: &egui::Context) -> Self {
         let settings = settings::Settings::load();
         settings.apply_theme(ctx);
+        // Outline enabled buttons so they stand out from disabled (faded) ones.
+        ctx.all_styles_mut(|s| {
+            s.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, egui::Color32::from_gray(140));
+        });
         let repo = repo::RepoTab::new(&settings.repo_path);
         Self {
             tab: Tab::Updates,
@@ -127,6 +183,7 @@ impl App {
             bios: bios::BiosTab::default(),
             history: history::HistoryTab::default(),
             about: false,
+            about_logo: texture(ctx, "about_logo", ABOUT_LOGO),
         }
     }
 
@@ -167,6 +224,12 @@ impl App {
             Msg::History(r) => {
                 self.worker.busy = None;
                 self.status = self.history.on_data(r);
+            }
+            Msg::Catalog(r) => {
+                self.worker.busy = None;
+                if let Some(p) = &mut self.repo.picker {
+                    self.status = p.on_rows(r);
+                }
             }
         }
     }
@@ -237,12 +300,17 @@ impl eframe::App for App {
             Tab::Settings => settings::show(self, ui),
         });
 
+        if self.repo.picker.is_some() {
+            picker::show(self, ctx);
+        }
         if self.repo.wizard.is_some() {
             wizard::show(self, ctx);
         }
 
         if self.about {
             egui::Window::new("About ThinkUpdate").collapsible(false).resizable(false).open(&mut self.about).show(ctx, |ui| {
+                image_width(ui, &self.about_logo, 440.0);
+                ui.add_space(6.0);
                 ui.heading(format!("ThinkUpdate v{VERSION}"));
                 ui.label("Updates, repositories and BIOS settings for Lenovo Think devices.");
                 ui.label("Author: Martin Balaj");

@@ -149,7 +149,8 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
             if ui.add_enabled(w.step > 0, egui::Button::new("< Back")).clicked() {
                 w.step -= 1;
             }
-            if ui.add_enabled(w.step + 1 < STEPS.len(), egui::Button::new("Next >")).clicked() {
+            let next = w.step + 1 < STEPS.len();
+            if ui.add_enabled(next, crate::primary("Next >", next)).clicked() {
                 w.step += 1;
             }
         });
@@ -360,5 +361,5 @@ fn summary(w: &mut Wizard, ui: &mut egui::Ui, thumbprint: &str) -> Option<(Custo
         }
     }
     let ok = w.errors.is_empty();
-    (ui.add_enabled(ok, egui::Button::new("Finish")).clicked()).then(|| (spec, w.status.clone(), w.sign && can_sign))
+    (ui.add_enabled(ok, crate::primary("Finish", ok)).clicked()).then(|| (spec, w.status.clone(), w.sign && can_sign))
 }
