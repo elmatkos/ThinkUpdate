@@ -108,7 +108,7 @@ impl Summary {
 }
 
 /// Installs `plan` in order. Every line goes to `on_line` and to
-/// `data_dir\logs\install_<UTC>.log`; each outcome is appended to the history.
+/// `data_dir\logs\updates\install_<UTC>.log`; each outcome is appended to the history.
 /// Does not restart the machine (see [`schedule_restart`]).
 pub fn run(
     plan: &[&Candidate],
@@ -122,7 +122,7 @@ pub fn run(
     let data_dir = config.data_dir();
     let opts = Options { work_dir: config.work_dir(), keep_files };
     let history_path = data_dir.join(HISTORY_FILE);
-    let mut log = Log::create(&data_dir.join("logs"), on_line)?;
+    let mut log = Log::create(&crate::oplog::Category::Updates.dir(&data_dir), on_line)?;
     log.line(&format!("ThinkUpdate {} install, {}", env!("CARGO_PKG_VERSION"), history::utc_now()));
     log.line(&format!("Machine {machine}, BIOS {}, {} build {}", probe.bios_version(), probe.os().family, probe.os().build));
     for c in plan {

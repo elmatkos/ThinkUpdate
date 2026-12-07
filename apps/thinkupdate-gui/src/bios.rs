@@ -3,6 +3,7 @@
 use crate::{App, Msg, Reporter};
 use eframe::egui;
 use std::collections::{BTreeMap, HashMap};
+use std::path::PathBuf;
 use tu_bios::{Bios, CurrentSetting, Setting};
 use zeroize::Zeroizing;
 
@@ -67,9 +68,9 @@ fn read(r: &Reporter) -> Result<BiosData, String> {
     })
 }
 
-fn apply(changes: Vec<Setting>, password: Option<Zeroizing<String>>, r: &Reporter) -> Result<BiosData, String> {
-    let bios = open()?;
-    let changed = bios.apply(&changes, password.as_ref()).map_err(|e| e.to_string())?;
+fn apply(changes: Vec<Setting>, password: Option<Zeroizing<String>>, data_dir: PathBuf, r: &Reporter) -> Result<BiosData, String> {
+    let backend = tu_bios::WmiBackend::connect()?;
+    let changed = tu_app::bios::apply(&backend, &changes, password.as_ref(), &data_dir)?;
     if changed.is_empty() {
         r.line("All settings already have the requested values.");
     } else {
@@ -120,6 +121,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             }
         }
     });
+    let config = app.config_path();
     let tab = &mut app.bios;
     let Some(d) = &tab.data else {
         ui.label("Reads the settings through the Lenovo BIOS WMI interface.");
@@ -141,7 +143,8 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             if b.clicked() {
                 let changes: Vec<Setting> = tab.changes.iter().map(|(n, v)| Setting { name: n.clone(), value: v.clone() }).collect();
                 let pw = (d.supervisor_set && !tab.password.is_empty()).then(|| Zeroizing::new(std::mem::take(&mut tab.password)));
-                app.worker.spawn(ui.ctx(), "Applying BIOS settings", move |r| Msg::Bios(apply(changes, pw, r)));
+                let data_dir = tu_app::Config::load(config.as_deref()).unwrap_or_default().0.data_dir();
+                app.worker.spawn(ui.ctx(), "Applying BIOS settings", move |r| Msg::Bios(apply(changes, pw, data_dir, r)));
                 return;
             }
             if ui.button("Discard").clicked() {

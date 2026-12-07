@@ -4,6 +4,7 @@
 
 mod bios;
 mod history;
+mod logs;
 mod picker;
 mod repo;
 mod settings;
@@ -13,6 +14,8 @@ mod wizard;
 use eframe::egui;
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::{Arc, Mutex};
+use tu_app::oplog::OpLog;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const ICON_256: &[u8] = include_bytes!("../assets/icon-256.png");
@@ -98,12 +101,23 @@ pub enum Msg {
 pub struct Reporter {
     tx: Sender<Msg>,
     ctx: egui::Context,
+    /// Log file that also receives the progress lines.
+    log: Option<Arc<Mutex<OpLog>>>,
 }
 
 impl Reporter {
     pub fn line(&self, text: impl Into<String>) {
-        let _ = self.tx.send(Msg::Log(text.into()));
+        let text = text.into();
+        if let Some(Ok(mut log)) = self.log.as_ref().map(|l| l.lock()) {
+            log.line(&text);
+        }
+        let _ = self.tx.send(Msg::Log(text));
         self.ctx.request_repaint();
+    }
+
+    /// A reporter whose lines are also written to `log`.
+    pub fn logged(&self, log: OpLog) -> Self {
+        Self { log: Some(Arc::new(Mutex::new(log))), ..self.clone() }
     }
 }
 
@@ -127,7 +141,7 @@ impl Worker {
             return;
         }
         self.busy = Some(label.to_string());
-        let r = Reporter { tx: self.tx.clone(), ctx: ctx.clone() };
+        let r = Reporter { tx: self.tx.clone(), ctx: ctx.clone(), log: None };
         std::thread::spawn(move || {
             let msg = job(&r);
             let _ = r.tx.send(msg);
@@ -142,6 +156,7 @@ enum Tab {
     Repository,
     Bios,
     History,
+    Logs,
     Settings,
 }
 
@@ -155,6 +170,7 @@ pub struct App {
     repo: repo::RepoTab,
     bios: bios::BiosTab,
     history: history::HistoryTab,
+    logs: logs::LogsTab,
     about: bool,
     about_logo: egui::TextureHandle,
 }
@@ -182,6 +198,7 @@ impl App {
             repo,
             bios: bios::BiosTab::default(),
             history: history::HistoryTab::default(),
+            logs: logs::LogsTab::default(),
             about: false,
             about_logo: texture(ctx, "about_logo", ABOUT_LOGO),
         }
@@ -249,9 +266,12 @@ impl eframe::App for App {
                     (Tab::Repository, "Repository"),
                     (Tab::Bios, "BIOS"),
                     (Tab::History, "History"),
+                    (Tab::Logs, "Logs"),
                     (Tab::Settings, "Settings"),
                 ] {
-                    ui.selectable_value(&mut self.tab, tab, label);
+                    if ui.selectable_value(&mut self.tab, tab, label).clicked() && tab == Tab::Logs {
+                        self.logs.reload();
+                    }
                 }
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if ui.button("About").clicked() {
@@ -297,6 +317,7 @@ impl eframe::App for App {
             Tab::Repository => repo::show(self, ui),
             Tab::Bios => bios::show(self, ui),
             Tab::History => history::show(self, ui),
+            Tab::Logs => logs::show(self, ui),
             Tab::Settings => settings::show(self, ui),
         });
 

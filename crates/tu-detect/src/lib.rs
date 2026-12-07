@@ -9,7 +9,7 @@ pub mod version;
 
 pub use probe::{Device, Firmware, OsInfo, SystemProbe};
 
-use tu_catalog::{Condition, Package, Rule, Severity};
+use tu_catalog::{Condition, Package, Rule, Severity, VersionSpec};
 
 /// Result of assessing one package on this system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -104,7 +104,13 @@ impl Evaluator<'_, '_> {
                         Some(spec) => d.driver_version.as_deref().is_some_and(|v| version::satisfies(spec, v)),
                         None => date.is_none() || d.driver_date.is_some(),
                     });
-                (format!("_Driver {hardware_ids:?} {version:?}"), ok)
+                let found: Vec<&str> = p
+                    .devices()
+                    .iter()
+                    .filter(|d| hardware_ids.iter().any(|id| device_matches(d, id)))
+                    .map(|d| d.driver_version.as_deref().unwrap_or("no driver"))
+                    .collect();
+                (format!("_Driver found {found:?}, needs {} for {hardware_ids:?}", wanted(version)), ok)
             }
             Condition::Os(values) => (format!("_OS {values:?}"), values.iter().any(|v| os_matches(p.os(), v))),
             Condition::Bios(levels) => {
@@ -113,7 +119,7 @@ impl Evaluator<'_, '_> {
             }
             Condition::WindowsBuildVersion(spec) => {
                 let build = p.os().build.to_string();
-                (format!("_WindowsBuildVersion {spec:?} vs {build}"), version::satisfies(spec, &build))
+                (format!("_WindowsBuildVersion found {build}, needs {spec}"), version::satisfies(spec, &build))
             }
             Condition::CpuAddressWidth(w) => (format!("_CPUAddressWidth {w}"), p.os().address_width == *w),
             Condition::ExternalDetection { command, success_codes } => {
@@ -129,7 +135,13 @@ impl Evaluator<'_, '_> {
                     .iter()
                     .filter(|f| hardware_ids.iter().any(|id| id.eq_ignore_ascii_case(&f.hardware_id)))
                     .any(|f| version.as_ref().is_none_or(|spec| version::satisfies(spec, &f.version.to_string())));
-                (format!("_Firmware {hardware_ids:?} {version:?}"), ok)
+                let found: Vec<String> = p
+                    .firmware()
+                    .iter()
+                    .filter(|f| hardware_ids.iter().any(|id| id.eq_ignore_ascii_case(&f.hardware_id)))
+                    .map(|f| f.version.to_string())
+                    .collect();
+                (format!("_Firmware found {found:?}, needs {} for {hardware_ids:?}", wanted(version)), ok)
             }
             Condition::RegistryKeyValue { key, value_name, version, value, .. } => {
                 let installed = p.registry_value(key, value_name);
@@ -139,28 +151,31 @@ impl Evaluator<'_, '_> {
                     (Some(v), None, Some(expected)) => v.eq_ignore_ascii_case(expected),
                     (Some(_), None, None) => true,
                 };
-                (format!("_RegistryKeyValue {key}\\{value_name}"), ok)
+                let needs = match (version, value) {
+                    (Some(spec), _) => spec.to_string(),
+                    (None, Some(v)) => format!("= {v}"),
+                    (None, None) => "any".into(),
+                };
+                let found = installed.as_deref().unwrap_or("nothing");
+                (format!("_RegistryKeyValue found {found:?}, needs {needs} at {key}\\{value_name}"), ok)
             }
             Condition::RegistryKey(key) => (format!("_RegistryKey {key}"), p.registry_key_exists(key)),
             Condition::FileExists(path) => {
                 (format!("_FileExists {path}"), self.expand(path).is_some_and(|f| p.file_exists(&f)))
             }
             Condition::FileVersion { file, version } => {
-                let ok = self
-                    .expand(file)
-                    .and_then(|f| p.file_version(&f))
-                    .is_some_and(|v| version::satisfies(version, &v));
-                (format!("_FileVersion {file} {version:?}"), ok)
+                let found = self.expand(file).and_then(|f| p.file_version(&f));
+                let ok = found.as_ref().is_some_and(|v| version::satisfies(version, v));
+                (format!("_FileVersion found {}, needs {version} for {file}", found.as_deref().unwrap_or("nothing")), ok)
             }
             Condition::EmbeddedControllerVersion(spec) => (
-                format!("_EmbeddedControllerVersion {spec:?}"),
+                format!("_EmbeddedControllerVersion found {}, needs {spec}", p.ec_version().unwrap_or("nothing")),
                 p.ec_version().is_some_and(|v| version::satisfies(spec, v)),
             ),
             Condition::Coreq { name, version } => {
-                let ok = p
-                    .installed_package_version(name)
-                    .is_some_and(|v| version.as_ref().is_none_or(|spec| version::satisfies(spec, &v)));
-                (format!("_Coreq {name}"), ok)
+                let found = p.installed_package_version(name);
+                let ok = found.as_ref().is_some_and(|v| version.as_ref().is_none_or(|spec| version::satisfies(spec, v)));
+                (format!("_Coreq found {}, needs {} {name}", found.as_deref().unwrap_or("nothing"), wanted(version)), ok)
             }
             Condition::Unknown(name) => (format!("unknown rule {name}"), false),
         }
@@ -186,6 +201,11 @@ impl Evaluator<'_, '_> {
         out.push_str(rest);
         Some(out)
     }
+}
+
+/// Version requirement of a rule, for the trace.
+fn wanted(spec: &Option<VersionSpec>) -> String {
+    spec.as_ref().map_or("any version".into(), ToString::to_string)
 }
 
 /// PnP ID match: literal (`*LEN0071` is an ACPI ID, not a wildcard), case-insensitive,

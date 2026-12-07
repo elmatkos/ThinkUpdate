@@ -2,6 +2,7 @@
 
 use crate::OsArg;
 use tu_app::config::Config;
+use tu_app::oplog::{Category, OpLog};
 use crate::install::Search;
 use std::path::PathBuf;
 use tu_catalog::Package;
@@ -193,18 +194,28 @@ fn add(path: &std::path::Path, systems: &[(String, TargetOs)], filter: &FilterAr
     let mut repo = Repository::open(path)?;
     let http = UreqHttp::new();
     let mut problems = 0;
+    let mut log = repo_log(filter.config.as_deref(), "add", path);
+    log.line(&format!("catalog: {catalog_url}, new packages get status {}", filter.status));
     println!("Repository: {}", repo.root().display());
     for (mtm, os) in systems {
         println!("\n{mtm} {}", os.catalog_name());
-        match repo.add_system(mtm, *os, &catalog_url, &accepts, &filter.status, &http, &mut |l| println!("  {l}")) {
+        log.line(&format!("{mtm} {}", os.catalog_name()));
+        let mut progress = |l: &str| {
+            println!("  {l}");
+            log.line(&format!("  {l}"));
+        };
+        match repo.add_system(mtm, *os, &catalog_url, &accepts, &filter.status, &http, &mut progress) {
             Ok(r) => {
                 for w in &r.warnings {
                     eprintln!("  warning: {w}");
+                    log.line(&format!("  warning: {w}"));
                 }
                 for p in &r.problems {
                     eprintln!("  problem: {p}");
+                    log.line(&format!("  problem: {p}"));
                 }
                 problems += r.problems.len();
+                log.line(&format!("  added: {}; linked: {}", r.added.join(", "), r.linked.join(", ")));
                 println!(
                     "  {} added, {} linked, {} already present, {} filtered, {} failed",
                     r.added.len(),
@@ -216,6 +227,7 @@ fn add(path: &std::path::Path, systems: &[(String, TargetOs)], filter: &FilterAr
             }
             Err(e) => {
                 eprintln!("  problem: {e}");
+                log.line(&format!("  problem: {e}"));
                 problems += 1;
             }
         }
@@ -224,6 +236,13 @@ fn add(path: &std::path::Path, systems: &[(String, TargetOs)], filter: &FilterAr
     }
     println!("\n{} packages in the repository.", repo.packages().len());
     Ok(if problems > 0 { 1 } else { 0 })
+}
+
+fn repo_log(config: Option<&std::path::Path>, operation: &str, repository: &std::path::Path) -> OpLog {
+    let data_dir = tu_app::Config::load(config).unwrap_or_default().0.data_dir();
+    let mut log = OpLog::create(&data_dir, Category::Repository, operation);
+    log.line(&format!("repository: {}", repository.display()));
+    log
 }
 
 fn list(path: &std::path::Path, mtm: Option<&str>) -> Result<i32, String> {
@@ -280,6 +299,8 @@ fn prune(path: &std::path::Path, delete: bool, dry_run: bool, config: Option<&st
     } else if dry_run {
         println!("  dry run: no changes");
     } else {
+        let mut log = repo_log(config, "prune", path);
+        log.line(&format!("{}: {}", if delete { "delete" } else { "archive" }, targets.join(", ")));
         let n = if delete { repo.remove(&targets)? } else { repo.set(&targets, Some("Archived"), None)? };
         repo.save()?;
         println!("  {n} package(s) {}", if delete { "deleted" } else { "archived" });

@@ -170,6 +170,20 @@ pub enum VersionBound {
     Range { min: Option<String>, max: Option<String> },
 }
 
+/// Readable form for rule traces: `= 1.2`, `>= 1.2`, `<= 2.0`, `1.2 .. 2.0`.
+impl std::fmt::Display for VersionSpec {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match &self.kind {
+            VersionBound::Exact(v) => write!(f, "= {v}")?,
+            VersionBound::Range { min: Some(a), max: Some(b) } => write!(f, "{a} .. {b}")?,
+            VersionBound::Range { min: Some(a), max: None } => write!(f, ">= {a}")?,
+            VersionBound::Range { min: None, max: Some(b) } => write!(f, "<= {b}")?,
+            VersionBound::Range { min: None, max: None } => write!(f, "any")?,
+        }
+        if self.hex2dec { write!(f, " (hex)") } else { Ok(()) }
+    }
+}
+
 impl VersionSpec {
     pub fn parse(text: &str, hex2dec: bool) -> Self {
         let text = text.trim();

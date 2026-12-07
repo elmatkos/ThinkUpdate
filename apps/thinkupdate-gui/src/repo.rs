@@ -6,6 +6,7 @@ use crate::wizard::Wizard;
 use crate::{App, Msg, Reporter, parse_mtms};
 use eframe::egui;
 use std::path::PathBuf;
+use tu_app::oplog::{Category, OpLog};
 use tu_repo::{TargetOs, UreqHttp};
 use tu_retriever::{CustomPackage, Repository, SEVERITIES, STATUSES};
 
@@ -85,12 +86,17 @@ pub fn spawn_repo_job(
     job: impl FnOnce(&mut Repository, &Reporter) -> Result<String, String> + Send + 'static,
 ) {
     let path = PathBuf::from(app.repo.path.trim());
+    let data_dir = tu_app::Config::load(app.config_path().as_deref()).unwrap_or_default().0.data_dir();
+    let operation = label.to_string();
     app.worker.spawn(ctx, label, move |r| {
-        Msg::RepoChanged(Repository::open(&path).and_then(|mut repo| {
-            let msg = job(&mut repo, r)?;
-            r.line(&msg);
-            Ok(msg)
-        }))
+        let r = &r.logged(OpLog::create(&data_dir, Category::Repository, &operation));
+        r.line(format!("repository: {}", path.display()));
+        let result = Repository::open(&path).and_then(|mut repo| job(&mut repo, r));
+        match &result {
+            Ok(msg) => r.line(msg),
+            Err(e) => r.line(format!("error: {e}")),
+        }
+        Msg::RepoChanged(result)
     });
 }
 
@@ -273,13 +279,23 @@ pub fn add_systems(
     r: &Reporter,
 ) -> Result<String, String> {
     let http = UreqHttp::new();
+    r.line(format!("catalog: {url}, new packages get status {status}"));
     let (mut added, mut failed) = (0, 0);
     for (mtm, os) in systems {
         r.line(format!("{mtm} {}", os.catalog_name()));
         match repo.add_system(mtm, *os, url, filter, status, &http, &mut |l| r.line(format!("  {l}"))) {
             Ok(rep) => {
+                for w in &rep.warnings {
+                    r.line(format!("  warning: {w}"));
+                }
                 for p in &rep.problems {
                     r.line(format!("  problem: {p}"));
+                }
+                if !rep.added.is_empty() {
+                    r.line(format!("  added: {}", rep.added.join(", ")));
+                }
+                if !rep.linked.is_empty() {
+                    r.line(format!("  linked (already stored): {}", rep.linked.join(", ")));
                 }
                 r.line(format!(
                     "  {} added, {} linked, {} already present, {} failed",

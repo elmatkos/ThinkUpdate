@@ -98,6 +98,10 @@ impl<B: Backend> Bios<B> {
         Self { backend, classes: std::cell::OnceCell::new() }
     }
 
+    pub fn backend(&self) -> &B {
+        &self.backend
+    }
+
     /// All settings, sorted by name. Model-specific suffixes are removed from
     /// the value: `;[Optional:...]` (ThinkPad option lists) and `[Status:...]`
     /// (desktops; `ShowOnly` marks the setting read-only). Values themselves may

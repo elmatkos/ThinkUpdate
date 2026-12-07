@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 use std::io::Write;
 use std::path::PathBuf;
 use tu_app::install::{Filter, Search};
+use tu_app::oplog::{self, Category, OpLog};
 use tu_detect::{Context, Status, assess};
 use tu_repo::{UreqHttp, load_all};
 
@@ -37,6 +38,8 @@ pub struct InstallResult {
 pub struct UpdatesTab {
     data: Option<ScanData>,
     selected: BTreeSet<String>,
+    /// Inverted so that applicable updates are shown by default.
+    hide_applicable: bool,
     show_installed: bool,
     show_not_applicable: bool,
     detail: Option<String>,
@@ -107,13 +110,21 @@ fn scan(config: Option<PathBuf>, r: &Reporter) -> Result<ScanData, String> {
     for s in &sources {
         r.line(format!("Repository: {}", s.describe()));
     }
+    let mut log = OpLog::create(&config.data_dir(), Category::Updates, "scan");
+    log.line(&header);
+    for s in &sources {
+        log.line(&format!("repository: {}", s.describe()));
+    }
     let loaded = load_all(&sources, &target, &UreqHttp::new());
     for w in &loaded.warnings {
         r.line(format!("warning: {w}"));
+        log.line(&format!("warning: {w}"));
     }
     for p in &loaded.problems {
         r.line(format!("problem: {}: {}", p.location, p.message));
+        log.line(&format!("problem: {}: {}", p.location, p.message));
     }
+    log.line("");
     if loaded.candidates.is_empty() && !loaded.problems.is_empty() {
         return Err("no repository could be used".into());
     }
@@ -123,6 +134,11 @@ fn scan(config: Option<PathBuf>, r: &Reporter) -> Result<ScanData, String> {
         .map(|c| {
             let a = assess(&c.package, probe, &Context::default());
             let p = &c.package;
+            let source = match &c.origin {
+                tu_repo::Origin::Remote { base_url } => base_url.clone(),
+                tu_repo::Origin::Folder { dir } => dir.display().to_string(),
+            };
+            oplog::assessment(&mut log, &p.id, &p.version, &p.title, &source, &a);
             Row {
                 id: p.id.clone(),
                 title: p.title.clone(),
@@ -137,7 +153,19 @@ fn scan(config: Option<PathBuf>, r: &Reporter) -> Result<ScanData, String> {
         })
         .collect();
     rows.sort_by_key(|r| (tu_app::status_rank(r.status), r.severity.clone(), r.id.clone()));
-    r.line(format!("{} packages evaluated.", rows.len()));
+    let count = |s: Status| rows.iter().filter(|r| r.status == s).count();
+    let summary = format!(
+        "{} packages evaluated: {} applicable, {} installed, {} not applicable.",
+        rows.len(),
+        count(Status::Applicable),
+        count(Status::Installed),
+        count(Status::NotApplicable)
+    );
+    log.line(&summary);
+    r.line(summary);
+    if let Some(p) = log.path() {
+        r.line(format!("Scan log: {}", p.display()));
+    }
     Ok(ScanData { header, rows })
 }
 
@@ -267,6 +295,10 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             app.worker.spawn(ui.ctx(), "Installing", move |r| Msg::Installed(install_in_process(config, ids, r)));
         }
         let tab = &mut app.updates;
+        let mut show_applicable = !tab.hide_applicable;
+        if ui.checkbox(&mut show_applicable, "Show applicable").changed() {
+            tab.hide_applicable = !show_applicable;
+        }
         ui.checkbox(&mut tab.show_installed, "Show installed");
         ui.checkbox(&mut tab.show_not_applicable, "Show not applicable");
         if tab.reboot_pending && ui.button("Restart in 5 minutes").clicked() {
@@ -285,6 +317,24 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         return;
     };
     ui.strong(&data.header);
+    // Only applicable updates can be selected; hidden ones are left alone.
+    let selectable: Vec<&String> = if tab.hide_applicable {
+        Vec::new()
+    } else {
+        data.rows.iter().filter(|r| r.status == Status::Applicable).map(|r| &r.id).collect()
+    };
+    ui.horizontal(|ui| {
+        if ui.add_enabled(!selectable.is_empty(), egui::Button::new("Select all")).clicked() {
+            tab.selected.extend(selectable.iter().map(|id| (*id).clone()));
+        }
+        if ui.add_enabled(!selectable.is_empty(), egui::Button::new("Reverse selection")).clicked() {
+            for id in &selectable {
+                if !tab.selected.remove(*id) {
+                    tab.selected.insert((*id).clone());
+                }
+            }
+        }
+    });
     ui.add_space(4.0);
 
     let detail_width = if tab.detail.is_some() { 380.0 } else { 0.0 };
@@ -300,6 +350,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             });
             ui.label(&row.title);
             ui.label(format!("{:?}, {} {}, reboot type {}", row.status, row.severity, row.kind, row.reboot));
+            ui.label(oplog::reason(row.status));
             ui.separator();
             egui::ScrollArea::both().show(ui, |ui| {
                 for line in &row.trace {
@@ -316,7 +367,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             }
             ui.end_row();
             for row in data.rows.iter().filter(|r| match r.status {
-                Status::Applicable => true,
+                Status::Applicable => !tab.hide_applicable,
                 Status::Installed => tab.show_installed,
                 Status::NotApplicable => tab.show_not_applicable,
             }) {

@@ -1,8 +1,10 @@
 //! Application layer shared by the CLI and the GUI: configuration, live system
 //! probe, update selection and the install run (log, history, BitLocker).
 
+pub mod bios;
 pub mod config;
 pub mod install;
+pub mod oplog;
 
 pub use config::Config;
 

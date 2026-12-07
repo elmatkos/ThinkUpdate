@@ -144,8 +144,15 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
                 })
                 .collect();
             ui.horizontal(|ui| {
-                if ui.button("Select shown").clicked() {
+                if ui.button("Select all").on_hover_text("All packages shown by the filters").clicked() {
                     pk.selected.extend(shown.iter().map(|r| r.id.clone()));
+                }
+                if ui.button("Reverse selection").on_hover_text("Inverts the shown packages").clicked() {
+                    for r in &shown {
+                        if !pk.selected.remove(&r.id) {
+                            pk.selected.insert(r.id.clone());
+                        }
+                    }
                 }
                 if ui.button("Select none").clicked() {
                     pk.selected.clear();

@@ -38,11 +38,17 @@ Repository: https://github.com/elmatkos/ThinkUpdate (private)
   (never on the command line), Think BIOS Config Tool INI export/import.
 - Custom packages: wizard (GUI) generates the descriptor from files, install
   command, "already installed" rule and machine types; editable later.
+- Logs of every operation in `data_dir\logs`: `updates` (scans with the reason
+  and rule trace for each package, including the versions found on the machine,
+  and installs), `repository` (what was downloaded, linked, changed) and `bios`
+  (old and new values, every WMI call; passwords are never written).
 - GUI `thinkupdate-gui.exe` (egui): scan + install with rule trace per
-  package, repository list with editable status/severity, machine types per
+  package (Select all / Reverse selection, applicable / installed / not
+  applicable filters), a Logs tab with search, repository list with editable status/severity, machine types per
   package and filters (text, severity, machine type),
   add machine types (all packages, or "Select and add" to pick single ones
-  from the verified catalogs, filtered by severity),
+  from the verified catalogs, filtered by severity, Select all / Reverse
+  selection),
   refresh, archive superseded, custom package wizard and signing, BIOS
   settings with allowed values + INI export/import, install history, dark
   mode. Installs run in a separate worker process, so they finish (with log

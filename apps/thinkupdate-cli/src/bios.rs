@@ -120,7 +120,8 @@ fn apply<B: tu_bios::Backend>(bios: &Bios<B>, changes: &[Setting], password: &Pa
         return Err("changing BIOS settings requires an elevated (administrator) prompt".into());
     }
     let pw = password.read()?;
-    let changed = bios.apply(changes, pw.as_ref()).map_err(|e| e.to_string())?;
+    let data_dir = tu_app::Config::load(None)?.0.data_dir();
+    let changed = tu_app::bios::apply(bios.backend(), changes, pw.as_ref(), &data_dir)?;
     if changed.is_empty() {
         println!("All settings already have the requested values.");
         return Ok(0);
