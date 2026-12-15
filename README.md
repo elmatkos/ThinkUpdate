@@ -4,10 +4,6 @@ A Rust successor to Lenovo System Update / Thin Installer and Update Retriever
 for Lenovo Think devices, planned to also cover BIOS configuration and
 certificate-based BIOS authentication. Not an official Lenovo tool.
 
-**Status:** scan, install and repository management work online and offline;
-results match Lenovo Thin Installer on the test machine (X1 Carbon Gen 14,
-42/42 packages), and Thin Installer accepts repositories built by ThinkUpdate.
-
 Repository: https://github.com/elmatkos/ThinkUpdate
 
 ## Features
