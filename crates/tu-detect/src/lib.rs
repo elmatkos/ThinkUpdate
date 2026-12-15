@@ -1,6 +1,6 @@
 //! Applicability engine: evaluates descriptor rule trees against a [`SystemProbe`].
 //!
-//! Semantics are derived from the descriptor corpus (docs/phase0-findings.md);
+//! Semantics are derived from the descriptor corpus;
 //! assumptions are marked `ASSUMPTION` and validated against Lenovo Thin Installer.
 //! Anything that cannot be determined evaluates to `false` (fail closed).
 

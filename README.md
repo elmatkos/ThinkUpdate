@@ -7,8 +7,6 @@ certificate-based BIOS authentication. Not an official Lenovo tool.
 **Status:** scan, install and repository management work online and offline;
 results match Lenovo Thin Installer on the test machine (X1 Carbon Gen 14,
 42/42 packages), and Thin Installer accepts repositories built by ThinkUpdate.
-Plan: [PLAN.md](PLAN.md). Findings and verified behaviour:
-[docs/phase0-findings.md](docs/phase0-findings.md).
 
 Repository: https://github.com/elmatkos/ThinkUpdate
 
@@ -139,7 +137,7 @@ Planned: certificate-based BIOS authentication (phase 3), MSI installer (WiX).
 
 ```
 cargo build --release          # target\release\thinkupdate.exe + thinkupdate-gui.exe
-cargo test --release
+cargo test --release         # corpus tests need a local testdata/ folder, which is not published
 cargo clippy --all-targets
 ```
 
@@ -149,7 +147,5 @@ Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
 [MIT license](LICENSE-MIT), at your option. Copyright (c) 2026 Martin Balaj.
 
 ThinkUpdate is an independent project and not an official Lenovo tool. Lenovo
-and ThinkPad are trademarks of Lenovo. The Lenovo catalogs and descriptors in
-`testdata/` belong to Lenovo and are not covered by this license (see
-`testdata/README.md`). Installing updates and changing BIOS settings can make a
+and ThinkPad are trademarks of Lenovo. Installing updates and changing BIOS settings can make a
 machine unbootable: use at your own risk, as the license says, without warranty.

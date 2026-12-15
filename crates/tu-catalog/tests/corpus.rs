@@ -61,7 +61,7 @@ fn every_catalog_parses_and_descriptor_hashes_are_checked() {
     let mut mismatched: Vec<_> =
         checks.iter().filter(|(_, c)| **c == HashCheck::Mismatch).map(|(n, _)| n.as_str()).collect();
     mismatched.sort();
-    // Known stale catalog checksums (docs/phase0-findings.md section 1).
+    // Known stale catalog checksums.
     assert_eq!(mismatched, ["n2yiv24w_2_.xml", "n48rg02w_2_.xml"]);
     assert!(!checks.values().any(|c| *c == HashCheck::NotProvided));
 }

@@ -21,3 +21,8 @@
 .idea/
 Thumbs.db
 dist/
+
+# Local only (not published)
+/PLAN.md
+/docs/
+/testdata/

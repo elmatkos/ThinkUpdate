@@ -1,6 +1,6 @@
 //! Verification of the enveloped XML signature carried by Lenovo package descriptors.
 //!
-//! Trust policy (see docs/phase0-findings.md, section 4):
+//! Trust policy:
 //! - exactly one enveloped `ds:Signature` as a child of the document element,
 //!   `Reference URI=""`, inclusive C14N 1.0, RSA-SHA1 or RSA-SHA256;
 //! - the embedded leaf certificate must be issued by one of the pinned Lenovo
