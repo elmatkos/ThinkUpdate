@@ -10,7 +10,7 @@ results match Lenovo Thin Installer on the test machine (X1 Carbon Gen 14,
 Plan: [PLAN.md](PLAN.md). Findings and verified behaviour:
 [docs/phase0-findings.md](docs/phase0-findings.md).
 
-Repository: https://github.com/elmatkos/ThinkUpdate (private)
+Repository: https://github.com/elmatkos/ThinkUpdate
 
 ## Features
 
@@ -142,3 +142,14 @@ cargo build --release          # target\release\thinkupdate.exe + thinkupdate-gu
 cargo test --release
 cargo clippy --all-targets
 ```
+
+## License
+
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT), at your option. Copyright (c) 2026 Martin Balaj.
+
+ThinkUpdate is an independent project and not an official Lenovo tool. Lenovo
+and ThinkPad are trademarks of Lenovo. The Lenovo catalogs and descriptors in
+`testdata/` belong to Lenovo and are not covered by this license (see
+`testdata/README.md`). Installing updates and changing BIOS settings can make a
+machine unbootable: use at your own risk, as the license says, without warranty.
